@@ -26,29 +26,31 @@ export function TelegraphBio({
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches || text.length > maxLength || text.length === 0) {
       el.textContent = text;
-      cursor?.classList.add("hidden");
+      cursor?.classList.add("invisible");
       return;
     }
 
     let index = 0;
     let lastTick = 0;
     let rafId = 0;
+    const tickMs = Math.max(speedMs, 40);
+    const charsPerTick = Math.max(1, Math.round(tickMs / speedMs) + 1);
     el.textContent = "";
-    cursor?.classList.remove("hidden");
+    cursor?.classList.remove("invisible");
 
     const step = (timestamp: number) => {
       if (lastTick === 0) {
         lastTick = timestamp;
       }
 
-      if (timestamp - lastTick >= speedMs) {
-        const steps = Math.max(1, Math.floor((timestamp - lastTick) / speedMs));
+      if (timestamp - lastTick >= tickMs) {
+        const elapsedTicks = Math.max(1, Math.floor((timestamp - lastTick) / tickMs));
         lastTick = timestamp;
-        index = Math.min(text.length, index + steps);
+        index = Math.min(text.length, index + elapsedTicks * charsPerTick);
         el.textContent = text.slice(0, index);
 
         if (index >= text.length) {
-          cursor?.classList.add("hidden");
+          cursor?.classList.add("invisible");
           return;
         }
       }
@@ -76,7 +78,7 @@ export function TelegraphBio({
         <span
           ref={cursorRef}
           aria-hidden="true"
-          className="ml-1 hidden inline-block h-[1em] w-[0.55em] translate-y-[0.12em] animate-pulse bg-[#D99B43]"
+          className="invisible ml-1 inline-block h-[1em] w-[0.55em] translate-y-[0.12em] animate-pulse bg-[#D99B43]"
         />
       </span>
     </span>
