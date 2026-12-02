@@ -46,7 +46,9 @@ export function LatestWriting({ posts }: { posts: PostMeta[] }) {
                   <h3 className="font-display text-2xl md:text-3xl text-[#F2E9DC] transition-colors group-hover:text-[#E2552D]">
                     {post.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#8A8174]">{post.summary}</p>
+                  <p className="mt-1.5 truncate text-sm text-[#8A8174]">
+                    {post.summary}
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">

@@ -51,8 +51,8 @@ export function Credits() {
           ))}
         </h2>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm md:text-base text-[#8A8174]">
-          {SITE.availability} · {SITE.window}
+        <p className="mx-auto mt-5 max-w-xl truncate text-sm text-[#8A8174]">
+          Remote internships &amp; junior roles · {SITE.window}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
