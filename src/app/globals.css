@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-mono: var(--font-geist-mono);
+  --font-western-display: var(--font-western-display);
+  --font-western-serif: var(--font-western-serif);
+}
+
+.font-western-display {
+  font-family: var(--font-western-display), Georgia, serif;
+}
+
+.font-western-serif {
+  font-family: var(--font-western-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* Denim Texture — Diagonal indigo twill weave */
+.bg-denim-texture {
+  background-color: #24364d;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* Subtle sun-baked paper grain for desert warmth */
+.bg-desert-grain {
+  background-image: radial-gradient(rgba(138, 86, 44, 0.08) 1px, transparent 0);
+  background-size: 18px 18px;
+}
