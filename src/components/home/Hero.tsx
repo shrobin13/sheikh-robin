@@ -22,8 +22,14 @@ export function Hero() {
     <section
       ref={containerRef}
       aria-labelledby="hero-heading"
-      className="relative mx-auto max-w-6xl px-6 pt-16 pb-20 md:px-10 md:pt-24 md:pb-28"
+      className="relative mx-auto max-w-6xl px-6 pt-10 pb-16 md:px-10 md:pt-14 md:pb-24"
     >
+      {/* Top 2.2:1 letterbox bar */}
+      <div
+        aria-hidden="true"
+        className="mb-8 h-5 w-full bg-[#060505] border-b border-[#8A8174]/20 md:mb-12 md:h-7"
+      />
+
       <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
         SCENE 01 — INTRO
       </p>
@@ -34,7 +40,7 @@ export function Hero() {
             ? undefined
             : { scale: headlineScale, opacity: headlineOpacity }
         }
-        className="mt-6 origin-top-left will-change-transform"
+        className="mt-5 origin-top-left will-change-transform"
       >
         <h1
           id="hero-heading"
@@ -50,43 +56,43 @@ export function Hero() {
         </h1>
       </motion.div>
 
-      {/* Facts strip + API terminal */}
-      <div className="mt-14 grid grid-cols-1 gap-10 border-t border-[#8A8174]/25 pt-8 lg:grid-cols-12 lg:items-start">
+      {/* 3-item facts strip (role, stack, availability) + API terminal */}
+      <div className="mt-12 grid grid-cols-1 gap-10 border-t border-[#8A8174]/25 pt-8 lg:grid-cols-12 lg:items-start">
         <div className="space-y-6 lg:col-span-7">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <div>
               <p className="font-mono text-[11px] tracking-[0.2em] text-[#8A8174] uppercase">
-                Engineer
+                Role
               </p>
-              <p className="mt-1.5 text-base font-medium text-[#F2E9DC]">
+              <p className="mt-1.5 text-sm font-medium text-[#F2E9DC]">
                 {SITE.name}
               </p>
-              <p className="mt-0.5 text-sm text-[#8A8174]">{SITE.role}</p>
+              <p className="mt-0.5 text-xs text-[#8A8174]">{SITE.role}</p>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.2em] text-[#8A8174] uppercase">
+                Stack
+              </p>
+              <p className="mt-1.5 text-sm text-[#F2E9DC]">
+                <span className="underline decoration-[#E2552D] decoration-2 underline-offset-4">
+                  TypeScript APIs
+                </span>{" "}
+                · Node · Next.js · PostgreSQL
+              </p>
             </div>
 
             <div>
               <p className="font-mono text-[11px] tracking-[0.2em] text-[#8A8174] uppercase">
                 Availability
               </p>
-              <p className="mt-1.5 text-sm text-[#F2E9DC]">
-                {SITE.availability}
-              </p>
-              <p className="mt-0.5 font-mono text-xs text-[#C9A66B]">
+              <p className="mt-1.5 font-mono text-xs text-[#C9A66B]">
                 {SITE.window}
               </p>
+              <p className="mt-0.5 text-xs text-[#8A8174]">
+                Remote internships &amp; junior roles
+              </p>
             </div>
-          </div>
-
-          <div className="border-t border-[#8A8174]/15 pt-5">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-[#8A8174] uppercase">
-              Core Stack
-            </p>
-            <p className="mt-1.5 text-sm text-[#F2E9DC]">
-              <span className="underline decoration-[#E2552D] decoration-2 underline-offset-4">
-                TypeScript APIs
-              </span>{" "}
-              · Node.js · Express · NestJS · Next.js · PostgreSQL · Redis
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -106,10 +112,6 @@ export function Hero() {
             >
               <span>Email Robin</span>
             </a>
-
-            <span className="font-mono text-[11px] text-[#8A8174]">
-              (Resume PDF: TODO placeholder)
-            </span>
           </div>
         </div>
 
@@ -117,6 +119,12 @@ export function Hero() {
           <Terminal />
         </div>
       </div>
+
+      {/* Bottom 2.2:1 letterbox bar */}
+      <div
+        aria-hidden="true"
+        className="mt-12 h-5 w-full bg-[#060505] border-t border-[#8A8174]/20 md:mt-16 md:h-7"
+      />
     </section>
   );
 }
