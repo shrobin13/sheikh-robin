@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { NAV_ITEMS, SITE } from "@/lib/site-data";
+import { SITE } from "@/lib/site-data";
+import { ColourToggle } from "./ColourToggle";
+import { NavLink } from "./NavLink";
+import { Wordmark } from "./Wordmark";
 
 export function Nav() {
-  const pathname = usePathname();
-
   const handleOpenPalette = () => {
     window.dispatchEvent(new CustomEvent("noir:open-palette"));
   };
@@ -20,41 +19,20 @@ export function Nav() {
         Skip to content
       </a>
 
-      <nav
-        aria-label="Primary navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10"
-      >
-        <Link
-          href="/"
-          className="whitespace-nowrap font-mono text-xs tracking-[0.22em] text-[#F2E9DC] uppercase transition-colors hover:text-[#E2552D]"
-        >
-          {SITE.brand}
-          <span className="text-[#E2552D]">.</span>
-        </Link>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
+        <Wordmark />
 
         <div className="flex items-center gap-5 md:gap-7">
-          <ul className="flex items-center gap-4 md:gap-6">
-            {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => {
-              const isActive =
-                pathname === item.href || pathname.startsWith(item.href);
-
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`font-mono text-xs tracking-[0.16em] uppercase transition-colors ${
-                      isActive
-                        ? "text-[#F2E9DC] underline decoration-[#E2552D] decoration-2 underline-offset-8"
-                        : "text-[#A89F92] hover:text-[#F2E9DC]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <nav
+            aria-label="Primary"
+            className="flex items-center gap-5 md:gap-8"
+          >
+            <NavLink href="/work">Work</NavLink>
+            <NavLink href="/writing">Writing</NavLink>
+            <NavLink href="/about">About</NavLink>
+            <NavLink href="/uses">Uses</NavLink>
+            <ColourToggle />
+          </nav>
 
           <div className="hidden sm:flex items-center gap-3 border-l border-[#8A8174]/25 pl-4">
             <a
@@ -76,7 +54,7 @@ export function Nav() {
             </button>
           </div>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

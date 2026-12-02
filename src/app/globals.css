@@ -16,6 +16,9 @@
   :root {
     color-scheme: dark;
     --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
+    --fg: #F2E9DC;
+    --ember: #E2552D;
+    --sand: #C9A66B;
   }
 
   html {
@@ -77,7 +80,30 @@
   animation: grain-drift 6s steps(4) infinite;
 }
 
+/* Mono toggle: greyscale the background layer only */
+[data-bg-layer] {
+  transition: filter 0.6s;
+}
+html[data-mono='true'] [data-bg-layer] {
+  filter: grayscale(1) contrast(1.08);
+}
+
+/* Soft blur band behind the hero. Fades at top and bottom so it doesn't read as a card. */
+.hero-blur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-bg-layer] {
+    transition: none;
+  }
   *,
   *::before,
   *::after {

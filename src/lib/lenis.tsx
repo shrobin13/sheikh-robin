@@ -4,6 +4,12 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
+let lenisInstance: Lenis | null = null;
+
+export function getLenis(): Lenis | null {
+  return lenisInstance;
+}
+
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   const reducedMotion = useAppReducedMotion();
 
@@ -16,6 +22,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       smoothWheel: true,
       touchMultiplier: 1.2,
     });
+    lenisInstance = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -28,6 +35,9 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      if (lenisInstance === lenis) {
+        lenisInstance = null;
+      }
     };
   }, [reducedMotion]);
 

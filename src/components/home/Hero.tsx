@@ -93,8 +93,9 @@ export function Hero() {
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative min-h-[calc(100svh-4rem)] pt-[9svh] pb-24"
+      className="relative isolate min-h-[calc(100svh-4rem)] pt-[9svh] pb-24"
     >
+      <div aria-hidden="true" className="hero-blur" />
 
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <p className="font-mono text-xs tracking-[0.22em] text-[#A89F92] uppercase">
