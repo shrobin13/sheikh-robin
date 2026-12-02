@@ -284,29 +284,25 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           />
         </svg>
 
-        <div
-          className={`absolute inset-0 grid place-content-center text-center pointer-events-none transition-opacity duration-250 ${
-            chapVisible ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <div className="font-mono text-xs font-medium tracking-[0.2em] text-[#C9A66B] uppercase">
-            {chapter.scene}
+        {chapVisible && (
+          <div className="absolute inset-0 grid place-content-center text-center pointer-events-none">
+            <div className="font-mono text-xs font-medium tracking-[0.2em] text-[#C9A66B] uppercase">
+              {chapter.scene}
+            </div>
+            <div className="mt-3 font-display text-4xl sm:text-6xl leading-none text-[#F2E9DC]">
+              {chapter.title}
+            </div>
           </div>
-          <div className="mt-3 font-display text-4xl sm:text-6xl leading-none text-[#F2E9DC]">
-            {chapter.title}
-          </div>
-        </div>
+        )}
 
-        <div
-          className={`absolute inset-x-0 bottom-6 flex justify-between px-6 md:px-12 font-mono text-xs text-[#A89F92] transition-opacity duration-250 ${
-            hudVisible ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <span>
-            <i className="not-italic text-[#E2552D]">●</i> REC
-          </span>
-          <span>f/1.8 · 1/48 · ISO 800</span>
-        </div>
+        {hudVisible && (
+          <div className="absolute inset-x-0 bottom-6 flex justify-between px-6 md:px-12 font-mono text-xs text-[#A89F92]">
+            <span>
+              <i className="not-italic text-[#E2552D]">●</i> REC
+            </span>
+            <span>f/1.8 · 1/48 · ISO 800</span>
+          </div>
+        )}
 
         <div
           ref={flashRef}
