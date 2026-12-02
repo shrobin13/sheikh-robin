@@ -13,7 +13,7 @@ export default function AshCanvas() {
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const n = innerWidth < 768 ? 35 : 70;
+    const n = innerWidth < 768 ? 40 : 75;
     let w = 0;
     let h = 0;
     let raf = 0;
@@ -48,7 +48,7 @@ export default function AshCanvas() {
           }
         }
         ctx.fillStyle =
-          p.y > 0.6
+          p.y > 0.62
             ? `rgba(255,170,110,${p.a})`
             : `rgba(242,233,220,${p.a * 0.7})`;
         ctx.beginPath();
