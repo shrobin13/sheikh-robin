@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { EmberHorizon } from "@/components/shell/EmberHorizon";
+import { Footer } from "@/components/shell/Footer";
+import { Grain } from "@/components/shell/Grain";
+import { Letterbox } from "@/components/shell/Letterbox";
+import { Nav } from "@/components/shell/Nav";
+import { Timecode } from "@/components/shell/Timecode";
+import { Vignette } from "@/components/shell/Vignette";
+import { LenisProvider } from "@/lib/lenis";
+import { ReducedMotionProvider } from "@/lib/reduced-motion";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -42,7 +51,22 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#0B0A09] text-[#F2E9DC] font-sans">
-        {children}
+        <ReducedMotionProvider>
+          <LenisProvider>
+            <EmberHorizon />
+            <Vignette />
+            <Grain />
+            <Letterbox />
+            <Timecode />
+            <div className="relative z-10 flex min-h-screen flex-col">
+              <Nav />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <Footer />
+            </div>
+          </LenisProvider>
+        </ReducedMotionProvider>
       </body>
     </html>
   );

@@ -50,6 +50,26 @@
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+@keyframes grain-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-2%, 1.5%, 0);
+  }
+  50% {
+    transform: translate3d(1.5%, -2%, 0);
+  }
+  75% {
+    transform: translate3d(-1%, -1%, 0);
+  }
+}
+
+.animate-grain-drift {
+  animation: grain-drift 6s steps(4) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
