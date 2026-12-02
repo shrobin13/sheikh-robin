@@ -17,6 +17,7 @@
     color-scheme: dark;
     --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
     --fg: #F2E9DC;
+    --mut: #A89F92;
     --ember: #E2552D;
     --sand: #C9A66B;
   }
