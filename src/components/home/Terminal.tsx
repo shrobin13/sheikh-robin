@@ -65,29 +65,18 @@ export function Terminal() {
       : formatted.slice(0, visibleChars);
 
   return (
-    <div className="relative">
-      {/* Subtle sun glow behind the terminal */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-8 -z-10 opacity-80"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 50%, rgba(226, 85, 45, 0.14) 0%, rgba(201, 166, 107, 0.08) 45%, transparent 72%)",
-        }}
-      />
-
-      <div
-        aria-label="Developer API response from /api/robin"
-        className="border border-[#8A8174]/30 bg-[#0F0D0B]/90 py-4 px-4 md:px-5"
-      >
-      <div className="mb-3 flex items-center justify-between border-b border-[#8A8174]/15 pb-2 font-mono text-[11px] tracking-[0.16em] text-[#8A8174]">
+    <div
+      aria-label="Developer API response from /api/robin"
+      className="border border-[#8A8174]/30 bg-[#0F0D0B]/90 py-4 px-4 md:px-5"
+    >
+      <div className="mb-3 flex items-center justify-between border-b border-[#8A8174]/15 pb-2 font-mono text-xs tracking-[0.14em] text-[#8A8174]">
         <span>
           <span className="text-[#E2552D]">GET</span> /api/robin
         </span>
         <span className="text-[#C9A66B]">200 OK</span>
       </div>
 
-      <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[#F2E9DC]">
+      <pre className="overflow-x-auto font-mono text-[13px] leading-relaxed text-[#F2E9DC]">
         <code>
           {displayed.split("\n").map((line, i) => {
             const keyMatch = line.match(/^(\s*)"([^"]+)":(.*)$/);
@@ -116,7 +105,6 @@ export function Terminal() {
           )}
         </code>
       </pre>
-      </div>
     </div>
   );
 }

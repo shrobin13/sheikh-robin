@@ -30,17 +30,21 @@ export function Marquee() {
     damping: 50,
     stiffness: 300,
   });
-  const velocityFactor = useTransform(smoothVelocity, [-2000, 0, 2000], [-3, 0, 3]);
+  const speedMultiplier = useTransform(
+    smoothVelocity,
+    [-2000, 0, 2000],
+    [-2.5, 1, 2.5]
+  );
   const directionFactor = useRef(1);
 
   useAnimationFrame((_, delta) => {
     if (reducedMotion) return;
-    const vf = velocityFactor.get();
-    if (vf < 0) directionFactor.current = -1;
-    else if (vf > 0) directionFactor.current = 1;
+    const mult = speedMultiplier.get();
+    if (mult < 0) directionFactor.current = -1;
+    else if (mult > 0) directionFactor.current = 1;
 
     const moveBy =
-      directionFactor.current * -1 * (28 + Math.abs(vf) * 24) * (delta / 1000);
+      directionFactor.current * -1 * 6 * Math.abs(mult) * (delta / 1000);
     let next = baseX.get() + moveBy;
     if (next <= -50) next += 50;
     if (next > 0) next -= 50;
@@ -70,17 +74,16 @@ export function Marquee() {
 
   return (
     <div
-      aria-label="Core stack ticker"
+      aria-hidden="true"
       className="relative overflow-hidden border-y border-[#8A8174]/20 py-6 select-none"
     >
       <motion.div
         style={{ x }}
         className="flex w-max whitespace-nowrap will-change-transform"
       >
-        {[0, 1, 2, 3].map((copy) => (
+        {[0, 1].map((copy) => (
           <div
             key={copy}
-            aria-hidden={copy > 0}
             className="flex items-center gap-8 pr-8 font-mono text-xs md:text-sm tracking-[0.24em] text-[#8A8174] uppercase"
           >
             {ITEMS.map((item) => (

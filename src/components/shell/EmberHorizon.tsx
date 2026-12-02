@@ -120,55 +120,21 @@ function AshCanvas({ reducedMotion }: { reducedMotion: boolean }) {
 export function EmberHorizon() {
   const reducedMotion = useAppReducedMotion();
   const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, -72]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.6, 1], [0.55, 0.8, 0.6, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0B0A09]"
-    >
+    <>
       <motion.div
-        style={reducedMotion ? undefined : { y }}
-        className="absolute inset-x-0 top-[58vh] will-change-transform"
-      >
-        {/* Warm sun glow sitting on the horizon line, drifting slowly over ~30s */}
-        <motion.div
-          animate={
-            reducedMotion
-              ? undefined
-              : { x: ["-3%", "3%", "-3%"], opacity: [0.9, 1, 0.9] }
-          }
-          transition={
-            reducedMotion
-              ? undefined
-              : { duration: 30, repeat: Infinity, ease: "easeInOut" }
-          }
-          className="pointer-events-none absolute left-1/2 -top-40 h-72 w-[78vw] max-w-4xl -translate-x-1/2 will-change-transform"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 72%, rgba(226, 85, 45, 0.13) 0%, rgba(201, 166, 107, 0.08) 42%, transparent 74%)",
-          }}
-        />
-
-        {/* Thin ember horizon line */}
-        <div
-          className="relative h-px w-full opacity-55"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(201,166,107,0.18) 18%, rgba(226,85,45,0.7) 50%, rgba(201,166,107,0.18) 82%, transparent 100%)",
-          }}
-        />
-        {/* Soft warm atmospheric glow beneath the horizon */}
-        <div
-          className="h-64 w-full -mt-12 opacity-30"
-          style={{
-            background:
-              "radial-gradient(60% 55% at 50% 18%, rgba(226, 85, 45, 0.24) 0%, rgba(201, 166, 107, 0.06) 45%, transparent 75%)",
-          }}
-        />
-      </motion.div>
-
+        aria-hidden="true"
+        style={
+          reducedMotion
+            ? { opacity: 0.65 }
+            : { opacity, scale, transformOrigin: "50% 100%" }
+        }
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(120%_55%_at_50%_108%,rgba(226,85,45,0.38),transparent_70%)] will-change-transform"
+      />
       <AshCanvas reducedMotion={reducedMotion} />
-    </div>
+    </>
   );
 }

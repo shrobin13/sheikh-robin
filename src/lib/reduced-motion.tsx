@@ -1,9 +1,22 @@
 "use client";
 
-import { MotionConfig, useReducedMotion as useFramerReducedMotion } from "framer-motion";
-import { createContext, useContext } from "react";
+import {
+  MotionConfig,
+  useReducedMotion as useFramerReducedMotion,
+} from "framer-motion";
+import { createContext, useContext, useSyncExternalStore } from "react";
+import { ease } from "@/lib/motion";
 
 const ReducedMotionContext = createContext<boolean>(false);
+
+function subscribeNothing() {
+  return () => {};
+}
+
+function getStaticParamSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).has("static");
+}
 
 export function ReducedMotionProvider({
   children,
@@ -11,16 +24,21 @@ export function ReducedMotionProvider({
   children: React.ReactNode;
 }) {
   const prefersReduced = Boolean(useFramerReducedMotion());
+  const isStaticParam = useSyncExternalStore(
+    subscribeNothing,
+    getStaticParamSnapshot,
+    () => false
+  );
 
   return (
     <MotionConfig
       reducedMotion="user"
       transition={{
         duration: 0.9,
-        ease: [0.22, 1, 0.36, 1],
+        ease,
       }}
     >
-      <ReducedMotionContext.Provider value={prefersReduced}>
+      <ReducedMotionContext.Provider value={prefersReduced || isStaticParam}>
         {children}
       </ReducedMotionContext.Provider>
     </MotionConfig>

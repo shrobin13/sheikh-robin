@@ -1,85 +1,91 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useTransform,
+} from "framer-motion";
+import { useEffect, useRef } from "react";
 import codeforcesData from "@/lib/data/codeforces.json";
+import { ease } from "@/lib/motion";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 import { SITE } from "@/lib/site-data";
 
-function CountUp({
-  target,
+function CountNumber({
+  to,
   decimals = 0,
   suffix = "",
 }: {
-  target: number;
+  to: number;
   decimals?: number;
   suffix?: string;
 }) {
   const reducedMotion = useAppReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
-  const [value, setValue] = useState(target);
+  const inV = useInView(ref, { once: true, amount: 0.6 });
+  const v = useMotionValue(0);
+  const text = useTransform(v, (n) =>
+    decimals > 0 ? `${n.toFixed(decimals)}${suffix}` : `${Math.round(n)}${suffix}`
+  );
 
   useEffect(() => {
-    if (reducedMotion || !inView) return;
+    if (reducedMotion) {
+      v.set(to);
+      return;
+    }
+    if (inV) {
+      const ctrl = animate(v, to, { duration: 1.6, ease });
+      return () => ctrl.stop();
+    }
+  }, [inV, to, reducedMotion, v]);
 
-    const duration = 900;
-    const start = performance.now();
-    let raf = 0;
-
-    const tick = (now: number) => {
-      const elapsed = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - elapsed, 3);
-      setValue(target * eased);
-      if (elapsed < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        setValue(target);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, target, reducedMotion]);
-
-  const current = reducedMotion || !inView ? target : value;
-  const formatted =
-    decimals > 0 ? current.toFixed(decimals) : String(Math.round(current));
+  if (reducedMotion) {
+    const staticText =
+      decimals > 0 ? `${to.toFixed(decimals)}${suffix}` : `${to}${suffix}`;
+    return <span className="tabular-nums">{staticText}</span>;
+  }
 
   return (
-    <span ref={ref}>
-      {formatted}
-      {suffix}
-    </span>
+    <motion.span ref={ref} className="tabular-nums">
+      {text}
+    </motion.span>
   );
 }
 
 export function Stats() {
   const reducedMotion = useAppReducedMotion();
+  const chartRef = useRef<HTMLDivElement>(null);
+  const chartInView = useInView(chartRef, { once: true, amount: 0.4 });
   const history = codeforcesData.ratingHistory ?? [];
   const cfSolved = codeforcesData.solvedCount || 151;
 
-  // Build SVG polyline path for Codeforces rating history
-  const width = 420;
-  const height = 120;
-  const pad = 12;
+  const width = 460;
+  const height = 140;
+  const padLeft = 36;
+  const padRight = 14;
+  const padY = 16;
 
   let pathD = "";
+  let minR = 0;
+  let maxR = 0;
   let points: Array<{ x: number; y: number; rating: number; name: string }> = [];
 
   if (history.length > 0) {
     const ratings = history.map((h) => h.rating);
-    const minR = Math.min(...ratings) - 40;
-    const maxR = Math.max(...ratings) + 40;
+    minR = Math.floor((Math.min(...ratings) - 40) / 50) * 50;
+    maxR = Math.ceil((Math.max(...ratings) + 40) / 50) * 50;
     const spanR = Math.max(maxR - minR, 1);
 
     points = history.map((h, idx) => {
       const x =
         history.length === 1
-          ? width / 2
-          : pad + (idx / (history.length - 1)) * (width - pad * 2);
+          ? (padLeft + width - padRight) / 2
+          : padLeft +
+            (idx / (history.length - 1)) * (width - padLeft - padRight);
       const y =
-        height - pad - ((h.rating - minR) / spanR) * (height - pad * 2);
+        height - padY - ((h.rating - minR) / spanR) * (height - padY * 2);
       return { x, y, rating: h.rating, name: h.contestName };
     });
 
@@ -90,25 +96,13 @@ export function Stats() {
 
   return (
     <section
-      aria-labelledby="stats-heading"
-      className="mx-auto max-w-6xl px-6 py-20 md:px-10"
+      aria-label="Problem solving and academic numbers"
+      className="mx-auto max-w-6xl px-6 pb-20 md:px-10"
     >
-      <div className="border-t border-[#8A8174]/25 pt-8">
-        <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
-          SCENE 05 — NUMBERS
-        </p>
-        <h2
-          id="stats-heading"
-          className="mt-2 font-display text-4xl md:text-5xl tracking-tight text-[#F2E9DC]"
-        >
-          Problem Solving &amp; Academics
-        </h2>
-      </div>
-
-      <div className="mt-12 grid grid-cols-2 gap-8 border-b border-[#8A8174]/20 pb-12 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-8 border-y border-[#8A8174]/20 py-12 lg:grid-cols-4">
         <div>
           <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
-            <CountUp target={cfSolved} />
+            <CountNumber to={cfSolved} />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
             Codeforces Solved
@@ -117,7 +111,7 @@ export function Stats() {
 
         <div>
           <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
-            <CountUp target={40} suffix="+" />
+            <CountNumber to={40} suffix="+" />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
             LeetCode Solved
@@ -126,7 +120,7 @@ export function Stats() {
 
         <div>
           <p className="font-display text-5xl md:text-6xl text-[#E2552D]">
-            <CountUp target={190} suffix="+" />
+            <CountNumber to={190} suffix="+" />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
             Total C++ Problems
@@ -134,17 +128,20 @@ export function Stats() {
         </div>
 
         <div>
-          <p className="font-display text-5xl md:text-6xl text-[#C9A66B]">
-            <CountUp target={3.34} decimals={2} />
+          <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
+            <CountNumber to={3.34} decimals={2} />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
-            CGPA / 4.00 (5th Sem)
+            CGPA / 4.00
           </p>
         </div>
       </div>
 
       {/* Codeforces rating chart from build-time JSON */}
-      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
+      <div
+        ref={chartRef}
+        className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center"
+      >
         <div className="space-y-2 md:col-span-5">
           <p className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
             Codeforces · @{codeforcesData.handle}
@@ -154,12 +151,12 @@ export function Stats() {
             {codeforcesData.rating !== null && (
               <span>
                 {" "}
-                · Rating: <span className="text-[#F2E9DC]">{codeforcesData.rating}</span>{" "}
-                (max {codeforcesData.maxRating ?? codeforcesData.rating})
+                · Rating:{" "}
+                <span className="text-[#F2E9DC]">{codeforcesData.rating}</span>
               </span>
             )}
           </p>
-          <div className="flex gap-5 pt-2 font-mono text-xs tracking-[0.14em] uppercase">
+          <div className="flex gap-5 pt-1 font-mono text-xs tracking-[0.14em] uppercase">
             <a
               href={SITE.codeforces}
               target="_blank"
@@ -184,15 +181,43 @@ export function Stats() {
             <div className="border-y border-[#8A8174]/20 py-4">
               <svg
                 viewBox={`0 0 ${width} ${height}`}
-                className="h-32 w-full overflow-visible"
+                className="h-36 w-full overflow-visible"
                 role="img"
                 aria-label={`Codeforces rating progression across ${points.length} contests`}
               >
+                {/* Y-axis ticks (min & max) */}
+                <text
+                  x="0"
+                  y={padY + 4}
+                  fill="#8A8174"
+                  fontSize="10"
+                  fontFamily="monospace"
+                >
+                  {maxR}
+                </text>
+                <text
+                  x="0"
+                  y={height - padY}
+                  fill="#8A8174"
+                  fontSize="10"
+                  fontFamily="monospace"
+                >
+                  {minR}
+                </text>
                 <line
-                  x1={pad}
-                  y1={height - pad}
-                  x2={width - pad}
-                  y2={height - pad}
+                  x1={padLeft}
+                  y1={padY}
+                  x2={width - padRight}
+                  y2={padY}
+                  stroke="#8A8174"
+                  strokeOpacity="0.15"
+                  strokeWidth="1"
+                />
+                <line
+                  x1={padLeft}
+                  y1={height - padY}
+                  x2={width - padRight}
+                  y2={height - padY}
                   stroke="#8A8174"
                   strokeOpacity="0.25"
                   strokeWidth="1"
@@ -205,26 +230,38 @@ export function Stats() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   initial={reducedMotion ? false : { pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, margin: "-15%" }}
-                  transition={
-                    reducedMotion
-                      ? { duration: 0 }
-                      : { duration: 1.1, ease: [0.22, 1, 0.36, 1] }
-                  }
+                  animate={reducedMotion || chartInView ? { pathLength: 1 } : { pathLength: 0 }}
+                  transition={{ duration: 1.6, ease }}
                 />
                 {points.map((pt, i) => (
-                  <circle
+                  <motion.circle
                     key={i}
                     cx={pt.x}
                     cy={pt.y}
-                    r="3.5"
+                    r="4"
                     fill="#0B0A09"
                     stroke="#C9A66B"
                     strokeWidth="1.5"
+                    style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                    initial={reducedMotion ? false : { scale: 0, opacity: 0 }}
+                    animate={
+                      reducedMotion || chartInView
+                        ? { scale: 1, opacity: 1 }
+                        : { scale: 0, opacity: 0 }
+                    }
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 320,
+                            damping: 20,
+                            delay: 0.35 + i * 0.14,
+                          }
+                    }
                   >
                     <title>{`${pt.name}: ${pt.rating}`}</title>
-                  </circle>
+                  </motion.circle>
                 ))}
               </svg>
             </div>
