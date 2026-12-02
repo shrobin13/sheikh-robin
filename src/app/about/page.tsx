@@ -93,7 +93,7 @@ export default function AboutPage() {
         {/* Now block */}
         <aside
           aria-labelledby="now-heading"
-          className="border-t border-[#E2552D] bg-[#12100E] p-6 md:col-span-5"
+          className="filmy-glass border-t border-[#E2552D] p-6 md:col-span-5"
         >
           <p
             id="now-heading"

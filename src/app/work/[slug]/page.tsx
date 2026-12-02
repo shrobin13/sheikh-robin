@@ -134,7 +134,7 @@ export default async function CaseStudyPage({
             <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#F2E9DC]">
               Screenshots &amp; Walkthrough
             </h2>
-            <div className="mt-6 border-y border-[#8A8174]/25 bg-[#12100E] px-6 py-12 text-center">
+            <div className="filmy-glass mt-6 border-y border-[#8A8174]/25 px-6 py-12 text-center">
               <p className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
                 TODO: Add {meta.shortTitle} screenshots or demo video
               </p>

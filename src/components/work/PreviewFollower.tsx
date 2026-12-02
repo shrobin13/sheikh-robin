@@ -60,7 +60,7 @@ export function PreviewFollower({
             animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)", opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="w-72 bg-[#141210] p-5 border-t-2"
+            className="filmy-glass w-72 p-5 border-t-2"
             style={{ borderTopColor: project.previewAccent }}
           >
             <p className="font-mono text-[10px] tracking-[0.2em] text-[#8A8174] uppercase">

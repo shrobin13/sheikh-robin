@@ -273,7 +273,7 @@ function PinnedFilmFrame({
   return (
     <motion.article
       style={{ scale, opacity }}
-      className={`relative flex-none border-y border-[#F2E9DC]/20 bg-transparent px-10 py-7 md:px-12 md:py-9 will-change-transform ${
+      className={`filmy-glass relative flex-none border-y border-[#F2E9DC]/20 px-10 py-7 md:px-12 md:py-9 will-change-transform ${
         project.lead ? "w-[min(72vw,880px)]" : "w-[min(56vw,640px)]"
       }`}
     >
@@ -356,7 +356,7 @@ function StaticFilmFrame({
   const frameNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="relative border-y border-[#F2E9DC]/20 bg-transparent px-7 py-6">
+    <article className="filmy-glass relative border-y border-[#F2E9DC]/20 px-7 py-6">
       <div
         aria-hidden="true"
         style={SPROCKET_STYLE}

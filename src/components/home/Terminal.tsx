@@ -77,7 +77,7 @@ export function Terminal() {
     <div
       ref={scope}
       aria-label="Developer API response from /api/robin"
-      className="border border-[#F2E9DC]/20 bg-transparent py-4 px-5"
+      className="filmy-glass border border-[#F2E9DC]/20 py-4 px-5"
     >
       <div className="mb-3 flex items-center justify-between border-b border-[#8A8174]/20 pb-2.5 font-mono text-xs tracking-[0.14em] text-[#A89F92]">
         <span>
