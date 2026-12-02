@@ -120,12 +120,12 @@ export function Architecture({ slug }: { slug: string }) {
               aria-label="NoteKoi 6-role RBAC hierarchy"
             >
               {[
-                { x: 140, y: 10, label: "SUPER_ADMIN" },
-                { x: 140, y: 65, label: "INSTITUTE_ADMIN" },
-                { x: 40, y: 120, label: "DEPT_ADMIN" },
-                { x: 240, y: 120, label: "MODERATOR" },
-                { x: 40, y: 170, label: "CR" },
-                { x: 240, y: 170, label: "STUDENT" },
+                { x: 140, y: 10, label: "PLATFORM ADMIN" },
+                { x: 140, y: 65, label: "SUB ADMIN" },
+                { x: 40, y: 120, label: "TEACHER" },
+                { x: 240, y: 120, label: "CR / CO-CR" },
+                { x: 40, y: 170, label: "STUDENT" },
+                { x: 240, y: 170, label: "GUEST" },
               ].map((node) => (
                 <g key={node.label}>
                   <rect

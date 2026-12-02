@@ -44,7 +44,7 @@ pnpm build
 ## TODO Placeholders
 
 - `public/resume.pdf`: Replace placeholder 1-page PDF with final resume PDF.
-- `content/projects/notekoi.mdx`: Add `liveUrl` and `docsUrl` (Swagger / OpenAPI) when deployed, plus screenshots/demo video.
+- `content/projects/notekoi.mdx`: Add `liveUrl` when deployed, plus screenshots/demo video.
 - `content/projects/fecpc.mdx`: Add `liveUrl` and `docsUrl`, plus screenshots/demo video.
 - `content/projects/gearup.mdx`: Add `docsUrl`, plus screenshots/demo video.
 - `content/projects/ledgerlens.mdx`: Add `githubUrl`, `liveUrl`, `docsUrl`, and screenshots/demo video.

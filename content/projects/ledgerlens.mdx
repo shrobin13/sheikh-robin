@@ -6,12 +6,13 @@ lead: false
 year: "2026"
 role: "Android Developer"
 category: "Android"
-outcome: "Offline-first Android personal finance and receipt tracker built around local-first reliability."
+outcome: "Offline-first Android finance & receipt tracker with Jetpack Compose, Room, Hilt, CameraX + ML Kit OCR, and a Java 17 CSV exporter."
 stack:
   - "Kotlin"
   - "Java"
   - "Android SDK"
-  - "Local Storage"
+  - "Room"
+  - "Jetpack Compose"
 githubUrl: "TODO"
 liveUrl: "TODO"
 docsUrl: "TODO"
@@ -20,18 +21,20 @@ previewAccent: "#C9A66B"
 
 ## Problem & Audience
 
-Personal expense logging fails when an app requires an active internet connection just to record a cash purchase or receipt on the go.
+Personal expense logging breaks down when recording a cash purchase or scanning a paper receipt requires an active internet connection or loses precision to floating-point rounding.
 
 ## What I Personally Built
 
-- Designed around local-first reliability in Kotlin and Java on the Android SDK with zero dependency on constant network connectivity.
-- Structured the codebase iteratively through phased architectural specifications.
+- Built the `:app` module in Kotlin 2.1.0 + Jetpack Compose (Material 3) using Clean Architecture: Room (`LedgerDatabase`, transactions, budgets, exchange rates), Preferences DataStore, Hilt DI, WorkManager (`DailyBudgetReminderWorker`, `ExchangeRateSyncWorker`), and `BiometricAuthManager`.
+- Implemented on-device receipt scanning with CameraX + ML Kit Text Recognition (`ParseReceiptTextUseCase`) and `Long` minor-unit + `BigDecimal` currency math (`MoneyUtils`, `ConvertCurrencyUseCase`).
+- Built `:exporter-java`, a pure Java 17 library implementing RFC 4180 CSV escaping (`CsvReceiptExporter`) with `@NotNull`/`@Nullable` contracts, plus unit tests across both `:app` and `:exporter-java`.
 
 ## Key Decisions & Trade-offs
 
-- **Local storage first**: Guaranteed instant capture and deterministic offline reads, deferring cloud sync complexity until core ledger integrity was solid.
+- **Minor-unit `Long` + `BigDecimal` over `Double`**: Eliminated floating-point rounding drift in ledger totals and currency conversions at the cost of explicit formatting boundaries in the UI.
+- **Separate pure Java 17 `:exporter-java` module**: Kept RFC 4180 CSV serialization decoupled from Android framework dependencies so it stays fast to unit test on the JVM.
 
 ## Challenges & What I'd Improve
 
-- **Schema evolution**: Planning local database migrations early is essential before adding receipt attachments or export formats.
-- **Next improvements**: Publish the repository (TODO) and add encrypted local backup export.
+- **Biometric lock lifecycle**: Ensuring `AppLockStateHolder` locks reliably on background transitions via `ProcessLifecycleOwner` without interrupting CameraX receipt capture.
+- **Next improvements**: Push the local repository to GitHub (`githubUrl: TODO`) and add encrypted backup export.

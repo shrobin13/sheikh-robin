@@ -27,12 +27,12 @@ function FrameArtwork({
     return (
       <svg viewBox="0 0 360 110" className="h-24 w-full" aria-hidden="true">
         {[
-          { x: 115, y: 8, label: "SUPER" },
-          { x: 25, y: 44, label: "INSTITUTE" },
-          { x: 115, y: 44, label: "MOD" },
-          { x: 205, y: 44, label: "DEPT" },
-          { x: 70, y: 80, label: "CR" },
-          { x: 165, y: 80, label: "STUDENT" },
+          { x: 115, y: 8, label: "PLATFORM" },
+          { x: 25, y: 44, label: "SUB ADMIN" },
+          { x: 115, y: 44, label: "TEACHER" },
+          { x: 205, y: 44, label: "CR / CO-CR" },
+          { x: 70, y: 80, label: "STUDENT" },
+          { x: 165, y: 80, label: "GUEST" },
         ].map((n) => (
           <g key={n.label}>
             <rect

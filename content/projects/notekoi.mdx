@@ -6,7 +6,7 @@ lead: true
 year: "2026"
 role: "Lead Backend & Full-Stack Engineer"
 category: "Full-Stack & Backend"
-outcome: "REST API with 6-role RBAC, JWT access/refresh rotation, email OTP verification, moderation queues, and Redis caching across colleges."
+outcome: "Governed academic resource platform across Express 5, PostgreSQL/Prisma 7, Redis, Next.js, and Kotlin/Compose Android."
 stack:
   - "Node.js"
   - "Express"
@@ -17,28 +17,28 @@ stack:
   - "Next.js"
 githubUrl: "https://github.com/shrobin13/NoteKoi---A-Centralized-Resource-Sharing-Platform"
 liveUrl: "TODO"
-docsUrl: "TODO"
+docsUrl: "https://github.com/shrobin13/NoteKoi---A-Centralized-Resource-Sharing-Platform/blob/main/docs/api-contract.md"
 previewAccent: "#E2552D"
 ---
 
 ## Problem & Audience
 
-College students across departments and campuses share lecture notes, past question papers, and lab sheets through fragmented messaging threads where files expire and duplicates pile up. NoteKoi centralizes academic resources per institution while keeping moderation accountable through structured review queues.
+Academic materials across colleges—lecture notes, past papers, and lab sheets—get scattered across messaging threads, personal drives, and batch groups. NoteKoi replaces ad-hoc link sharing with an institutional hierarchy (`College -> Department -> Session / Batch -> Courses -> Semester Catalog -> College Categories -> Resources -> Versioned Files`) serving Guests, Students, CRs / Co-CRs, Teachers, Sub Admins, and Platform Admins.
 
 ## What I Personally Built
 
-- Designed and implemented the Express + TypeScript REST API with strict request validation and centralized error handling.
-- Built the six-role RBAC matrix (`STUDENT`, `CR`, `MODERATOR`, `DEPARTMENT_ADMIN`, `INSTITUTE_ADMIN`, `SUPER_ADMIN`) enforced at route and resource-ownership boundaries.
-- Implemented JWT access and refresh token pairs, email OTP verification, moderation review queues, and user notification feeds backed by PostgreSQL, Prisma ORM, and Redis.
-- Built the Next.js client integration consuming the API.
+- Architected the Express 5 + TypeScript REST API (`/api/v1`) with Zod validation, centralized error envelopes, and controller/service/route/validation modules.
+- Implemented scoped six-role RBAC (`Guest`, `Student`, `CR / Co-CR`, `Teacher`, `Sub Admin`, `Platform Admin`) plus separate email verification and profile approval gates (`PENDING_VERIFICATION`, `ACTIVE`, `REJECTED`, `SUSPENDED`).
+- Built the `PRIVATE`, `COLLEGE`, `PERMITTED`, and `PLATFORM` audience visibility matrix (`visibility.ts`), immutable content-hashed resource versions (`PENDING -> IN_REVIEW -> APPROVED / REJECTED -> SUPERSEDED`), and 50 MB streamed downloads (Google Drive in production, local disk in dev).
+- Wired Redis fixed-window rate limiting (fail-closed) alongside JWT access tokens and 300-second scoped upload tokens, paired with a Next.js same-origin `/api` httpOnly cookie proxy and a modular Kotlin/Jetpack Compose Android client.
 
 ## Key Decisions & Trade-offs
 
-- **PostgreSQL + Prisma over MongoDB**: Academic hierarchies (institution -> department -> course -> resource -> review) are inherently relational. Foreign keys and transactional state transitions prevented orphaned review items, at the cost of explicit schema migrations.
-- **Short-lived JWT access tokens + Redis-backed refresh/session state**: Kept stateless verification fast on read endpoints while retaining the ability to revoke sessions on password reset or role demotion.
-- **Moderation queue before public listing**: Reduced spam and misclassified uploads at the cost of an extra review step handled by CRs and moderators.
+- **PostgreSQL + Prisma 7 over document stores**: Institutional hierarchies and versioned moderation states require strict foreign keys and transactional transitions; keeping `SUPERSEDED` history ensures an approved version stays live while a newer upload awaits review.
+- **Same-origin `/api` proxy + fail-closed Redis rate limiting**: Keeps web auth cookies first-party (`httpOnly`) and protects sensitive auth/upload routes even if Redis drops, at the cost of requiring Redis in every non-test runtime.
+- **Dual storage adapter (Google Drive / local disk)**: Allows zero-cloud local development and integration testing while refusing local disk storage in production.
 
 ## Challenges & What I'd Improve
 
-- **Role permission drift**: Early middleware checked role names inline; refactoring to capability-based guards made six-role maintenance predictable.
-- **Next improvements**: Add full OpenAPI/Swagger documentation (TODO), rate-limiting telemetry per endpoint, and automated integration test suites against ephemeral Postgres + Redis containers.
+- **Scope & precedence drift**: Early role checks risked ignoring batch/college boundaries; centralizing role + scope verification in middleware and `visibility.ts` kept list and detail queries consistent across web and Android.
+- **Next improvements**: Deploy the hosted API + web console (`liveUrl: TODO`) and generate an interactive Swagger/OpenAPI UI directly from `docs/api-contract.md`.
