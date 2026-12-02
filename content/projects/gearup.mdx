@@ -1,0 +1,42 @@
+---
+order: 2
+title: "GearUp: Equipment Rental Marketplace"
+shortTitle: "GearUp"
+lead: false
+year: "2026"
+role: "Frontend Engineer"
+category: "Frontend"
+outcome: "Multi-role rental marketplace frontend with role-specific dashboards, route guards, TanStack Query caching, and Stripe checkout."
+stack:
+  - "Next.js"
+  - "React"
+  - "TypeScript"
+  - "Tailwind"
+  - "TanStack Query"
+  - "Stripe"
+  - "Vercel"
+githubUrl: "https://github.com/shrobin13/b7a5-frontend-gearup"
+liveUrl: "https://gearup-lilac.vercel.app"
+docsUrl: "TODO"
+previewAccent: "#C9A66B"
+---
+
+## Problem & Audience
+
+Renting specialized camera, audio, or field gear requires trust between renters, equipment providers, and platform admins—each needing different workflows without leaking protected routes.
+
+## What I Personally Built
+
+- Built role-specific interfaces for customers, providers, and admins with route guards and persistent session handling.
+- Integrated TanStack Query for server-state caching, optimistic UI updates, and form validation.
+- Wired the end-to-end Stripe checkout flow and deployed to Vercel.
+
+## Key Decisions & Trade-offs
+
+- **TanStack Query over custom fetch hooks**: Eliminated stale dashboard state across role switches via deterministic query-key invalidation, at a small bundle-size cost.
+- **Route guards at layout + middleware boundaries**: Prevented flash of unauthorized UI before redirect.
+
+## Challenges & What I'd Improve
+
+- **Checkout state reconciliation**: Handling browser back-navigation after Stripe redirect required careful idempotent status polling.
+- **Next improvements**: Add end-to-end Playwright coverage for the checkout and provider inventory flows.

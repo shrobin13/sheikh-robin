@@ -1,0 +1,28 @@
+---
+title: "JWT refresh tokens: what I got wrong first"
+date: "2026-11-18"
+summary: "Why stateless refresh tokens alone aren't enough, and how Redis revocation fixed session hygiene."
+tags:
+  - "Auth"
+  - "JWT"
+  - "Redis"
+draft: true
+---
+
+*Placeholder draft — documenting early mistakes with token expiry and revocation.*
+
+My first JWT implementation issued a 15-minute access token and a 7-day refresh token, both purely stateless. That worked until a user changed their password or got demoted from a moderator role—the old refresh token stayed valid for days.
+
+## Fixing revocation with Redis
+
+Storing a refresh token family ID (or `jti`) in Redis with a TTL matching the refresh window lets you keep access token verification stateless while making logout, password reset, and token rotation immediately enforceable:
+
+```typescript
+export async function revokeSession(redis: { del: (key: string) => Promise<number> }, userId: string, jti: string) {
+  await redis.del(`refresh:${userId}:${jti}`);
+}
+```
+
+## Takeaway
+
+Access tokens buy speed; stateful refresh tracking buys control when trust changes.

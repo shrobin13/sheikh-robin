@@ -1,0 +1,38 @@
+---
+order: 3
+title: "FECPC: Programming Club Platform"
+shortTitle: "FECPC"
+lead: false
+year: "2026"
+role: "Full-Stack Contributor (2nd largest in 3-person team)"
+category: "Full-Stack & Backend"
+outcome: "Collaborative club platform for Faridpur Engineering College Programming Club covering events, alumni, announcements, and polls."
+stack:
+  - "Next.js"
+  - "TypeScript"
+  - "NestJS"
+  - "PostgreSQL"
+  - "Git"
+githubUrl: "https://github.com/Rafi-Sama/FECPC"
+liveUrl: "TODO"
+docsUrl: "TODO"
+previewAccent: "#E2552D"
+---
+
+## Problem & Audience
+
+Faridpur Engineering College Programming Club needed a central home for contest announcements, member rosters, alumni directories, polls, and club finance tracking.
+
+## What I Personally Built
+
+- Second-largest contributor on a 3-person engineering team collaborating via Git branches and GitHub pull requests.
+- Built Next.js and TypeScript modules for event management, alumni, announcements, polls, members, and club finance, connected to a NestJS + PostgreSQL backend.
+
+## Key Decisions & Trade-offs
+
+- **Feature-branch PR workflow**: Enforced code review across the 3-person team, slowing initial merges slightly while catching type mismatches between NestJS DTOs and Next.js forms early.
+
+## Challenges & What I'd Improve
+
+- **Shared contract discipline**: Keeping frontend types aligned with NestJS DTOs highlighted the value of shared schema packages or OpenAPI codegen.
+- **Next improvements**: Automate API client type generation from NestJS Swagger decorators.

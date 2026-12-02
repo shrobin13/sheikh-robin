@@ -1,0 +1,30 @@
+---
+title: "How I approach DP problems"
+date: "2026-11-25"
+summary: "Notes from 190+ algorithmic problems on Codeforces and LeetCode: defining state before writing loops."
+tags:
+  - "C++"
+  - "Dynamic Programming"
+  - "Algorithms"
+draft: true
+---
+
+*Placeholder draft — collecting patterns from Codeforces and LeetCode practice.*
+
+Most dynamic programming bugs happen before a single line of C++ is written: the state doesn't capture everything needed for the transition, or the base case leaks into invalid transitions.
+
+## My 4-step checklist
+
+1. **State in plain English**: Write down what `dp[i][j]` means as a sentence.
+2. **Transition**: Express `dp[i][j]` strictly from smaller subproblems.
+3. **Base case & unreachable sentinel**: Use `-INF` or `INF` deliberately so invalid paths never win `min`/`max`.
+4. **Order of evaluation**: Only compress dimensions after the 2D table passes sample cases.
+
+```cpp
+// Example: 0/1 knapsack 1D compression after verifying 2D transitions
+for (int i = 0; i < n; ++i) {
+  for (int w = W; w >= weight[i]; --w) {
+    dp[w] = max(dp[w], dp[w - weight[i]] + value[i]);
+  }
+}
+```

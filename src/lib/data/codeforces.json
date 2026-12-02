@@ -1,0 +1,46 @@
+{
+  "handle": "sheikhrobin",
+  "rating": 866,
+  "maxRating": 866,
+  "rank": "newbie",
+  "solvedCount": 151,
+  "ratingHistory": [
+    {
+      "contestId": 1950,
+      "contestName": "Codeforces Round 937 (Div. 4)",
+      "rating": 356,
+      "rank": 26396,
+      "timestamp": 1711645200
+    },
+    {
+      "contestId": 1992,
+      "contestName": "Codeforces Round 957 (Div. 3)",
+      "rating": 582,
+      "rank": 23120,
+      "timestamp": 1720716600
+    },
+    {
+      "contestId": 1996,
+      "contestName": "Codeforces Round 962 (Div. 3)",
+      "rating": 716,
+      "rank": 24532,
+      "timestamp": 1722013500
+    },
+    {
+      "contestId": 2014,
+      "contestName": "Codeforces Round 974 (Div. 3)",
+      "rating": 770,
+      "rank": 20538,
+      "timestamp": 1726938000
+    },
+    {
+      "contestId": 2275,
+      "contestName": "Codeforces Round 1125 (Div. 3)",
+      "rating": 866,
+      "rank": 11608,
+      "timestamp": 1791393300
+    }
+  ],
+  "fetchedAt": "2026-12-02T11:45:50.533Z",
+  "source": "codeforces-api"
+}

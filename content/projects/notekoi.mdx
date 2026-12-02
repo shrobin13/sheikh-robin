@@ -1,0 +1,44 @@
+---
+order: 1
+title: "NoteKoi: Academic Resource-Sharing Platform"
+shortTitle: "NoteKoi"
+lead: true
+year: "2026"
+role: "Lead Backend & Full-Stack Engineer"
+category: "Full-Stack & Backend"
+outcome: "REST API with 6-role RBAC, JWT access/refresh rotation, email OTP verification, moderation queues, and Redis caching across colleges."
+stack:
+  - "Node.js"
+  - "Express"
+  - "TypeScript"
+  - "PostgreSQL"
+  - "Prisma"
+  - "Redis"
+  - "Next.js"
+githubUrl: "https://github.com/shrobin13/NoteKoi---A-Centralized-Resource-Sharing-Platform"
+liveUrl: "TODO"
+docsUrl: "TODO"
+previewAccent: "#E2552D"
+---
+
+## Problem & Audience
+
+College students across departments and campuses share lecture notes, past question papers, and lab sheets through fragmented messaging threads where files expire and duplicates pile up. NoteKoi centralizes academic resources per institution while keeping moderation accountable through structured review queues.
+
+## What I Personally Built
+
+- Designed and implemented the Express + TypeScript REST API with strict request validation and centralized error handling.
+- Built the six-role RBAC matrix (`STUDENT`, `CR`, `MODERATOR`, `DEPARTMENT_ADMIN`, `INSTITUTE_ADMIN`, `SUPER_ADMIN`) enforced at route and resource-ownership boundaries.
+- Implemented JWT access and refresh token pairs, email OTP verification, moderation review queues, and user notification feeds backed by PostgreSQL, Prisma ORM, and Redis.
+- Built the Next.js client integration consuming the API.
+
+## Key Decisions & Trade-offs
+
+- **PostgreSQL + Prisma over MongoDB**: Academic hierarchies (institution -> department -> course -> resource -> review) are inherently relational. Foreign keys and transactional state transitions prevented orphaned review items, at the cost of explicit schema migrations.
+- **Short-lived JWT access tokens + Redis-backed refresh/session state**: Kept stateless verification fast on read endpoints while retaining the ability to revoke sessions on password reset or role demotion.
+- **Moderation queue before public listing**: Reduced spam and misclassified uploads at the cost of an extra review step handled by CRs and moderators.
+
+## Challenges & What I'd Improve
+
+- **Role permission drift**: Early middleware checked role names inline; refactoring to capability-based guards made six-role maintenance predictable.
+- **Next improvements**: Add full OpenAPI/Swagger documentation (TODO), rate-limiting telemetry per endpoint, and automated integration test suites against ephemeral Postgres + Redis containers.

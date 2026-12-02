@@ -1,0 +1,36 @@
+---
+title: "Designing RBAC for six roles"
+date: "2026-11-10"
+summary: "Moving from scattered role-name checks to capability guards and scoped ownership in NoteKoi."
+tags:
+  - "RBAC"
+  - "PostgreSQL"
+  - "TypeScript"
+draft: true
+---
+
+*Placeholder draft — expanding with full benchmarks and Prisma policy examples.*
+
+When an academic platform spans students, class representatives, moderators, department admins, institute admins, and super admins, checking `req.user.role === "ADMIN"` breaks down almost immediately.
+
+## The shift from role names to capabilities
+
+Instead of hardcoding role arrays in every route handler, map each role to explicit permissions (`resource:approve`, `resource:submit`, `scope:department`) and enforce tenant scope alongside capability checks:
+
+```typescript
+type Role =
+  | "STUDENT"
+  | "CR"
+  | "MODERATOR"
+  | "DEPARTMENT_ADMIN"
+  | "INSTITUTE_ADMIN"
+  | "SUPER_ADMIN";
+
+export function canModerate(role: Role): boolean {
+  return role === "MODERATOR" || role === "DEPARTMENT_ADMIN" || role === "INSTITUTE_ADMIN" || role === "SUPER_ADMIN";
+}
+```
+
+## Takeaway
+
+Separate **who you are** (role), **what you can do** (permission), and **where you can do it** (institution/department scope).
