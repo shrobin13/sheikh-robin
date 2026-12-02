@@ -24,7 +24,7 @@ export function SplitLine({ lines, className = "" }: SplitLineProps) {
           : [line.text];
 
         return (
-          <span key={index} className="block overflow-hidden">
+          <span key={index} className="block overflow-hidden pb-[0.12em]">
             <motion.span
               className="block will-change-transform"
               initial={reducedMotion ? false : { y: "110%", opacity: 0.01 }}

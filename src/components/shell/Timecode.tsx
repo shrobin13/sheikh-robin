@@ -51,7 +51,7 @@ export function Timecode() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed bottom-6 right-5 z-40 hidden sm:flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#8A8174]"
+      className="pointer-events-none fixed bottom-6 right-5 z-40 hidden sm:flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-[#A89F92]"
     >
       <span className="h-1.5 w-1.5 rounded-full bg-[#E2552D]" />
       <span>

@@ -39,8 +39,8 @@ export function Credits() {
         aria-labelledby="credits-heading"
         className="mx-auto max-w-6xl px-6 py-20 md:px-10 text-center"
       >
-        <div className="space-y-4 border-t border-[#8A8174]/25 pt-14">
-          <p className="font-mono text-xs tracking-[0.22em] text-[#8A8174] uppercase">
+        <div className="space-y-4 border-t border-[#A89F92]/25 pt-14">
+          <p className="font-mono text-xs tracking-[0.22em] text-[#A89F92] uppercase">
             FINALE — CREDITS
           </p>
           <p className="text-sm text-[#C9A66B]">
@@ -53,7 +53,7 @@ export function Credits() {
           >
             Let&apos;s build <span className="italic text-[#E2552D]">something.</span>
           </h2>
-          <p className="text-sm text-[#8A8174]">
+          <p className="text-sm text-[#A89F92]">
             Available {SITE.window} · Remote internships &amp; junior roles
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
@@ -91,7 +91,7 @@ export function Credits() {
         >
           {CREDIT_LINES.map((item) => (
             <div key={item.role} className="space-y-1.5 px-4">
-              <p className="font-mono text-xs tracking-[0.22em] text-[#8A8174] uppercase">
+              <p className="font-mono text-xs tracking-[0.22em] text-[#A89F92] uppercase">
                 {item.role}
               </p>
               <p className="font-display text-3xl sm:text-4xl text-[#F2E9DC]">
@@ -106,7 +106,7 @@ export function Credits() {
           style={{ opacity: ctaOpacity, y: ctaY }}
           className="relative z-10 max-w-2xl text-center will-change-transform"
         >
-          <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
+          <p className="font-mono text-xs tracking-[0.24em] text-[#A89F92] uppercase">
             FINALE — ROLL CREDITS
           </p>
 
@@ -168,7 +168,7 @@ export function Credits() {
               height="36"
               viewBox="0 0 28 36"
               fill="none"
-              className="text-[#8A8174] will-change-transform"
+              className="text-[#A89F92] will-change-transform"
               style={{ transformOrigin: "bottom" }}
               animate={{ rotate: [-1.5, 1.5] }}
               transition={{

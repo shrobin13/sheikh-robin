@@ -4,7 +4,13 @@ import {
   MotionConfig,
   useReducedMotion as useFramerReducedMotion,
 } from "framer-motion";
-import { createContext, useContext, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ease } from "@/lib/motion";
 
 const ReducedMotionContext = createContext<boolean>(false);
@@ -29,6 +35,14 @@ export function ReducedMotionProvider({
     getStaticParamSnapshot,
     () => false
   );
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setHydrated(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const activeReduced = hydrated ? prefersReduced || isStaticParam : false;
 
   return (
     <MotionConfig
@@ -38,7 +52,7 @@ export function ReducedMotionProvider({
         ease,
       }}
     >
-      <ReducedMotionContext.Provider value={prefersReduced || isStaticParam}>
+      <ReducedMotionContext.Provider value={activeReduced}>
         {children}
       </ReducedMotionContext.Provider>
     </MotionConfig>

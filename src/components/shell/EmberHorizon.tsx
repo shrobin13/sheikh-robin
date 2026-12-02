@@ -112,7 +112,7 @@ function AshCanvas({ reducedMotion }: { reducedMotion: boolean }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-1"
+      className="pointer-events-none fixed inset-0 -z-10"
     />
   );
 }
@@ -124,17 +124,19 @@ export function EmberHorizon() {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
 
   return (
-    <>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
       <motion.div
-        aria-hidden="true"
         style={
           reducedMotion
             ? { opacity: 0.65 }
             : { opacity, scale, transformOrigin: "50% 100%" }
         }
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(120%_55%_at_50%_108%,rgba(226,85,45,0.38),transparent_70%)] will-change-transform"
+        className="absolute inset-0 bg-[radial-gradient(120%_55%_at_50%_108%,rgba(226,85,45,0.38),transparent_70%)] will-change-transform"
       />
       <AshCanvas reducedMotion={reducedMotion} />
-    </>
+    </div>
   );
 }

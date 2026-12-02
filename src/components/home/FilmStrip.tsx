@@ -41,7 +41,7 @@ function FrameArtwork({
               width="76"
               height="22"
               fill="#0B0A09"
-              stroke="#8A8174"
+              stroke="#A89F92"
               strokeOpacity="0.45"
             />
             <text
@@ -101,7 +101,7 @@ function FrameArtwork({
               width="90"
               height="22"
               fill="#0B0A09"
-              stroke="#8A8174"
+              stroke="#A89F92"
               strokeOpacity="0.45"
             />
             <text
@@ -176,7 +176,7 @@ function FrameArtwork({
               y1="55"
               x2={node.x}
               y2={node.y < 55 ? 36 : 72}
-              stroke="#8A8174"
+              stroke="#A89F92"
               strokeOpacity="0.5"
             />
             <text
@@ -209,7 +209,7 @@ function FrameArtwork({
             width="88"
             height="32"
             fill="#0B0A09"
-            stroke="#8A8174"
+            stroke="#A89F92"
             strokeOpacity="0.45"
           />
           <text
@@ -235,7 +235,7 @@ function FrameArtwork({
         x="180"
         y="92"
         textAnchor="middle"
-        fill="#8A8174"
+        fill="#A89F92"
         fontSize="8"
         fontFamily="monospace"
       >
@@ -273,7 +273,7 @@ function PinnedFilmFrame({
   return (
     <motion.article
       style={{ scale, opacity }}
-      className={`relative flex-none border-y border-[#8A8174]/25 bg-[#100E0C]/85 px-10 py-7 md:px-12 md:py-9 will-change-transform ${
+      className={`relative flex-none border-y border-[#F2E9DC]/20 bg-black/30 px-10 py-7 md:px-12 md:py-9 will-change-transform ${
         project.lead ? "w-[min(72vw,880px)]" : "w-[min(56vw,640px)]"
       }`}
     >
@@ -292,14 +292,14 @@ function PinnedFilmFrame({
         <span className="font-mono text-2xl font-light tracking-tight text-[#E2552D]">
           {frameNumber}
         </span>
-        <span className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase">
+        <span className="font-mono text-xs tracking-[0.18em] text-[#A89F92] uppercase">
           {project.lead ? "LEAD · " : ""}
           {project.year}
         </span>
       </div>
 
       {/* SVG artwork panel with push-in */}
-      <div className="my-5 overflow-hidden border-y border-[#8A8174]/15 bg-[#0B0A09]/70 px-3 py-3">
+      <div className="my-5 overflow-hidden border-y border-[#A89F92]/15 bg-black/25 px-3 py-3">
         <motion.div style={{ scale: push }} className="will-change-transform">
           <FrameArtwork slug={project.slug} draw={draw} />
         </motion.div>
@@ -314,11 +314,11 @@ function PinnedFilmFrame({
         </Link>
       </h3>
 
-      <p className="mt-2.5 line-clamp-2 text-sm text-[#8A8174]">
+      <p className="mt-2.5 line-clamp-2 text-sm text-[#A89F92]">
         {project.outcome}
       </p>
 
-      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[#8A8174]/15 pt-4 font-mono text-xs tracking-[0.08em] text-[#8A8174] uppercase">
+      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[#A89F92]/15 pt-4 font-mono text-xs tracking-[0.08em] text-[#A89F92] uppercase">
         {project.stack.map((tech) => (
           <span key={tech}>{tech}</span>
         ))}
@@ -336,7 +336,7 @@ function PinnedFilmFrame({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs tracking-[0.14em] text-[#8A8174] uppercase hover:text-[#F2E9DC]"
+            className="font-mono text-xs tracking-[0.14em] text-[#A89F92] uppercase hover:text-[#F2E9DC]"
           >
             GitHub ↗
           </a>
@@ -356,7 +356,7 @@ function StaticFilmFrame({
   const frameNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="relative border-y border-[#8A8174]/25 bg-[#100E0C]/85 px-7 py-6">
+    <article className="relative border-y border-[#F2E9DC]/20 bg-black/30 px-7 py-6">
       <div
         aria-hidden="true"
         style={SPROCKET_STYLE}
@@ -371,11 +371,11 @@ function StaticFilmFrame({
         <span className="font-mono text-2xl font-light text-[#E2552D]">
           {frameNumber}
         </span>
-        <span className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase">
+        <span className="font-mono text-xs tracking-[0.18em] text-[#A89F92] uppercase">
           {project.year}
         </span>
       </div>
-      <div className="my-4 border-y border-[#8A8174]/15 bg-[#0B0A09]/70 px-3 py-3">
+      <div className="my-4 border-y border-[#A89F92]/15 bg-black/25 px-3 py-3">
         <FrameArtwork slug={project.slug} />
       </div>
       <h3 className="font-display text-4xl leading-[1.04] tracking-tight text-[#F2E9DC]">
@@ -383,10 +383,10 @@ function StaticFilmFrame({
           {project.shortTitle}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-2 text-sm text-[#8A8174]">
+      <p className="mt-2 line-clamp-2 text-sm text-[#A89F92]">
         {project.outcome}
       </p>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#8A8174]/15 pt-3 font-mono text-xs text-[#8A8174] uppercase">
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#A89F92]/15 pt-3 font-mono text-xs text-[#A89F92] uppercase">
         {project.stack.map((tech) => (
           <span key={tech}>{tech}</span>
         ))}
@@ -439,15 +439,9 @@ export function FilmStrip({ projects }: { projects: ProjectMeta[] }) {
   });
 
   return (
-    <section aria-labelledby="work-heading" className="relative">
+    <section aria-label="Selected projects reel" className="relative">
       <div className="mx-auto max-w-6xl px-6 pb-4 md:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#8A8174]/25 pt-6">
-          <h2
-            id="work-heading"
-            className="font-display text-3xl md:text-4xl tracking-tight text-[#F2E9DC]"
-          >
-            Selected Reels
-          </h2>
+        <div className="flex items-center justify-end border-t border-[#F2E9DC]/15 pt-4">
           <Link
             href="/work"
             className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase hover:text-[#E2552D]"
@@ -487,7 +481,7 @@ export function FilmStrip({ projects }: { projects: ProjectMeta[] }) {
                 {String(activeFrame).padStart(2, "0")} /{" "}
                 {String(projects.length).padStart(2, "0")}
               </span>
-              <div className="h-px flex-1 bg-[#8A8174]/25">
+              <div className="h-px flex-1 bg-[#A89F92]/25">
                 <motion.div
                   style={{ scaleX: p }}
                   className="h-full origin-left bg-[#E2552D] will-change-transform"

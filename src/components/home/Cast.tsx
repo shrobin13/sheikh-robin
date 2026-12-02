@@ -121,7 +121,7 @@ function SkillCount({
 
   const value = reducedMotion || !active ? count : display;
   return (
-    <span className="font-mono text-xs text-[#8A8174] min-w-[3ch] text-right tabular-nums">
+    <span className="font-mono text-xs text-[#A89F92] min-w-[3ch] text-right tabular-nums">
       ×{value}
     </span>
   );
@@ -160,7 +160,7 @@ function TierSection({
         ? "text-[clamp(1.625rem,3.4vw,2.375rem)]"
         : tier.key === "sup"
           ? "text-2xl"
-          : "text-[22px] text-[#8A8174]";
+          : "text-[22px] text-[#A89F92]";
 
   return (
     <section
@@ -179,7 +179,7 @@ function TierSection({
 
       <h3 className="font-mono text-xs tracking-[0.14em] text-[#C9A66B] uppercase md:sticky md:top-20 md:self-start mt-1.5">
         {tier.title}
-        <small className="mt-1.5 block font-normal text-xs tracking-[0.04em] text-[#8A8174] normal-case">
+        <small className="mt-1.5 block font-normal text-xs tracking-[0.04em] text-[#A89F92] normal-case">
           {tier.description}
         </small>
       </h3>
@@ -225,7 +225,7 @@ function TierSection({
               />
 
               {skill.productions.length > 0 && (
-                <span className="flex w-full md:w-auto flex-wrap justify-start md:justify-end gap-2 font-mono text-xs text-[#8A8174]">
+                <span className="flex w-full md:w-auto flex-wrap justify-start md:justify-end gap-2 font-mono text-xs text-[#A89F92]">
                   {skill.productions.map((id) => {
                     const tagHit =
                       (focusProductions && focusProductions.includes(id)) ||
@@ -235,7 +235,7 @@ function TierSection({
                       <span
                         key={id}
                         className={`transition-colors duration-300 ${
-                          tagHit ? "text-[#E2552D]" : "text-[#8A8174]"
+                          tagHit ? "text-[#E2552D]" : "text-[#A89F92]"
                         }`}
                       >
                         {formatTag(id)} {PRODUCTIONS[id]}
@@ -281,7 +281,7 @@ export function Cast() {
       aria-labelledby="cast-heading"
       className="mx-auto max-w-6xl px-6 py-20 md:px-10"
     >
-      <div className="border-t border-[#8A8174]/25 pt-8">
+      <div className="border-t border-[#A89F92]/25 pt-8">
         <p className="font-mono text-xs tracking-[0.2em] text-[#C9A66B] uppercase">
           Scene 04 · The Cast
         </p>
@@ -301,7 +301,7 @@ export function Cast() {
           </motion.span>
         </h2>
 
-        <p className="mt-3 max-w-lg text-base text-[#8A8174]">
+        <p className="mt-3 max-w-lg text-base text-[#A89F92]">
           Every skill listed here shipped in a real project. Pick a production to
           see who appeared in it.
         </p>
@@ -368,7 +368,7 @@ export function Cast() {
         ))}
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[#8A8174]">
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[#A89F92]">
         <span>×3 means used in three productions</span>
         <span>Billing order follows real usage</span>
       </div>

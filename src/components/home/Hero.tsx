@@ -43,7 +43,7 @@ function MaskedRise({
   reducedMotion: boolean;
 }) {
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden pb-[0.15em] leading-[1.3]">
       <motion.div
         initial={reducedMotion ? false : { y: "100%", opacity: 0.01 }}
         animate={{ y: "0%", opacity: 1 }}
@@ -87,22 +87,25 @@ export function Hero() {
   // Only the headline fades and scales on scroll; facts, buttons, and terminal stay at opacity 1
   const headOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const headScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.06]);
+  const barScaleY = useTransform(scrollYProgress, [0, 0.6], [1, 1.35]);
   const termY = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   return (
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative min-h-svh pt-[11svh] pb-24"
+      className="relative min-h-[calc(100svh-4rem)] pt-[5.5svh] pb-16"
     >
-      {/* Top and bottom 7svh overlay letterbox bars */}
-      <div
+      {/* Top and bottom pure #000 full-bleed letterbox overlay bars */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[7svh] bg-[#060505]"
+        style={reducedMotion ? undefined : { scaleY: barScaleY }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[4svh] origin-top bg-black will-change-transform"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[7svh] bg-[#060505]"
+        style={reducedMotion ? undefined : { scaleY: barScaleY }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[4svh] origin-bottom bg-black will-change-transform"
       />
 
       <div className="mx-auto max-w-6xl px-6 md:px-10">
@@ -116,11 +119,11 @@ export function Hero() {
               ? undefined
               : { opacity: headOpacity, scale: headScale }
           }
-          className="mt-5 origin-top-left will-change-transform"
+          className="mt-3 origin-top-left will-change-transform"
         >
           <h1
             id="hero-heading"
-            className="font-display text-[clamp(2.85rem,8.5vw,8.5rem)] leading-[0.94] tracking-[-0.03em] text-[#F2E9DC]"
+            className="font-display text-[clamp(2.75rem,min(7vw,11svh),7.5rem)] leading-[0.94] tracking-[-0.03em] text-[#F2E9DC]"
           >
             <SplitLine
               lines={[
@@ -133,21 +136,21 @@ export function Hero() {
         </motion.div>
 
         {/* Two-column grid: left = stacked facts + CTAs, right = /api/robin terminal */}
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 border-t border-[#8A8174]/25 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="mt-6 grid grid-cols-1 items-start gap-8 border-t border-[#F2E9DC]/15 pt-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           {/* Left column: name, role, live availability, buttons */}
-          <div className="space-y-5">
+          <div className="space-y-3">
             <MaskedRise index={0} reducedMotion={reducedMotion}>
-              <p className="font-mono text-sm md:text-base tracking-[0.16em] text-[#F2E9DC] uppercase md:whitespace-nowrap">
+              <p className="font-mono text-sm md:text-base tracking-[0.15em] text-[#F2E9DC] uppercase md:whitespace-nowrap">
                 {SITE.name}
               </p>
             </MaskedRise>
 
             <MaskedRise index={1} reducedMotion={reducedMotion}>
-              <p className="text-lg text-[#C9A66B]">{SITE.role}</p>
+              <p className="text-base md:text-lg text-[#C9A66B]">{SITE.role}</p>
             </MaskedRise>
 
             <MaskedRise index={2} reducedMotion={reducedMotion}>
-              <div className="space-y-1.5 pt-1 text-[13px] leading-relaxed">
+              <div className="space-y-1 text-[13px] leading-[1.4]">
                 <p className="flex flex-wrap items-center gap-2 text-[#F2E9DC]">
                   <span
                     aria-hidden="true"
@@ -168,9 +171,7 @@ export function Hero() {
                     </span>
                   )}
                 </p>
-                <p className="text-xs text-[#A89F92]">
-                  Works {SITE.window}
-                </p>
+                <p className="text-xs text-[#A89F92]">Works {SITE.window}</p>
               </div>
             </MaskedRise>
 
@@ -193,7 +194,7 @@ export function Hero() {
                   <motion.a
                     href={`mailto:${SITE.email}`}
                     whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                    className="inline-flex items-center gap-2 border-b border-[#8A8174]/60 pb-1 font-mono text-xs tracking-[0.16em] text-[#F2E9DC] uppercase transition-colors hover:border-[#E2552D] hover:text-[#E2552D]"
+                    className="inline-flex items-center gap-2 border-b border-[#A89F92]/60 pb-1 font-mono text-xs tracking-[0.16em] text-[#F2E9DC] uppercase transition-colors hover:border-[#E2552D] hover:text-[#E2552D]"
                   >
                     <span>Email Robin</span>
                   </motion.a>

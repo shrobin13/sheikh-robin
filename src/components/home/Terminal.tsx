@@ -72,7 +72,7 @@ export function Terminal() {
     <div
       ref={scope}
       aria-label="Developer API response from /api/robin"
-      className="border border-[#8A8174]/35 bg-[#0F0D0B]/92 py-4 px-5"
+      className="border border-[#F2E9DC]/20 bg-black/35 py-4 px-5"
     >
       <div className="mb-3 flex items-center justify-between border-b border-[#8A8174]/20 pb-2.5 font-mono text-xs tracking-[0.14em] text-[#A89F92]">
         <span>
@@ -86,7 +86,7 @@ export function Terminal() {
         </span>
       </div>
 
-      <pre className="overflow-x-auto font-mono text-[13px] leading-relaxed text-[#F2E9DC]">
+      <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-[13px] leading-[1.6] text-[#F2E9DC]">
         <code>
           {lines.map((line, i) => {
             const keyMatch = line.match(/^(\s*)"([^"]+)":(.*)$/);
@@ -95,7 +95,7 @@ export function Terminal() {
             return (
               <span
                 key={i}
-                className="t-line block will-change-transform"
+                className="t-line block leading-[1.6] will-change-transform"
                 style={reducedMotion ? undefined : { opacity: 0 }}
               >
                 {keyMatch ? (

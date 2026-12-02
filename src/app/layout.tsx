@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { CommandOverlay } from "@/components/shell/CommandOverlay";
 import { EmberHorizon } from "@/components/shell/EmberHorizon";
-import { getAllPosts, getAllProjects } from "@/lib/content";
 import { Footer } from "@/components/shell/Footer";
 import { Grain } from "@/components/shell/Grain";
-import { Letterbox } from "@/components/shell/Letterbox";
 import { Nav } from "@/components/shell/Nav";
 import { Timecode } from "@/components/shell/Timecode";
 import { Vignette } from "@/components/shell/Vignette";
-import { PageTransition } from "@/components/motion/PageTransition";
+import { getAllPosts, getAllProjects } from "@/lib/content";
 import { LenisProvider } from "@/lib/lenis";
 import { ReducedMotionProvider } from "@/lib/reduced-motion";
 import "./globals.css";
@@ -62,7 +61,6 @@ export default function RootLayout({
             <EmberHorizon />
             <Vignette />
             <Grain />
-            <Letterbox />
             <Timecode />
             <CommandOverlay projects={projects} posts={posts} />
             <div className="relative z-10 flex min-h-screen flex-col">

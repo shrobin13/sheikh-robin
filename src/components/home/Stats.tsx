@@ -99,12 +99,12 @@ export function Stats() {
       aria-label="Problem solving and academic numbers"
       className="mx-auto max-w-6xl px-6 pb-20 md:px-10"
     >
-      <div className="grid grid-cols-2 gap-8 border-y border-[#8A8174]/20 py-12 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-8 border-y border-[#A89F92]/20 py-12 lg:grid-cols-4">
         <div>
           <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
             <CountNumber to={cfSolved} />
           </p>
-          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
+          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
             Codeforces Solved
           </p>
         </div>
@@ -113,7 +113,7 @@ export function Stats() {
           <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
             <CountNumber to={40} suffix="+" />
           </p>
-          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
+          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
             LeetCode Solved
           </p>
         </div>
@@ -122,7 +122,7 @@ export function Stats() {
           <p className="font-display text-5xl md:text-6xl text-[#E2552D]">
             <CountNumber to={190} suffix="+" />
           </p>
-          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
+          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
             Total C++ Problems
           </p>
         </div>
@@ -131,7 +131,7 @@ export function Stats() {
           <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
             <CountNumber to={3.34} decimals={2} />
           </p>
-          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#8A8174] uppercase">
+          <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
             CGPA / 4.00
           </p>
         </div>
@@ -146,7 +146,7 @@ export function Stats() {
           <p className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
             Codeforces · @{codeforcesData.handle}
           </p>
-          <p className="text-sm text-[#8A8174]">
+          <p className="text-sm text-[#A89F92]">
             DP, combinatorics, greedy
             {codeforcesData.rating !== null && (
               <span>
@@ -161,7 +161,7 @@ export function Stats() {
               href={SITE.codeforces}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F2E9DC] underline decoration-[#8A8174]/50 underline-offset-4 hover:decoration-[#E2552D]"
+              className="text-[#F2E9DC] underline decoration-[#A89F92]/50 underline-offset-4 hover:decoration-[#E2552D]"
             >
               Codeforces ↗
             </a>
@@ -169,7 +169,7 @@ export function Stats() {
               href={SITE.leetcode}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F2E9DC] underline decoration-[#8A8174]/50 underline-offset-4 hover:decoration-[#E2552D]"
+              className="text-[#F2E9DC] underline decoration-[#A89F92]/50 underline-offset-4 hover:decoration-[#E2552D]"
             >
               LeetCode ↗
             </a>
@@ -178,7 +178,7 @@ export function Stats() {
 
         <div className="md:col-span-7">
           {points.length > 0 ? (
-            <div className="border-y border-[#8A8174]/20 py-4">
+            <div className="border-y border-[#A89F92]/20 py-4">
               <svg
                 viewBox={`0 0 ${width} ${height}`}
                 className="h-36 w-full overflow-visible"
@@ -189,7 +189,7 @@ export function Stats() {
                 <text
                   x="0"
                   y={padY + 4}
-                  fill="#8A8174"
+                  fill="#A89F92"
                   fontSize="10"
                   fontFamily="monospace"
                 >
@@ -198,7 +198,7 @@ export function Stats() {
                 <text
                   x="0"
                   y={height - padY}
-                  fill="#8A8174"
+                  fill="#A89F92"
                   fontSize="10"
                   fontFamily="monospace"
                 >
@@ -209,7 +209,7 @@ export function Stats() {
                   y1={padY}
                   x2={width - padRight}
                   y2={padY}
-                  stroke="#8A8174"
+                  stroke="#A89F92"
                   strokeOpacity="0.15"
                   strokeWidth="1"
                 />
@@ -218,7 +218,7 @@ export function Stats() {
                   y1={height - padY}
                   x2={width - padRight}
                   y2={height - padY}
-                  stroke="#8A8174"
+                  stroke="#A89F92"
                   strokeOpacity="0.25"
                   strokeWidth="1"
                 />
@@ -266,7 +266,7 @@ export function Stats() {
               </svg>
             </div>
           ) : (
-            <p className="font-mono text-xs text-[#8A8174]">
+            <p className="font-mono text-xs text-[#A89F92]">
               Rating history unavailable at build time.
             </p>
           )}

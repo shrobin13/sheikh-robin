@@ -8,7 +8,7 @@ export function Grain() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 overflow-hidden opacity-[0.05]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-[0.05]"
     >
       <svg
         className={`h-[120%] w-[120%] -left-[10%] -top-[10%] relative ${

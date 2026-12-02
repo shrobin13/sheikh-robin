@@ -26,7 +26,7 @@ export function Nav() {
       >
         <Link
           href="/"
-          className="font-mono text-xs tracking-[0.22em] text-[#F2E9DC] uppercase transition-colors hover:text-[#E2552D]"
+          className="whitespace-nowrap font-mono text-xs tracking-[0.22em] text-[#F2E9DC] uppercase transition-colors hover:text-[#E2552D]"
         >
           {SITE.brand}
           <span className="text-[#E2552D]">.</span>
@@ -46,7 +46,7 @@ export function Nav() {
                     className={`font-mono text-xs tracking-[0.16em] uppercase transition-colors ${
                       isActive
                         ? "text-[#F2E9DC] underline decoration-[#E2552D] decoration-2 underline-offset-8"
-                        : "text-[#8A8174] hover:text-[#F2E9DC]"
+                        : "text-[#A89F92] hover:text-[#F2E9DC]"
                     }`}
                   >
                     {item.label}
@@ -70,7 +70,7 @@ export function Nav() {
               type="button"
               onClick={handleOpenPalette}
               aria-label="Open command palette (Ctrl+K or Cmd+K)"
-              className="font-mono text-[11px] tracking-[0.14em] text-[#8A8174] border border-[#8A8174]/30 px-2 py-1 transition-colors hover:border-[#E2552D] hover:text-[#F2E9DC]"
+              className="font-mono text-xs tracking-[0.14em] text-[#A89F92] border border-[#8A8174]/30 px-2 py-1 transition-colors hover:border-[#E2552D] hover:text-[#F2E9DC]"
             >
               ⌘K
             </button>

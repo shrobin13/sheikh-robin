@@ -3,18 +3,18 @@ import { SITE } from "@/lib/site-data";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-[#8A8174]/20 bg-[#0B0A09]">
+    <footer className="relative z-10 border-t border-[#8A8174]/20 bg-transparent">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10">
         <div className="space-y-1">
           <p className="font-mono text-xs tracking-[0.18em] text-[#F2E9DC] uppercase">
             {SITE.name}
           </p>
-          <p className="font-mono text-xs text-[#8A8174]">
+          <p className="font-mono text-xs text-[#A89F92]">
             {SITE.location} · Window: {SITE.window}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 font-mono text-xs tracking-[0.14em] uppercase text-[#8A8174]">
+        <div className="flex flex-wrap items-center gap-5 font-mono text-xs tracking-[0.14em] uppercase text-[#A89F92]">
           <a
             href={`mailto:${SITE.email}`}
             className="transition-colors hover:text-[#E2552D]"
