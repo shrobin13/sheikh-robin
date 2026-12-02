@@ -1,54 +1,62 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-mono: var(--font-geist-mono);
-  --font-western-display: var(--font-western-display);
-  --font-western-serif: var(--font-western-serif);
+  --color-noir: #0B0A09;
+  --color-bone: #F2E9DC;
+  --color-ash: #8A8174;
+  --color-ember: #E2552D;
+  --color-sand: #C9A66B;
+
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-.font-western-display {
-  font-family: var(--font-western-display), Georgia, serif;
-}
-
-.font-western-serif {
-  font-family: var(--font-western-serif), Georgia, Cambria, "Times New Roman", serif;
-}
-
-/* Denim Texture — Diagonal indigo twill weave */
-.bg-denim-texture {
-  background-color: #24364d;
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
-}
-
-/* Subtle sun-baked paper grain for desert warmth */
-.bg-desert-grain {
-  background-image: radial-gradient(rgba(138, 86, 44, 0.08) 1px, transparent 0);
-  background-size: 18px 18px;
-}
-
-@keyframes hero-settle {
-  from {
-    opacity: 0.01;
-    transform: translate3d(0, 14px, 0);
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+
+  html {
+    background-color: #0B0A09;
+    color: #F2E9DC;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #0B0A09;
+    color: #F2E9DC;
+    overflow-x: hidden;
+  }
+
+  /* High-visibility keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #E2552D;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(226, 85, 45, 0.28);
+    color: #F2E9DC;
   }
 }
 
-.animate-hero-settle {
-  animation: hero-settle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+.font-display {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-settle {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
