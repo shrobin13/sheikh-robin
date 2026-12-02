@@ -1,6 +1,5 @@
 import { cacheLife } from "next/cache";
 import { PROFILE } from "@/data/portfolio";
-import { SheriffLoginTrigger } from "./SheriffLoginTrigger";
 
 export async function Footer() {
   "use cache";
@@ -13,7 +12,6 @@ export async function Footer() {
           © {new Date().getFullYear()} {PROFILE.fullName} · Crafted in Next.js
           &amp; Tailwind CSS
         </span>
-        <SheriffLoginTrigger />
       </div>
     </footer>
   );
