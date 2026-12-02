@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   return NextResponse.json({
-    role: "Full-Stack & Backend",
-    stack: ["TypeScript", "Node", "Next.js", "PostgreSQL"],
+    projects: 4,
+    problemsSolved: 190,
+    timezone: "UTC+6",
     status: "open to remote internships",
-    shift: "UTC+6 friendly",
   });
 }

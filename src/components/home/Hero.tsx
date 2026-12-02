@@ -1,147 +1,215 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Terminal } from "@/components/home/Terminal";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { SplitLine } from "@/components/motion/SplitLine";
+import { ease } from "@/lib/motion";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 import { SITE } from "@/lib/site-data";
 
+interface DhakaStatus {
+  timeLabel: string;
+  isOnline: boolean;
+}
+
+function getDhakaStatus(): DhakaStatus {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "0");
+  const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
+  const isOnline = hour >= 17 || hour < 2;
+
+  return {
+    timeLabel: `${String(hour).padStart(2, "0")}:${minute}`,
+    isOnline,
+  };
+}
+
+function MaskedRise({
+  children,
+  index,
+  reducedMotion,
+}: {
+  children: React.ReactNode;
+  index: number;
+  reducedMotion: boolean;
+}) {
+  return (
+    <div className="overflow-hidden">
+      <motion.div
+        initial={reducedMotion ? false : { y: "100%", opacity: 0.01 }}
+        animate={{ y: "0%", opacity: 1 }}
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : {
+                duration: 0.8,
+                delay: 0.45 + index * 0.08,
+                ease,
+              }
+        }
+        className="will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
 export function Hero() {
   const reducedMotion = useAppReducedMotion();
-  const runwayRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const [dhaka, setDhaka] = useState<DhakaStatus | null>(null);
+
+  useEffect(() => {
+    const update = () => setDhaka(getDhakaStatus());
+    const raf = requestAnimationFrame(update);
+    const interval = window.setInterval(update, 60_000);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearInterval(interval);
+    };
+  }, []);
+
   const { scrollYProgress } = useScroll({
-    target: runwayRef,
-    offset: ["start start", "end end"],
+    target: heroRef,
+    offset: ["start start", "end start"],
   });
 
-  const headlineScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.08]);
-  const headlineY = useTransform(scrollYProgress, [0, 0.6], [0, -80]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const barScaleY = useTransform(scrollYProgress, [0, 0.6], [1, 1.6]);
+  // Only the headline fades and scales on scroll; facts, buttons, and terminal stay at opacity 1
+  const headOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const headScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.06]);
+  const termY = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   return (
     <section
-      ref={runwayRef}
+      ref={heroRef}
       aria-labelledby="hero-heading"
-      className={reducedMotion ? "relative" : "relative h-[160svh]"}
+      className="relative min-h-svh pt-[11svh] pb-24"
     >
+      {/* Top and bottom 7svh overlay letterbox bars */}
       <div
-        className={
-          reducedMotion
-            ? "mx-auto flex min-h-svh max-w-6xl flex-col justify-between px-6 py-8 md:px-10"
-            : "sticky top-0 mx-auto flex h-svh max-w-6xl flex-col justify-between overflow-hidden px-6 py-6 md:px-10 md:py-8"
-        }
-      >
-        {/* Top 2.2:1 letterbox bar */}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[7svh] bg-[#060505]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[7svh] bg-[#060505]"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <p className="font-mono text-xs tracking-[0.22em] text-[#A89F92] uppercase">
+          SCENE 01 — INTRO
+        </p>
+
         <motion.div
-          aria-hidden="true"
-          style={reducedMotion ? undefined : { scaleY: barScaleY }}
-          className="h-4 w-full origin-top bg-[#060505] border-b border-[#8A8174]/20 md:h-6 will-change-transform"
-        />
-
-        <div className="my-auto py-4">
-          <p className="font-mono text-xs tracking-[0.22em] text-[#8A8174] uppercase">
-            SCENE 01 — INTRO
-          </p>
-
-          <motion.div
-            style={
-              reducedMotion
-                ? undefined
-                : {
-                    scale: headlineScale,
-                    y: headlineY,
-                    opacity: headlineOpacity,
-                  }
-            }
-            className="mt-4 origin-top-left will-change-transform"
+          style={
+            reducedMotion
+              ? undefined
+              : { opacity: headOpacity, scale: headScale }
+          }
+          className="mt-5 origin-top-left will-change-transform"
+        >
+          <h1
+            id="hero-heading"
+            className="font-display text-[clamp(2.85rem,8.5vw,8.5rem)] leading-[0.94] tracking-[-0.03em] text-[#F2E9DC]"
           >
-            <h1
-              id="hero-heading"
-              className="font-display text-[clamp(2.75rem,8.2vw,8.25rem)] leading-[0.94] tracking-[-0.03em] text-[#F2E9DC]"
-            >
-              <SplitLine
-                lines={[
-                  { text: "I build backends" },
-                  { text: "that hold up, and", highlight: "hold up" },
-                  { text: "interfaces that feel effortless." },
-                ]}
-              />
-            </h1>
-          </motion.div>
+            <SplitLine
+              lines={[
+                { text: "I build backends" },
+                { text: "that hold up, and", highlight: "hold up" },
+                { text: "interfaces that feel effortless." },
+              ]}
+            />
+          </h1>
+        </motion.div>
 
-          {/* 3-item facts strip + API terminal aligned on one baseline row */}
-          <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[#8A8174]/25 pt-6 lg:grid-cols-12 lg:items-end">
-            <div className="space-y-5 lg:col-span-7">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                <div>
-                  <p className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase">
-                    Role
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-[#F2E9DC]">
-                    {SITE.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#8A8174]">{SITE.role}</p>
-                </div>
+        {/* Two-column grid: left = stacked facts + CTAs, right = /api/robin terminal */}
+        <div className="mt-12 grid grid-cols-1 items-start gap-10 border-t border-[#8A8174]/25 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+          {/* Left column: name, role, live availability, buttons */}
+          <div className="space-y-5">
+            <MaskedRise index={0} reducedMotion={reducedMotion}>
+              <p className="font-mono text-sm md:text-base tracking-[0.16em] text-[#F2E9DC] uppercase md:whitespace-nowrap">
+                {SITE.name}
+              </p>
+            </MaskedRise>
 
-                <div>
-                  <p className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase">
-                    Stack
-                  </p>
-                  <p className="mt-1 text-sm text-[#F2E9DC]">
-                    <span className="underline decoration-[#E2552D] decoration-2 underline-offset-4">
-                      TypeScript APIs
-                    </span>{" "}
-                    · Node · Next.js · PostgreSQL
-                  </p>
-                </div>
+            <MaskedRise index={1} reducedMotion={reducedMotion}>
+              <p className="text-lg text-[#C9A66B]">{SITE.role}</p>
+            </MaskedRise>
 
-                <div>
-                  <p className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase">
-                    Availability
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-[#C9A66B]">
-                    {SITE.window}
-                  </p>
-                  <p className="mt-0.5 text-xs text-[#8A8174]">
-                    Remote internships &amp; junior roles
-                  </p>
-                </div>
+            <MaskedRise index={2} reducedMotion={reducedMotion}>
+              <div className="space-y-1.5 pt-1 text-[13px] leading-relaxed">
+                <p className="flex flex-wrap items-center gap-2 text-[#F2E9DC]">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-2 w-2 rounded-full ${
+                      dhaka?.isOnline ? "bg-[#4ADE80]" : "bg-[#C9A66B]"
+                    }`}
+                  />
+                  <span className="font-medium">
+                    {dhaka
+                      ? dhaka.isOnline
+                        ? "Online now"
+                        : "Back at 17:00 UTC+6"
+                      : "Available UTC+6"}
+                  </span>
+                  {dhaka && (
+                    <span className="font-mono text-xs text-[#A89F92]">
+                      · Dhaka {dhaka.timeLabel} (UTC+6)
+                    </span>
+                  )}
+                </p>
+                <p className="text-xs text-[#A89F92]">
+                  Works {SITE.window}
+                </p>
               </div>
+            </MaskedRise>
 
-              <div className="flex flex-wrap items-center gap-5">
-                <a
-                  href={SITE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#E2552D] px-5 py-2.5 font-mono text-xs font-medium tracking-[0.16em] text-[#0B0A09] uppercase transition-opacity hover:opacity-90"
-                >
-                  <span>Open Resume</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+            <MaskedRise index={3} reducedMotion={reducedMotion}>
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <Magnetic radius={80}>
+                  <motion.a
+                    href={SITE.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+                    className="inline-flex items-center gap-2 bg-[#E2552D] px-5 py-2.5 font-mono text-xs font-medium tracking-[0.16em] text-[#0B0A09] uppercase transition-opacity hover:opacity-90"
+                  >
+                    <span>Open resume</span>
+                    <span aria-hidden="true">↗</span>
+                  </motion.a>
+                </Magnetic>
 
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2 border-b border-[#8A8174]/50 pb-1 font-mono text-xs tracking-[0.16em] text-[#F2E9DC] uppercase transition-colors hover:border-[#E2552D] hover:text-[#E2552D]"
-                >
-                  <span>Email Robin</span>
-                </a>
+                <Magnetic radius={80}>
+                  <motion.a
+                    href={`mailto:${SITE.email}`}
+                    whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+                    className="inline-flex items-center gap-2 border-b border-[#8A8174]/60 pb-1 font-mono text-xs tracking-[0.16em] text-[#F2E9DC] uppercase transition-colors hover:border-[#E2552D] hover:text-[#E2552D]"
+                  >
+                    <span>Email Robin</span>
+                  </motion.a>
+                </Magnetic>
               </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <Terminal />
-            </div>
+            </MaskedRise>
           </div>
-        </div>
 
-        {/* Bottom 2.2:1 letterbox bar */}
-        <motion.div
-          aria-hidden="true"
-          style={reducedMotion ? undefined : { scaleY: barScaleY }}
-          className="h-4 w-full origin-bottom bg-[#060505] border-t border-[#8A8174]/20 md:h-6 will-change-transform"
-        />
+          {/* Right column: top-aligned terminal with gentle parallax, opacity stays 1 */}
+          <motion.div
+            style={reducedMotion ? undefined : { y: termY }}
+            className="will-change-transform"
+          >
+            <Terminal />
+          </motion.div>
+        </div>
       </div>
     </section>
   );
