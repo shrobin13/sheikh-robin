@@ -19,15 +19,22 @@
   }
 
   html {
-    background-color: #0B0A09;
-    color: #F2E9DC;
+    background: #0b0a09;
+    color: #f2e9dc;
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
   }
 
   body {
-    background-color: #0B0A09;
-    color: #F2E9DC;
+    background: transparent;
+    color: #f2e9dc;
+    max-width: 100%;
     overflow-x: clip;
+  }
+
+  main,
+  section {
+    background-color: transparent;
   }
 
   /* High-visibility keyboard focus indicator */

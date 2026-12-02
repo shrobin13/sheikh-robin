@@ -273,7 +273,7 @@ function PinnedFilmFrame({
   return (
     <motion.article
       style={{ scale, opacity }}
-      className={`relative flex-none border-y border-[#F2E9DC]/20 bg-black/30 px-10 py-7 md:px-12 md:py-9 will-change-transform ${
+      className={`relative flex-none border-y border-[#F2E9DC]/20 bg-transparent px-10 py-7 md:px-12 md:py-9 will-change-transform ${
         project.lead ? "w-[min(72vw,880px)]" : "w-[min(56vw,640px)]"
       }`}
     >
@@ -299,7 +299,7 @@ function PinnedFilmFrame({
       </div>
 
       {/* SVG artwork panel with push-in */}
-      <div className="my-5 overflow-hidden border-y border-[#A89F92]/15 bg-black/25 px-3 py-3">
+      <div className="my-5 overflow-hidden border-y border-[#A89F92]/15 bg-transparent px-3 py-3">
         <motion.div style={{ scale: push }} className="will-change-transform">
           <FrameArtwork slug={project.slug} draw={draw} />
         </motion.div>
@@ -356,7 +356,7 @@ function StaticFilmFrame({
   const frameNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="relative border-y border-[#F2E9DC]/20 bg-black/30 px-7 py-6">
+    <article className="relative border-y border-[#F2E9DC]/20 bg-transparent px-7 py-6">
       <div
         aria-hidden="true"
         style={SPROCKET_STYLE}
@@ -375,7 +375,7 @@ function StaticFilmFrame({
           {project.year}
         </span>
       </div>
-      <div className="my-4 border-y border-[#A89F92]/15 bg-black/25 px-3 py-3">
+      <div className="my-4 border-y border-[#A89F92]/15 bg-transparent px-3 py-3">
         <FrameArtwork slug={project.slug} />
       </div>
       <h3 className="font-display text-4xl leading-[1.04] tracking-tight text-[#F2E9DC]">

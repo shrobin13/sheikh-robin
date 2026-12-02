@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import Background from "@/components/Background";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { CommandOverlay } from "@/components/shell/CommandOverlay";
-import { EmberHorizon } from "@/components/shell/EmberHorizon";
 import { Footer } from "@/components/shell/Footer";
-import { Grain } from "@/components/shell/Grain";
 import { Nav } from "@/components/shell/Nav";
 import { Timecode } from "@/components/shell/Timecode";
-import { Vignette } from "@/components/shell/Vignette";
 import { getAllPosts, getAllProjects } from "@/lib/content";
 import { LenisProvider } from "@/lib/lenis";
 import { ReducedMotionProvider } from "@/lib/reduced-motion";
@@ -55,12 +53,10 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0B0A09] text-[#F2E9DC] font-sans">
+      <body className="min-h-full text-[#F2E9DC] font-sans">
         <ReducedMotionProvider>
           <LenisProvider>
-            <EmberHorizon />
-            <Vignette />
-            <Grain />
+            <Background />
             <Timecode />
             <CommandOverlay projects={projects} posts={posts} />
             <div className="relative z-10 flex min-h-screen flex-col">

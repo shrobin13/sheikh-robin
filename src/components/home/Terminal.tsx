@@ -44,7 +44,12 @@ export function Terminal() {
   const lines = JSON.stringify(data, null, 2).split("\n");
 
   useEffect(() => {
-    if (reducedMotion || !scope.current) return;
+    if (!scope.current) return;
+    if (reducedMotion) {
+      animate(".t-line", { opacity: 1, x: 0 }, { duration: 0 });
+      animate(".t-status", { opacity: 1, scale: 1 }, { duration: 0 });
+      return;
+    }
 
     const lineCtrl = animate(
       ".t-line",
@@ -72,18 +77,13 @@ export function Terminal() {
     <div
       ref={scope}
       aria-label="Developer API response from /api/robin"
-      className="border border-[#F2E9DC]/20 bg-black/35 py-4 px-5"
+      className="border border-[#F2E9DC]/20 bg-transparent py-4 px-5"
     >
       <div className="mb-3 flex items-center justify-between border-b border-[#8A8174]/20 pb-2.5 font-mono text-xs tracking-[0.14em] text-[#A89F92]">
         <span>
           <span className="text-[#E2552D]">GET</span> /api/robin
         </span>
-        <span
-          className="t-status text-[#C9A66B]"
-          style={reducedMotion ? undefined : { opacity: 0 }}
-        >
-          200 OK
-        </span>
+        <span className="t-status text-[#C9A66B]">200 OK</span>
       </div>
 
       <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-[13px] leading-[1.6] text-[#F2E9DC]">
@@ -96,7 +96,6 @@ export function Terminal() {
               <span
                 key={i}
                 className="t-line block leading-[1.6] will-change-transform"
-                style={reducedMotion ? undefined : { opacity: 0 }}
               >
                 {keyMatch ? (
                   <>

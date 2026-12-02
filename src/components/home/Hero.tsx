@@ -87,26 +87,14 @@ export function Hero() {
   // Only the headline fades and scales on scroll; facts, buttons, and terminal stay at opacity 1
   const headOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const headScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.06]);
-  const barScaleY = useTransform(scrollYProgress, [0, 0.6], [1, 1.35]);
   const termY = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   return (
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative min-h-[calc(100svh-4rem)] pt-[5.5svh] pb-16"
+      className="relative min-h-[calc(100svh-4rem)] pt-[9svh] pb-24"
     >
-      {/* Top and bottom pure #000 full-bleed letterbox overlay bars */}
-      <motion.div
-        aria-hidden="true"
-        style={reducedMotion ? undefined : { scaleY: barScaleY }}
-        className="pointer-events-none absolute inset-x-0 top-0 h-[4svh] origin-top bg-black will-change-transform"
-      />
-      <motion.div
-        aria-hidden="true"
-        style={reducedMotion ? undefined : { scaleY: barScaleY }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[4svh] origin-bottom bg-black will-change-transform"
-      />
 
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <p className="font-mono text-xs tracking-[0.22em] text-[#A89F92] uppercase">

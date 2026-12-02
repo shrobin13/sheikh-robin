@@ -12,7 +12,7 @@ export function Nav() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#8A8174]/20 bg-[#0B0A09]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#8A8174]/20 bg-transparent backdrop-blur-md">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#E2552D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-[#0B0A09]"
