@@ -7,6 +7,7 @@ import { Letterbox } from "@/components/shell/Letterbox";
 import { Nav } from "@/components/shell/Nav";
 import { Timecode } from "@/components/shell/Timecode";
 import { Vignette } from "@/components/shell/Vignette";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { LenisProvider } from "@/lib/lenis";
 import { ReducedMotionProvider } from "@/lib/reduced-motion";
 import "./globals.css";
@@ -61,7 +62,7 @@ export default function RootLayout({
             <div className="relative z-10 flex min-h-screen flex-col">
               <Nav />
               <main id="main-content" className="flex-1">
-                {children}
+                <PageTransition>{children}</PageTransition>
               </main>
               <Footer />
             </div>
