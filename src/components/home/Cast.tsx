@@ -1,377 +1,334 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { ease, inView, reveal } from "@/lib/motion";
-import { useAppReducedMotion } from "@/lib/reduced-motion";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useAnimationFrame,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
+import { useRef, useState } from "react";
+import "./Cast.css";
 
-type ProductionId = 1 | 2 | 3 | 4 | 5;
+const PROJECTS = {
+  notekoi: "NoteKoi",
+  gearup: "GearUp",
+  fecpc: "FECPC",
+  ledger: "LedgerLens",
+  cp: "CP",
+} as const;
 
-const PRODUCTIONS: Record<ProductionId, string> = {
-  1: "NoteKoi",
-  2: "GearUp",
-  3: "FECPC",
-  4: "LedgerLens",
-  5: "CP",
-};
+type ProjectKey = keyof typeof PROJECTS;
 
-interface SkillEntry {
-  name: string;
-  productions: ProductionId[];
-}
+const THREE_PROD: ProjectKey[] = ["notekoi", "gearup", "fecpc"];
+const NOTE_FECPC: ProjectKey[] = ["notekoi", "fecpc"];
+const NOTE_GEAR: ProjectKey[] = ["notekoi", "gearup"];
 
-interface CastTier {
-  key: "star" | "co" | "sup" | "fam";
+const TIERS: {
   title: string;
-  description: string;
-  skills: SkillEntry[];
-}
-
-const CAST_TIERS: CastTier[] = [
+  note: string;
+  size: string;
+  skills: [string, ProjectKey[]][];
+}[] = [
   {
-    key: "star",
-    title: "Starring",
-    description: "Used in 3 or more",
+    title: "STARRING",
+    note: "In 3 productions",
+    size: "clamp(30px, 3.4vw, 46px)",
     skills: [
-      { name: "TypeScript", productions: [1, 2, 3] },
-      { name: "JavaScript", productions: [1, 2, 3] },
-      { name: "Next.js", productions: [1, 2, 3] },
-      { name: "React", productions: [1, 2, 3] },
-      { name: "Git", productions: [1, 2, 3] },
+      ["TypeScript", THREE_PROD],
+      ["JavaScript", THREE_PROD],
+      ["Next.js", THREE_PROD],
+      ["React", THREE_PROD],
+      ["Git", THREE_PROD],
     ],
   },
   {
-    key: "co",
-    title: "Co-starring",
-    description: "Used in 2",
+    title: "CO-STARRING",
+    note: "In 2 productions",
+    size: "clamp(24px, 2.5vw, 34px)",
     skills: [
-      { name: "PostgreSQL", productions: [1, 3] },
-      { name: "REST APIs", productions: [1, 3] },
-      { name: "JWT and RBAC", productions: [1, 2] },
-      { name: "Tailwind", productions: [2, 3] },
-      { name: "Postman", productions: [1, 3] },
+      ["PostgreSQL", NOTE_FECPC],
+      ["REST APIs", NOTE_FECPC],
+      ["JWT & RBAC", NOTE_GEAR],
+      ["Tailwind", ["gearup", "fecpc"]],
+      ["Postman", NOTE_FECPC],
     ],
   },
   {
-    key: "sup",
-    title: "Supporting",
-    description: "Used in 1",
+    title: "SUPPORTING",
+    note: "In 1 production",
+    size: "clamp(20px, 1.9vw, 26px)",
     skills: [
-      { name: "Node.js", productions: [1] },
-      { name: "Express", productions: [1] },
-      { name: "NestJS", productions: [3] },
-      { name: "Prisma", productions: [1] },
-      { name: "Redis", productions: [1] },
-      { name: "Docker Compose", productions: [1] },
-      { name: "TanStack Query", productions: [2] },
-      { name: "Stripe", productions: [2] },
-      { name: "Vercel", productions: [2] },
-      { name: "Kotlin", productions: [4] },
-      { name: "Java", productions: [4] },
-      { name: "C++", productions: [5] },
+      ["Node.js", ["notekoi"]],
+      ["Express", ["notekoi"]],
+      ["NestJS", ["fecpc"]],
+      ["Prisma", ["notekoi"]],
+      ["Redis", ["notekoi"]],
+      ["Docker Compose", ["notekoi"]],
+      ["TanStack Query", ["gearup"]],
+      ["Stripe", ["gearup"]],
+      ["Vercel", ["gearup"]],
+      ["Kotlin", ["ledger"]],
+      ["Java", ["ledger"]],
+      ["C++", ["cp"]],
     ],
   },
   {
-    key: "fam",
-    title: "Special appearance",
-    description: "Familiar, no production yet",
+    title: "SPECIAL APPEARANCE",
+    note: "Familiar, not yet in production",
+    size: "clamp(20px, 1.9vw, 26px)",
     skills: [
-      { name: "Python", productions: [] },
-      { name: "MongoDB", productions: [] },
+      ["Python", []],
+      ["MongoDB", []],
     ],
   },
 ];
 
-function formatTag(id: ProductionId): string {
-  return id === 5 ? "CP" : `0${id}`;
-}
+const ALL_SKILLS = TIERS.flatMap((tier) => tier.skills);
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-function SkillCount({
-  count,
-  active,
-  reducedMotion,
-}: {
-  count: number;
-  active: boolean;
-  reducedMotion: boolean;
-}) {
-  const [display, setDisplay] = useState(count);
+const containerVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } },
+};
 
-  useEffect(() => {
-    if (reducedMotion || !active) return;
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+};
 
-    const duration = 900;
-    const start = performance.now();
-    let raf = 0;
+function CastTimecode({ active }: { active: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const elapsedRef = useRef(0);
+  const reduce = useReducedMotion();
 
-    const tick = (now: number) => {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setDisplay(Math.round(count * eased));
-      if (t < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        setDisplay(count);
-      }
-    };
+  useAnimationFrame((_, delta) => {
+    if (!active || reduce || !ref.current) return;
+    elapsedRef.current += delta;
+    const totalFrames = Math.floor((elapsedRef.current / 1000) * 24);
+    const totalSeconds = Math.floor(totalFrames / 24);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    ref.current.textContent = `TC 00:${pad(Math.floor(totalSeconds / 60) % 60)}:${pad(
+      totalSeconds % 60
+    )}:${pad(totalFrames % 24)}`;
+  });
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [count, active, reducedMotion]);
-
-  const value = reducedMotion || !active ? count : display;
   return (
-    <span className="font-mono text-xs text-[#A89F92] min-w-[3ch] text-right tabular-nums">
-      ×{value}
+    <span ref={ref} aria-hidden="true" className="cast-tc">
+      TC 00:00:00:00
     </span>
   );
 }
 
-const listVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.07,
-      delayChildren: 0.15,
-    },
-  },
-};
+export function Cast() {
+  const [selectedProd, setSelectedProd] = useState<"all" | ProjectKey>("all");
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
 
-function TierSection({
-  tier,
-  focusProductions,
-  rowHovered,
-  onRowHover,
-  reducedMotion,
-}: {
-  tier: CastTier;
-  focusProductions: ProductionId[] | null;
-  rowHovered: ProductionId[] | null;
-  onRowHover: (prods: ProductionId[] | null) => void;
-  reducedMotion: boolean;
-}) {
-  const ref = useRef<HTMLElement>(null);
-  const sectionInView = useInView(ref, { once: true, amount: 0.2 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const sectionInView = useInView(sectionRef, { amount: 0.1 });
 
-  const nameSizeClass =
-    tier.key === "star"
-      ? "text-[clamp(2.125rem,5vw,3.5rem)]"
-      : tier.key === "co"
-        ? "text-[clamp(1.625rem,3.4vw,2.375rem)]"
-        : tier.key === "sup"
-          ? "text-2xl"
-          : "text-[22px] text-[#A89F92]";
+  const activeSkillEntry = ALL_SKILLS.find(([name]) => name === selectedSkill);
+  const statusText = activeSkillEntry
+    ? `${activeSkillEntry[0]} · ${
+        activeSkillEntry[1].length
+          ? "appears in " +
+            activeSkillEntry[1].map((key) => PROJECTS[key]).join(", ")
+          : "not yet in production"
+      }`
+    : selectedProd === "all"
+      ? "Pick a production or a skill"
+      : `Now showing · the cast of ${PROJECTS[selectedProd]}`;
+
+  const reelKeys: ("all" | ProjectKey)[] = [
+    "all",
+    ...(Object.keys(PROJECTS) as ProjectKey[]),
+  ];
+
+  let litIndex = 0;
 
   return (
-    <section
-      ref={ref}
-      className="relative grid grid-cols-1 gap-x-10 gap-y-3 py-8 md:grid-cols-[200px_1fr] md:py-9"
-    >
-      {/* Top 1px hairline that draws with scaleX 0 -> 1 */}
-      <motion.div
-        aria-hidden="true"
-        initial={reducedMotion ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={inView}
-        transition={{ duration: 1.1, ease }}
-        className="absolute top-0 left-0 right-0 h-px origin-left bg-[#F2E9DC]/15 will-change-transform"
-      />
+    <MotionConfig reducedMotion="user">
+      <section ref={sectionRef} className="cast" aria-label="The cast">
+        <div className="cast-inner">
+          {/* Scene 02/03/05-style top hairline bar */}
+          <div className="flex items-center justify-between gap-4 border-t border-[#F2E9DC]/15 pt-4 pb-5 font-mono text-xs tracking-[0.18em] text-[#A89F92] uppercase">
+            <CastTimecode active={sectionInView} />
+            <span className="text-[#C9A66B]">
+              In order of screen time ({ALL_SKILLS.length})
+            </span>
+          </div>
 
-      <h3 className="font-mono text-xs tracking-[0.14em] text-[#C9A66B] uppercase md:sticky md:top-20 md:self-start mt-1.5">
-        {tier.title}
-        <small className="mt-1.5 block font-normal text-xs tracking-[0.04em] text-[#A89F92] normal-case">
-          {tier.description}
-        </small>
-      </h3>
-
-      <motion.ul
-        variants={listVariants}
-        initial={reducedMotion ? false : "hidden"}
-        whileInView="show"
-        viewport={inView}
-        className="m-0 list-none p-0"
-      >
-        {tier.skills.map((skill) => {
-          const isMatched = focusProductions
-            ? skill.productions.some((p) => focusProductions.includes(p))
-            : false;
-          const isDimmed = Boolean(focusProductions) && !isMatched;
-
-          return (
-            <motion.li
-              key={skill.name}
-              variants={reveal}
-              tabIndex={0}
-              onMouseEnter={() => onRowHover(skill.productions)}
-              onMouseLeave={() => onRowHover(null)}
-              onFocus={() => onRowHover(skill.productions)}
-              onBlur={() => onRowHover(null)}
-              whileHover={reducedMotion ? undefined : { x: 12 }}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              style={{ opacity: isDimmed ? 0.22 : 1 }}
-              className="group flex flex-wrap md:flex-nowrap items-baseline gap-x-3.5 gap-y-1 py-2 cursor-pointer transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-[#C9A66B]"
+          <nav className="cast-nav" aria-label="Filter cast by production">
+            <motion.div
+              className="cast-strip"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
             >
-              <span
-                className={`font-display leading-[1.1] tracking-[-0.01em] transition-colors group-hover:text-[#E2552D] ${nameSizeClass} ${
-                  isMatched ? "text-[#E2552D]" : "text-[#F2E9DC]"
-                }`}
+              {reelKeys.map((key) => {
+                const isSelected = !activeSkillEntry && selectedProd === key;
+                const isSkillMatch =
+                  isSelected ||
+                  (!!activeSkillEntry &&
+                    key !== "all" &&
+                    activeSkillEntry[1].includes(key));
+                const count =
+                  key === "all"
+                    ? ALL_SKILLS.length
+                    : ALL_SKILLS.filter(([, projs]) => projs.includes(key))
+                        .length;
+
+                return (
+                  <motion.button
+                    key={key}
+                    type="button"
+                    className="cast-reel"
+                    variants={itemVariants}
+                    aria-pressed={isSelected}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => {
+                      setSelectedProd(key);
+                      setSelectedSkill(null);
+                    }}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="cast-frame"
+                        className="cast-frame"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 34,
+                        }}
+                      />
+                    )}
+                    {isSkillMatch && !isSelected && (
+                      <motion.span
+                        className="cast-frame"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                      />
+                    )}
+                    <span className="cast-reelname">
+                      {key === "all" ? "Full cast" : PROJECTS[key]}
+                    </span>
+                    <span className="cast-reelmeta">
+                      {count} {count === 1 ? "SKILL" : "SKILLS"}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </motion.div>
+
+            <div className="cast-status">
+              <div aria-live="polite">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={statusText}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {statusText}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            </div>
+          </nav>
+
+          <div className="cast-tiers">
+            {TIERS.map((tier) => (
+              <motion.div
+                key={tier.title}
+                className="cast-tier"
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.25 }}
+                variants={containerVariants}
               >
-                {skill.name}
-              </span>
+                <motion.span
+                  className="cast-rule"
+                  aria-hidden="true"
+                  variants={{
+                    hidden: { scaleX: 0 },
+                    show: {
+                      scaleX: 1,
+                      transition: { duration: 1.0, ease: EASE },
+                    },
+                  }}
+                />
+                <motion.div className="cast-role" variants={itemVariants}>
+                  <h3>{tier.title}</h3>
+                  <p>{tier.note}</p>
+                </motion.div>
 
-              <span
-                aria-hidden="true"
-                className="hidden md:block relative -top-1 min-w-4 flex-1 border-b border-dotted border-[#F2E9DC]/30"
-              />
-
-              {skill.productions.length > 0 && (
-                <span className="flex w-full md:w-auto flex-wrap justify-start md:justify-end gap-2 font-mono text-xs text-[#A89F92]">
-                  {skill.productions.map((id) => {
-                    const tagHit =
-                      (focusProductions && focusProductions.includes(id)) ||
-                      (rowHovered && rowHovered.includes(id));
+                <div className="cast-names">
+                  {tier.skills.map(([name, projs]) => {
+                    const isSkillSelected = selectedSkill === name;
+                    const isProdMatch =
+                      selectedProd !== "all" && projs.includes(selectedProd);
+                    const isDimmed =
+                      (selectedProd !== "all" && !isProdMatch) ||
+                      (!!selectedSkill && !isSkillSelected);
+                    const isLit = isSkillSelected || isProdMatch;
+                    const delay = isProdMatch ? litIndex++ * 0.04 : 0;
+                    const creditLabel = projs.length
+                      ? projs.map((p) => PROJECTS[p]).join(" · ")
+                      : "No production yet";
 
                     return (
-                      <span
-                        key={id}
-                        className={`transition-colors duration-300 ${
-                          tagHit ? "text-[#E2552D]" : "text-[#A89F92]"
-                        }`}
-                      >
-                        {formatTag(id)} {PRODUCTIONS[id]}
-                      </span>
+                      <motion.div key={name} variants={itemVariants}>
+                        <motion.button
+                          type="button"
+                          className="cast-skill"
+                          data-dim={isDimmed}
+                          data-lit={isLit}
+                          aria-pressed={isSkillSelected}
+                          aria-label={`${name}: ${creditLabel}`}
+                          animate={{
+                            y: isLit ? -3 : 0,
+                            scale: isDimmed ? 0.95 : 1,
+                          }}
+                          whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                          whileTap={{ scale: 0.95 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 300,
+                            damping: 22,
+                            delay,
+                          }}
+                          onClick={() => {
+                            setSelectedSkill(isSkillSelected ? null : name);
+                            setSelectedProd("all");
+                          }}
+                        >
+                          <span
+                            className="cast-name"
+                            style={{ fontSize: tier.size }}
+                          >
+                            {name}
+                          </span>
+                          <motion.span
+                            className="cast-line"
+                            initial={false}
+                            animate={{ scaleX: isLit ? 1 : 0 }}
+                            transition={{ duration: 0.45, ease: EASE, delay }}
+                          />
+                          <span className="cast-credit">{creditLabel}</span>
+                        </motion.button>
+                      </motion.div>
                     );
                   })}
-                </span>
-              )}
-
-              {skill.productions.length > 0 && (
-                <span className="ml-auto md:ml-0">
-                  <SkillCount
-                    count={skill.productions.length}
-                    active={sectionInView}
-                    reducedMotion={reducedMotion}
-                  />
-                </span>
-              )}
-            </motion.li>
-          );
-        })}
-      </motion.ul>
-    </section>
-  );
-}
-
-export function Cast() {
-  const reducedMotion = useAppReducedMotion();
-  const [selectedProd, setSelectedProd] = useState<ProductionId | null>(null);
-  const [hoveredProds, setHoveredProds] = useState<ProductionId[] | null>(null);
-  const [hoverFromChip, setHoverFromChip] = useState(false);
-
-  const focusProductions =
-    hoverFromChip && hoveredProds
-      ? hoveredProds
-      : selectedProd
-        ? [selectedProd]
-        : null;
-  const rowHovered = !hoverFromChip ? hoveredProds : null;
-
-  return (
-    <section
-      aria-labelledby="cast-heading"
-      className="mx-auto max-w-6xl px-6 py-20 md:px-10"
-    >
-      <div className="border-t border-[#A89F92]/25 pt-8">
-        <p className="font-mono text-xs tracking-[0.2em] text-[#C9A66B] uppercase">
-          Scene 04 · The Cast
-        </p>
-
-        <h2
-          id="cast-heading"
-          className="mt-3 overflow-hidden pb-1 font-display text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-0.02em] text-[#F2E9DC]"
-        >
-          <motion.span
-            className="inline-block will-change-transform"
-            initial={reducedMotion ? false : { y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={inView}
-            transition={{ duration: 1.0, ease }}
-          >
-            The Cast
-          </motion.span>
-        </h2>
-
-        <p className="mt-3 max-w-lg text-base text-[#A89F92]">
-          Every skill listed here shipped in a real project. Pick a production to
-          see who appeared in it.
-        </p>
-      </div>
-
-      {/* Filter chips */}
-      <div
-        role="group"
-        aria-label="Filter skills by project"
-        className="mt-9 mb-10 flex flex-wrap gap-2.5 border-b border-[#F2E9DC]/15 pb-7"
-      >
-        {([1, 2, 3, 4, 5] as ProductionId[]).map((id) => {
-          const isSelected = selectedProd === id;
-          const isChipDimmed =
-            Boolean(rowHovered) &&
-            !rowHovered?.includes(id) &&
-            selectedProd !== id;
-
-          return (
-            <motion.button
-              key={id}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() =>
-                setSelectedProd((prev) => (prev === id ? null : id))
-              }
-              onMouseEnter={() => {
-                setHoverFromChip(true);
-                setHoveredProds([id]);
-              }}
-              onMouseLeave={() => {
-                setHoverFromChip(false);
-                setHoveredProds(null);
-              }}
-              whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-              style={{ opacity: isChipDimmed ? 0.35 : 1 }}
-              className={`rounded-full border px-4 py-2 font-mono text-xs transition-colors duration-300 cursor-pointer ${
-                isSelected
-                  ? "border-[#E2552D] bg-[#E2552D]/15 text-[#F2E9DC]"
-                  : "border-[#F2E9DC]/15 text-[#F2E9DC] hover:border-[#E2552D] hover:bg-[#E2552D]/10"
-              }`}
-            >
-              <b className="mr-2 font-medium text-[#C9A66B]">{formatTag(id)}</b>
-              {PRODUCTIONS[id]}
-            </motion.button>
-          );
-        })}
-      </div>
-
-      {/* Billing Tiers */}
-      <div>
-        {CAST_TIERS.map((tier) => (
-          <TierSection
-            key={tier.key}
-            tier={tier}
-            focusProductions={focusProductions}
-            rowHovered={rowHovered}
-            onRowHover={(prods) => {
-              setHoverFromChip(false);
-              setHoveredProds(prods);
-            }}
-            reducedMotion={reducedMotion}
-          />
-        ))}
-      </div>
-
-      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[#A89F92]">
-        <span>×3 means used in three productions</span>
-        <span>Billing order follows real usage</span>
-      </div>
-    </section>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </MotionConfig>
   );
 }

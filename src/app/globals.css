@@ -20,6 +20,7 @@
     --mut: #A89F92;
     --ember: #E2552D;
     --sand: #C9A66B;
+    --serif: var(--font-instrument-serif), Georgia, serif;
   }
 
   html {

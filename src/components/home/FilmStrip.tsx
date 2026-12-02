@@ -458,7 +458,7 @@ export function FilmStrip({ projects }: { projects: ProjectMeta[] }) {
           style={{ height: dist + vh }}
           className="hidden md:block relative"
         >
-          <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
+          <div className="sticky top-0 flex h-svh flex-col justify-end pb-10 md:pb-14 overflow-hidden">
             <motion.div
               ref={trackRef}
               style={{ x }}

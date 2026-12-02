@@ -97,9 +97,28 @@ export function Stats() {
   return (
     <section
       aria-label="Problem solving and academic numbers"
-      className="mx-auto max-w-6xl px-6 pb-20 md:px-10"
+      className="mx-auto max-w-6xl px-6 pb-16 md:px-10"
     >
-      <div className="grid grid-cols-2 gap-8 border-y border-[#A89F92]/20 py-12 lg:grid-cols-4">
+      <div className="flex items-center justify-end gap-5 border-t border-[#F2E9DC]/15 pt-4 pb-5 font-mono text-xs tracking-[0.18em] uppercase">
+        <a
+          href={SITE.codeforces}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#C9A66B] transition-colors hover:text-[#E2552D]"
+        >
+          Codeforces ↗
+        </a>
+        <a
+          href={SITE.leetcode}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#C9A66B] transition-colors hover:text-[#E2552D]"
+        >
+          LeetCode ↗
+        </a>
+      </div>
+
+      <div className="filmy-glass grid grid-cols-2 gap-8 border-y border-[#F2E9DC]/20 px-6 py-10 md:px-8 lg:grid-cols-4">
         <div>
           <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
             <CountNumber to={cfSolved} />

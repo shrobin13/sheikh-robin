@@ -3,65 +3,74 @@ import { Reveal } from "@/components/motion/Reveal";
 import type { PostMeta } from "@/lib/content";
 
 export function LatestWriting({ posts }: { posts: PostMeta[] }) {
+  const featured = posts.slice(0, 3);
+
   return (
     <section
-      aria-labelledby="writing-heading"
-      className="mx-auto max-w-6xl px-6 py-20 md:px-10"
+      aria-label="Field notes"
+      className="mx-auto max-w-6xl px-6 pb-12 md:px-10"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#8A8174]/25 pt-8">
-        <div>
-          <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
-            SCENE 03 — WRITING
-          </p>
-          <h2
-            id="writing-heading"
-            className="mt-2 font-display text-4xl md:text-5xl tracking-tight text-[#F2E9DC]"
-          >
-            Field Notes
-          </h2>
-        </div>
+      <div className="flex items-center justify-end border-t border-[#F2E9DC]/15 pt-4 pb-5">
         <Link
           href="/writing"
-          className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase hover:text-[#E2552D]"
+          className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase transition-colors hover:text-[#E2552D]"
         >
-          Read All →
+          All Writing ({posts.length}) →
         </Link>
       </div>
 
-      <div className="mt-10 divide-y divide-[#8A8174]/20 border-b border-[#8A8174]/20">
-        {posts.slice(0, 3).map((post, idx) => (
-          <Reveal key={post.slug} delay={idx * 0.06}>
-            <article className="group py-7">
-              <Link
-                href={`/writing/${post.slug}`}
-                className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline"
-              >
-                <div className="font-mono text-xs tracking-[0.14em] text-[#8A8174] md:col-span-3">
-                  <span>{post.date}</span>
-                  <span className="mx-2 text-[#8A8174]/40">·</span>
-                  <span>{post.readingTime}</span>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {featured.map((post, idx) => (
+          <Reveal key={post.slug} delay={idx * 0.08}>
+            <article className="filmy-glass group relative flex h-full flex-col justify-between border-y border-[#F2E9DC]/20 px-6 py-6 transition-colors duration-300 hover:border-[#E2552D]/60">
+              {/* Top sprocket-style metadata bar */}
+              <div>
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em] text-[#A89F92] uppercase">
+                  <span className="text-[#C9A66B] tabular-nums">
+                    {String(idx + 1).padStart(2, "0")} /{" "}
+                    {String(featured.length).padStart(2, "0")}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    {post.draft && (
+                      <span className="border border-[#E2552D]/45 px-1.5 py-0.5 text-[10px] tracking-[0.14em] text-[#E2552D]">
+                        Draft
+                      </span>
+                    )}
+                    <span>{post.readingTime}</span>
+                  </span>
                 </div>
 
-                <div className="md:col-span-6">
-                  <h3 className="font-display text-2xl md:text-3xl text-[#F2E9DC] transition-colors group-hover:text-[#E2552D]">
+                <p className="mt-3 font-mono text-xs tracking-[0.12em] text-[#8A8174]">
+                  {post.date}
+                </p>
+
+                <h3 className="mt-3 font-display text-2xl md:text-3xl leading-[1.12] tracking-tight text-[#F2E9DC] transition-colors group-hover:text-[#E2552D]">
+                  <Link
+                    href={`/writing/${post.slug}`}
+                    className="after:absolute after:inset-0 focus-visible:outline-none"
+                  >
                     {post.title}
-                  </h3>
-                  <p className="mt-1.5 truncate text-sm text-[#8A8174]">
-                    {post.summary}
-                  </p>
-                </div>
+                  </Link>
+                </h3>
 
-                <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
+                <p className="mt-3 text-sm leading-relaxed text-[#A89F92] line-clamp-3">
+                  {post.summary}
+                </p>
+              </div>
+
+              <div className="mt-6 space-y-4 border-t border-[#A89F92]/15 pt-4">
+                <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.12em] text-[#C9A66B] uppercase">
                   {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[11px] tracking-[0.14em] text-[#C9A66B] uppercase"
-                    >
-                      #{tag}
-                    </span>
+                    <span key={tag}>#{tag}</span>
                   ))}
                 </div>
-              </Link>
+
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[0.18em] text-[#F2E9DC] uppercase border-b border-[#E2552D] pb-0.5 transition-colors group-hover:text-[#E2552D]">
+                    Read Note →
+                  </span>
+                </div>
+              </div>
             </article>
           </Reveal>
         ))}

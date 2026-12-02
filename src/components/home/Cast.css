@@ -1,0 +1,207 @@
+.cast {
+  position: relative;
+  color: #f2e9dc;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  overflow: clip;
+  background: transparent;
+  --serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+}
+
+.cast * {
+  box-sizing: border-box;
+}
+
+.cast-inner {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .cast-inner {
+    padding-inline: 2.5rem;
+  }
+}
+
+.cast-tc {
+  font-variant-numeric: tabular-nums;
+}
+
+.cast-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cast-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(11, 10, 9, 0.45);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  padding: 10px;
+  border-block: 4px dotted rgba(138, 129, 116, 0.32);
+}
+
+.cast-reel {
+  position: relative;
+  flex: 1 1 130px;
+  min-height: 60px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: rgba(11, 10, 9, 0.55);
+  border: 1px solid rgba(138, 129, 116, 0.28);
+  cursor: pointer;
+}
+
+.cast-frame {
+  position: absolute;
+  inset: -1px;
+  background: rgba(226, 85, 45, 0.14);
+  border: 1px solid #e2552d;
+}
+
+.cast-reelname {
+  position: relative;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.cast-reelmeta {
+  position: relative;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #a89f92;
+}
+
+.cast-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a89f92;
+}
+
+.cast-status span {
+  display: inline-block;
+}
+
+.cast-tiers {
+  padding: 20px 0 36px;
+}
+
+.cast-tier {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 22px 0;
+}
+
+.cast-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(138, 129, 116, 0.22);
+  transform-origin: left;
+}
+
+.cast-role {
+  flex: 0 0 185px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cast-role h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: #c9a66b;
+}
+
+.cast-role p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a89f92;
+}
+
+.cast-names {
+  flex: 999 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 32px;
+}
+
+.cast-skill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 46px;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: #f2e9dc;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform-origin: left bottom;
+}
+
+.cast-name {
+  font-family: var(--serif);
+  line-height: 1.05;
+}
+
+.cast-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #e2552d;
+  transform-origin: left;
+}
+
+.cast-credit {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #a89f92;
+}
+
+.cast-skill[data-lit="true"] {
+  color: #c9a66b;
+}
+
+.cast-skill[data-dim="true"],
+.cast-skill[data-dim="true"] .cast-credit {
+  color: #6b6359;
+}
+
+.cast button:focus-visible {
+  outline: 2px solid #e2552d;
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .cast-role {
+    flex-basis: 100%;
+  }
+}

@@ -11,7 +11,9 @@ import { getAllPosts, getAllProjects } from "@/lib/content";
 
 export default function HomePage() {
   const projects = getAllProjects();
-  const publishedPosts = getAllPosts().filter((post) => !post.draft);
+  const allPosts = getAllPosts();
+  const publishedPosts = allPosts.filter((post) => !post.draft);
+  const featuredPosts = publishedPosts.length > 0 ? publishedPosts : allPosts;
 
   return (
     <>
@@ -19,12 +21,13 @@ export default function HomePage() {
       <Hero />
       <TitleCard scene="SCENE 02 — WORK" line="Selected reels." />
       <FilmStrip projects={projects} />
-      {publishedPosts.length > 0 && (
+      {featuredPosts.length > 0 && (
         <>
           <TitleCard scene="SCENE 03 — WRITING" line="Field notes." />
-          <LatestWriting posts={publishedPosts} />
+          <LatestWriting posts={featuredPosts} />
         </>
       )}
+      <TitleCard scene="SCENE 04 — THE CAST" line="Every skill shipped." />
       <Cast />
       <TitleCard scene="SCENE 05 — NUMBERS" line="Measured in solves." />
       <Stats />

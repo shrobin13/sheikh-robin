@@ -56,20 +56,24 @@ export function Credits() {
           <p className="text-sm text-[#A89F92]">
             Available {SITE.window} · Remote internships &amp; junior roles
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
               href={`mailto:${SITE.email}`}
-              className="bg-[#E2552D] px-7 py-3.5 font-mono text-xs font-medium tracking-[0.2em] text-[#0B0A09] uppercase"
+              className="group relative inline-flex items-center gap-2.5 overflow-hidden border border-[#E2552D] bg-[#E2552D] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] text-[#0B0A09] uppercase transition-opacity hover:opacity-95"
             >
-              Email Robin →
+              <span>Email Robin</span>
+              <span aria-hidden="true">→</span>
             </a>
             <a
               href={SITE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase border-b border-[#C9A66B]/40 pb-1"
+              className="inline-flex items-center gap-2 border border-[#8A8174]/45 bg-[#0B0A09]/60 px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-[#F2E9DC] uppercase hover:border-[#E2552D]"
             >
-              Resume PDF ↗
+              <span>Resume PDF</span>
+              <span aria-hidden="true" className="text-[#C9A66B]">
+                ↗
+              </span>
             </a>
           </div>
         </div>
@@ -140,25 +144,46 @@ export function Credits() {
             Available {SITE.window} · Remote internships &amp; junior roles
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Magnetic radius={80}>
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex items-center gap-3 bg-[#E2552D] px-7 py-3.5 font-mono text-xs font-medium tracking-[0.2em] text-[#0B0A09] uppercase transition-opacity hover:opacity-90"
+                className="group relative inline-flex items-center gap-3 overflow-hidden border border-[#E2552D] bg-[#E2552D] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] text-[#0B0A09] uppercase transition-opacity duration-200 hover:opacity-95"
               >
-                <span>Email Robin</span>
-                <span aria-hidden="true">→</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#F2E9DC]/25 to-transparent opacity-0 transition-[transform,opacity] duration-500 ease-out group-hover:translate-x-full group-hover:opacity-100 motion-reduce:hidden"
+                />
+                <span className="relative">Email Robin</span>
+                <span
+                  aria-hidden="true"
+                  className="relative inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                >
+                  →
+                </span>
               </a>
             </Magnetic>
 
-            <a
-              href={SITE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase border-b border-[#C9A66B]/40 pb-1 hover:border-[#E2552D] hover:text-[#F2E9DC]"
-            >
-              Resume PDF ↗
-            </a>
+            <Magnetic radius={80}>
+              <a
+                href={SITE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2.5 border border-[#8A8174]/45 bg-[#0B0A09]/60 px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-[#F2E9DC] uppercase backdrop-blur-sm transition-[border-color,background-color] duration-200 hover:border-[#E2552D] hover:bg-[#E2552D]/10"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 bg-[#E2552D] transition-transform duration-200 group-hover:scale-125 motion-reduce:transition-none"
+                />
+                <span>Resume PDF</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block text-[#C9A66B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E2552D] motion-reduce:transition-none"
+                >
+                  ↗
+                </span>
+              </a>
+            </Magnetic>
           </div>
 
           <div className="mt-14 flex flex-col items-center">

@@ -53,7 +53,7 @@ export function TitleCard({ scene, line }: TitleCardProps) {
     <div
       ref={ref}
       aria-label={`${scene}: ${line}`}
-      className="flex h-[42svh] max-h-[50svh] items-center justify-center px-6 text-center"
+      className="flex items-center justify-center px-6 py-8 md:py-10 text-center"
     >
       <motion.div
         style={{ opacity, y }}

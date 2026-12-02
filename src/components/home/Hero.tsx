@@ -93,7 +93,7 @@ export function Hero() {
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative isolate min-h-[calc(100svh-4rem)] pt-[9svh] pb-24"
+      className="relative isolate min-h-[calc(100svh-4rem)] pt-[9svh] pb-12"
     >
       <div aria-hidden="true" className="hero-blur" />
 
@@ -165,17 +165,26 @@ export function Hero() {
             </MaskedRise>
 
             <MaskedRise index={3} reducedMotion={reducedMotion}>
-              <div className="flex flex-wrap items-center gap-5 pt-2">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Magnetic radius={80}>
                   <motion.a
                     href={SITE.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                    className="inline-flex items-center gap-2 bg-[#E2552D] px-5 py-2.5 font-mono text-xs font-medium tracking-[0.16em] text-[#0B0A09] uppercase transition-opacity hover:opacity-90"
+                    className="group relative inline-flex items-center gap-2.5 overflow-hidden border border-[#E2552D] bg-[#E2552D] px-6 py-3 font-mono text-xs font-semibold tracking-[0.18em] text-[#0B0A09] uppercase transition-opacity duration-200 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E2552D]"
                   >
-                    <span>Open resume</span>
-                    <span aria-hidden="true">↗</span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#F2E9DC]/25 to-transparent opacity-0 transition-[transform,opacity] duration-500 ease-out group-hover:translate-x-full group-hover:opacity-100 motion-reduce:hidden"
+                    />
+                    <span className="relative">Open resume</span>
+                    <span
+                      aria-hidden="true"
+                      className="relative inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                    >
+                      ↗
+                    </span>
                   </motion.a>
                 </Magnetic>
 
@@ -183,9 +192,19 @@ export function Hero() {
                   <motion.a
                     href={`mailto:${SITE.email}`}
                     whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                    className="inline-flex items-center gap-2 border-b border-[#A89F92]/60 pb-1 font-mono text-xs tracking-[0.16em] text-[#F2E9DC] uppercase transition-colors hover:border-[#E2552D] hover:text-[#E2552D]"
+                    className="group relative inline-flex items-center gap-2.5 border border-[#8A8174]/45 bg-[#0B0A09]/60 px-6 py-3 font-mono text-xs font-medium tracking-[0.18em] text-[#F2E9DC] uppercase backdrop-blur-sm transition-[border-color,color,background-color] duration-200 hover:border-[#E2552D] hover:bg-[#E2552D]/10 hover:text-[#F2E9DC] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E2552D]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 bg-[#E2552D] transition-transform duration-200 group-hover:scale-125 motion-reduce:transition-none"
+                    />
                     <span>Email Robin</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block text-[#C9A66B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#E2552D] motion-reduce:transition-none"
+                    >
+                      →
+                    </span>
                   </motion.a>
                 </Magnetic>
               </div>

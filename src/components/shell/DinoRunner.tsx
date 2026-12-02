@@ -17,7 +17,7 @@ type Game = {
   overAt: number;
 };
 
-const GROUND = 0.78;
+const GROUND_INSET = 1; // ground line sits on the canvas bottom edge
 const GRAVITY = 2600;
 const JUMP_V = -840;
 const BASE_SPEED = 300;
@@ -39,9 +39,9 @@ const fresh = (): Game => ({
 });
 
 const MSG: Record<Game["state"], string> = {
-  idle: "Press space or tap to start",
-  running: "Press space or tap to jump",
-  over: "Game over. Press space or tap to restart",
+  idle: "Offline runner · Press space or tap to start",
+  running: "Offline runner · Press space or tap to jump",
+  over: "Offline runner · Game over",
 };
 
 export function DinoRunner() {
@@ -108,7 +108,7 @@ export function DinoRunner() {
     });
     io.observe(wrap);
 
-    const groundY = () => H * GROUND;
+    const groundY = () => H - GROUND_INSET;
 
     const update = (dt: number) => {
       const g = gRef.current;
@@ -167,12 +167,12 @@ export function DinoRunner() {
       ctx.fillRect(0, gy, W, 1);
       ctx.fillStyle = "rgba(201,166,107,0.35)";
       const off = g.dist % 40;
-      for (let x = -off; x < W; x += 40) ctx.fillRect(x, gy + 6, 6, 1);
+      for (let x = -off; x < W; x += 40) ctx.fillRect(x, gy - 6, 6, 1); // ticks above the line, inside the canvas
 
       for (const o of g.obs) {
         const top = gy - o.h;
         if (o.rock) {
-          ctx.fillStyle = "#2a1c15";
+          ctx.fillStyle = "#6B5344";
           ctx.beginPath();
           ctx.ellipse(
             o.x + o.w / 2,
@@ -185,11 +185,11 @@ export function DinoRunner() {
           );
           ctx.fill();
         } else {
-          ctx.fillStyle = "#050404";
+          ctx.fillStyle = "#4D3629";
           ctx.fillRect(o.x, top, o.w, o.h);
           ctx.fillRect(o.x - 6, top + o.h * 0.4, 6, 8);
           ctx.fillRect(o.x + o.w, top + o.h * 0.3, 6, 8);
-          ctx.fillStyle = "rgba(226,85,45,0.7)";
+          ctx.fillStyle = "rgba(226,85,45,0.85)";
           ctx.fillRect(o.x, top, 2, o.h);
         }
       }
@@ -222,13 +222,33 @@ export function DinoRunner() {
       );
 
       if (g.state === "over") {
+        ctx.save();
         ctx.textAlign = "center";
+
+        // Soft dark backdrop so text stays crisp over the bright sun
+        const bgGrad = ctx.createRadialGradient(
+          W / 2,
+          H * 0.44,
+          12,
+          W / 2,
+          H * 0.44,
+          170
+        );
+        bgGrad.addColorStop(0, "rgba(11, 10, 9, 0.72)");
+        bgGrad.addColorStop(1, "rgba(11, 10, 9, 0)");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(W / 2 - 180, H * 0.44 - 64, 360, 128);
+
+        ctx.shadowColor = "rgba(11, 10, 9, 0.9)";
+        ctx.shadowBlur = 12;
         ctx.fillStyle = "#F2E9DC";
         ctx.font = '40px "Instrument Serif", Georgia, serif';
         ctx.fillText("Game over", W / 2, H * 0.4);
+
         ctx.font = '12px "JetBrains Mono", ui-monospace, monospace';
-        ctx.fillStyle = "#C9A66B";
+        ctx.fillStyle = "#E2552D";
         ctx.fillText("SPACE OR TAP TO RESTART", W / 2, H * 0.4 + 28);
+        ctx.restore();
       }
       ctx.textAlign = "left";
     };
@@ -263,6 +283,12 @@ export function DinoRunner() {
 
   return (
     <section aria-label="Offline runner" className="relative">
+      <p
+        aria-live="polite"
+        className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--mut)]"
+      >
+        {MSG[status]}
+      </p>
       <div ref={wrapRef} className="relative h-[180px] w-full">
         <canvas
           ref={canvasRef}
@@ -275,12 +301,6 @@ export function DinoRunner() {
           className="block h-full w-full cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--sand)]"
         />
       </div>
-      <p
-        aria-live="polite"
-        className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--mut)]"
-      >
-        {MSG[status]}
-      </p>
     </section>
   );
 }
