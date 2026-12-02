@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PostMeta, ProjectMeta } from "@/lib/content";
 import { SITE, SKILL_CAST } from "@/lib/site-data";
@@ -20,7 +19,6 @@ export function CommandOverlay({
   projects: ProjectMeta[];
   posts: PostMeta[];
 }) {
-  const router = useRouter();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -169,7 +167,9 @@ export function CommandOverlay({
     if (item.external) {
       window.open(item.href, "_blank", "noopener,noreferrer");
     } else {
-      router.push(item.href);
+      window.dispatchEvent(
+        new CustomEvent("noir:navigate", { detail: { href: item.href } })
+      );
     }
   };
 
