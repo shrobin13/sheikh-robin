@@ -1,20 +1,9 @@
-"use client";
-
-import { m } from "framer-motion";
 import Image from "next/image";
 import { DecryptText } from "@/components/effects/DecryptText";
 import { TelegraphBio } from "@/components/effects/TelegraphBio";
 import { CactusIcon, CowboyBootIcon } from "@/components/icons/WesternIcons";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { PROFILE } from "@/data/portfolio";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-const fadeSettle = (delay = 0) => ({
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.45, delay, ease: EASE },
-});
 
 export function HeroSection() {
   return (
@@ -23,15 +12,15 @@ export function HeroSection() {
 
       <div className="relative grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr]">
         <div className="space-y-6">
-          <m.div
-            {...fadeSettle(0)}
-            className="font-western-serif inline-flex items-center gap-2 rounded-full border border-[#3F624D] bg-[#3F624D]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#2E4A39]"
-          >
+          <div className="animate-hero-settle font-western-serif inline-flex items-center gap-2 rounded-full border border-[#3F624D] bg-[#3F624D]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#2E4A39]">
             <CactusIcon className="h-4 w-4 text-[#3F624D]" />
             {PROFILE.locationBadge}
-          </m.div>
+          </div>
 
-          <m.div {...fadeSettle(0.08)} className="space-y-3">
+          <div
+            className="animate-hero-settle space-y-3"
+            style={{ animationDelay: "80ms" }}
+          >
             <p className="font-western-serif text-sm font-bold uppercase tracking-[0.2em] text-[#B84A32]">
               <DecryptText text={PROFILE.fullName} durationMs={900} />
             </p>
@@ -42,18 +31,18 @@ export function HeroSection() {
               </span>{" "}
               {PROFILE.headlineSuffix}
             </h1>
-          </m.div>
+          </div>
 
-          <m.p
-            {...fadeSettle(0.16)}
-            className="font-western-serif max-w-2xl text-base leading-relaxed text-[#5C3A21]"
+          <p
+            className="animate-hero-settle font-western-serif max-w-2xl text-base leading-relaxed text-[#5C3A21]"
+            style={{ animationDelay: "160ms" }}
           >
             <TelegraphBio text={PROFILE.bio} speedMs={28} maxLength={400} />
-          </m.p>
+          </p>
 
-          <m.div
-            {...fadeSettle(0.24)}
-            className="flex flex-wrap items-center gap-3 pt-2"
+          <div
+            className="animate-hero-settle flex flex-wrap items-center gap-3 pt-2"
+            style={{ animationDelay: "240ms" }}
           >
             <a
               href="#projects"
@@ -79,13 +68,13 @@ export function HeroSection() {
               LinkedIn
             </a>
             <CopyEmailButton email={PROFILE.email} />
-          </m.div>
+          </div>
         </div>
 
         {/* Framed Studio Portrait — Leather-Bound Dispatch Print */}
-        <m.div
-          {...fadeSettle(0.18)}
-          className="mx-auto w-full max-w-[300px] lg:max-w-none"
+        <div
+          className="animate-hero-settle mx-auto w-full max-w-[300px] lg:max-w-none"
+          style={{ animationDelay: "180ms" }}
         >
           <div className="group relative rounded-lg border-2 border-[#4A2C1A] bg-[#EFE3C8] p-2 shadow-[5px_5px_0px_#4A2C1A] transition duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#4A2C1A]">
             {/* Brass / Ochre Corner Rivets */}
@@ -122,7 +111,7 @@ export function HeroSection() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#3F624D]" />
             </div>
           </div>
-        </m.div>
+        </div>
       </div>
     </section>
   );

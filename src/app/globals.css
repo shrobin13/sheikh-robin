@@ -31,3 +31,24 @@
   background-image: radial-gradient(rgba(138, 86, 44, 0.08) 1px, transparent 0);
   background-size: 18px 18px;
 }
+
+@keyframes hero-settle {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-settle {
+  animation: hero-settle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-settle {
+    animation: none;
+  }
+}

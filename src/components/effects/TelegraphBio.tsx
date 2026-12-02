@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface TelegraphBioProps {
   text: string;
@@ -9,44 +9,59 @@ interface TelegraphBioProps {
   className?: string;
 }
 
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
 export function TelegraphBio({
   text,
   speedMs = 28,
   maxLength = 400,
   className = "",
 }: TelegraphBioProps) {
-  const [charCount, setCharCount] = useState(text.length);
-  const [isTyping, setIsTyping] = useState(false);
+  const textSpanRef = useRef<HTMLSpanElement | null>(null);
+  const cursorRef = useRef<HTMLSpanElement | null>(null);
 
-  useIsomorphicLayoutEffect(() => {
+  useEffect(() => {
+    const el = textSpanRef.current;
+    const cursor = cursorRef.current;
+    if (!el) return;
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches || text.length > maxLength || text.length === 0) {
+      el.textContent = text;
+      cursor?.classList.add("hidden");
       return;
     }
 
     let index = 0;
-    setCharCount(0);
-    setIsTyping(true);
+    let lastTick = 0;
+    let rafId = 0;
+    el.textContent = "";
+    cursor?.classList.remove("hidden");
 
-    const intervalId = window.setInterval(() => {
-      index += 1;
-      setCharCount(index);
-
-      if (index >= text.length) {
-        window.clearInterval(intervalId);
-        setIsTyping(false);
+    const step = (timestamp: number) => {
+      if (lastTick === 0) {
+        lastTick = timestamp;
       }
-    }, speedMs);
+
+      if (timestamp - lastTick >= speedMs) {
+        const steps = Math.max(1, Math.floor((timestamp - lastTick) / speedMs));
+        lastTick = timestamp;
+        index = Math.min(text.length, index + steps);
+        el.textContent = text.slice(0, index);
+
+        if (index >= text.length) {
+          cursor?.classList.add("hidden");
+          return;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
 
     return () => {
-      window.clearInterval(intervalId);
+      window.cancelAnimationFrame(rafId);
     };
   }, [text, speedMs, maxLength]);
-
-  const visibleText = text.slice(0, charCount);
 
   return (
     <span className={`grid ${className}`}>
@@ -57,13 +72,12 @@ export function TelegraphBio({
         {text}
       </span>
       <span className="col-start-1 row-start-1">
-        {visibleText}
-        {isTyping && (
-          <span
-            aria-hidden="true"
-            className="ml-1 inline-block h-[1em] w-[0.55em] translate-y-[0.12em] animate-pulse bg-[#D99B43]"
-          />
-        )}
+        <span ref={textSpanRef}>{text}</span>
+        <span
+          ref={cursorRef}
+          aria-hidden="true"
+          className="ml-1 hidden inline-block h-[1em] w-[0.55em] translate-y-[0.12em] animate-pulse bg-[#D99B43]"
+        />
       </span>
     </span>
   );

@@ -33,19 +33,31 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/auth/login")
-      .then((res) => res.json())
-      .then((data: { authenticated?: boolean }) => {
-        if (active && typeof data.authenticated === "boolean") {
-          setIsAdmin(data.authenticated);
-        }
-      })
-      .catch(() => {
-        // Ignore session check failure
-      });
+    const checkSession = () => {
+      fetch("/api/auth/login")
+        .then((res) => res.json())
+        .then((data: { authenticated?: boolean }) => {
+          if (active && typeof data.authenticated === "boolean") {
+            setIsAdmin(data.authenticated);
+          }
+        })
+        .catch(() => {
+          // Ignore session check failure
+        });
+    };
 
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(checkSession, { timeout: 2000 });
+      return () => {
+        active = false;
+        window.cancelIdleCallback(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(checkSession, 1200);
     return () => {
       active = false;
+      window.clearTimeout(timerId);
     };
   }, []);
 

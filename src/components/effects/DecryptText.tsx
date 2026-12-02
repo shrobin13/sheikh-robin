@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { TOKENS } from "./FrontierMatrixRain";
 import { computeDecryptedFrame } from "./decrypt-logic";
 
@@ -15,11 +15,15 @@ export function DecryptText({
   durationMs = 900,
   className = "",
 }: DecryptTextProps) {
-  const [displayText, setDisplayText] = useState(text);
+  const textSpanRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
+    const el = textSpanRef.current;
+    if (!el) return;
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches || !text) {
+      el.textContent = text;
       return;
     }
 
@@ -36,13 +40,13 @@ export function DecryptText({
       const progress = Math.min(1, elapsed / durationMs);
 
       if (progress >= 1) {
-        setDisplayText(text);
+        el.textContent = text;
         return;
       }
 
       if (timestamp - lastTick >= 33) {
         lastTick = timestamp;
-        setDisplayText(computeDecryptedFrame(text, progress, TOKENS));
+        el.textContent = computeDecryptedFrame(text, progress, TOKENS);
       }
 
       rafId = window.requestAnimationFrame(step);
@@ -63,7 +67,9 @@ export function DecryptText({
       >
         {text}
       </span>
-      <span className="col-start-1 row-start-1">{displayText}</span>
+      <span ref={textSpanRef} className="col-start-1 row-start-1">
+        {text}
+      </span>
     </span>
   );
 }

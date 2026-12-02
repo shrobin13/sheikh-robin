@@ -76,6 +76,8 @@ export function ProjectCard({
               <img
                 src={project.screenshotUrl}
                 alt={`${project.title} preview`}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover sepia-[0.12] contrast-[1.03] transition duration-300 group-hover:scale-[1.03] group-hover:sepia-0 group-hover:contrast-100"
               />
               <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded border border-[#4A2C1A] bg-[#FAF2E1]/95 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#2F1B10] opacity-0 transition group-hover:opacity-100">

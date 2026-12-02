@@ -58,7 +58,8 @@ export function FrontierMatrixRain({
   useCanvasLoop({
     canvasRef,
     frameIntervalMs: 45,
-    onResize: (_ctx, width) => {
+    onResize: (ctx, width) => {
+      ctx.font = `600 ${fontSize}px var(--font-geist-mono), ui-monospace, monospace`;
       const cols = Math.max(1, Math.floor(width / columnWidth));
       dropsRef.current = Array.from({ length: cols }, () => Math.random() * -30);
       speedsRef.current = Array.from(
@@ -72,7 +73,6 @@ export function FrontierMatrixRain({
 
       ctx.fillStyle = palette.fade;
       ctx.fillRect(0, 0, width, height);
-      ctx.font = `600 ${fontSize}px var(--font-geist-mono), ui-monospace, monospace`;
 
       for (let i = 0; i < drops.length; i++) {
         const y = drops[i] * fontSize;
