@@ -6,6 +6,7 @@ import { LatestWriting } from "@/components/home/LatestWriting";
 import { Stats } from "@/components/home/Stats";
 import { Marquee } from "@/components/motion/Marquee";
 import { Preloader } from "@/components/motion/Preloader";
+import { TitleCard } from "@/components/motion/TitleCard";
 import { getAllPosts, getAllProjects } from "@/lib/content";
 
 export default function HomePage() {
@@ -16,9 +17,12 @@ export default function HomePage() {
     <>
       <Preloader />
       <Hero />
+      <TitleCard scene="SCENE 02 — WORK" line="Selected reels." />
       <FilmStrip projects={projects} />
+      <TitleCard scene="SCENE 03 — WRITING" line="Field notes." />
       <LatestWriting posts={posts} />
       <Cast />
+      <TitleCard scene="SCENE 05 — NUMBERS" line="Measured in solves." />
       <Stats />
       <Marquee />
       <Credits />
