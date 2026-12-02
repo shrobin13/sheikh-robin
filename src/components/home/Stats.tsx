@@ -149,12 +149,13 @@ export function Stats() {
           <p className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
             Codeforces · @{codeforcesData.handle}
           </p>
-          <p className="text-sm leading-relaxed text-[#8A8174]">
-            Focus on dynamic programming, combinatorics, and greedy algorithms.
+          <p className="text-sm text-[#8A8174]">
+            DP, combinatorics, greedy
             {codeforcesData.rating !== null && (
-              <span className="block mt-1 text-[#F2E9DC]">
-                Current rating: {codeforcesData.rating} (max{" "}
-                {codeforcesData.maxRating ?? codeforcesData.rating})
+              <span>
+                {" "}
+                · Rating: <span className="text-[#F2E9DC]">{codeforcesData.rating}</span>{" "}
+                (max {codeforcesData.maxRating ?? codeforcesData.rating})
               </span>
             )}
           </p>
@@ -222,9 +223,7 @@ export function Stats() {
                     stroke="#C9A66B"
                     strokeWidth="1.5"
                   >
-                    <title>
-                      {pt.name}: {pt.rating}
-                    </title>
+                    <title>{`${pt.name}: ${pt.rating}`}</title>
                   </circle>
                 ))}
               </svg>
