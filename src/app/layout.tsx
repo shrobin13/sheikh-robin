@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Background from "@/components/Background";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { CommandOverlay } from "@/components/shell/CommandOverlay";
@@ -72,6 +73,7 @@ export default function RootLayout({
             </div>
           </LenisProvider>
         </ReducedMotionProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
