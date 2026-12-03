@@ -278,7 +278,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
           <path
             ref={rimRef}
             fill="none"
-            stroke="#e2552d"
+            stroke="#ff7a3d"
             strokeWidth="0.28"
             strokeLinejoin="round"
           />
@@ -286,10 +286,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
         {chapVisible && (
           <div className="absolute inset-0 grid place-content-center text-center pointer-events-none">
-            <div className="font-mono text-xs font-medium tracking-[0.2em] text-[#C9A66B] uppercase">
+            <div className="font-mono text-xs font-medium tracking-[0.2em] text-[#e8b872] uppercase">
               {chapter.scene}
             </div>
-            <div className="mt-3 font-display text-4xl sm:text-6xl leading-none text-[#F2E9DC]">
+            <div className="mt-3 font-display text-4xl sm:text-6xl leading-none text-[#f3eadc]">
               {chapter.title}
             </div>
           </div>
@@ -298,7 +298,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         {hudVisible && (
           <div className="absolute inset-x-0 bottom-6 flex justify-between px-6 md:px-12 font-mono text-xs text-[#A89F92]">
             <span>
-              <i className="not-italic text-[#E2552D]">●</i> REC
+              <i className="not-italic text-[#ff7a3d]">●</i> REC
             </span>
             <span>f/1.8 · 1/48 · ISO 800</span>
           </div>

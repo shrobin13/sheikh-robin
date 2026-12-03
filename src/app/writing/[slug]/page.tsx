@@ -27,33 +27,33 @@ export async function generateMetadata({
 
 const mdxComponents = {
   h2: ({ children }: { children: React.ReactNode }) => (
-    <h2 className="mt-12 border-t border-[#8A8174]/20 pt-6 font-display text-3xl text-[#F2E9DC]">
+    <h2 className="mt-12 border-t border-[#8A8174]/20 pt-6 font-display text-3xl text-[#f3eadc]">
       {children}
     </h2>
   ),
   p: ({ children }: { children: React.ReactNode }) => (
-    <p className="mt-4 text-base leading-relaxed text-[#F2E9DC]/85">
+    <p className="mt-4 text-base leading-relaxed text-[#f3eadc]/85">
       {children}
     </p>
   ),
   ol: ({ children }: { children: React.ReactNode }) => (
-    <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed text-[#F2E9DC]/85">
+    <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed text-[#f3eadc]/85">
       {children}
     </ol>
   ),
   ul: ({ children }: { children: React.ReactNode }) => (
-    <ul className="mt-4 space-y-2 border-l border-[#E2552D]/50 pl-5 text-base leading-relaxed text-[#F2E9DC]/85">
+    <ul className="mt-4 space-y-2 border-l border-[#ff7a3d]/50 pl-5 text-base leading-relaxed text-[#f3eadc]/85">
       {children}
     </ul>
   ),
   strong: ({ children }: { children: React.ReactNode }) => (
-    <strong className="font-medium text-[#F2E9DC]">{children}</strong>
+    <strong className="font-medium text-[#f3eadc]">{children}</strong>
   ),
   em: ({ children }: { children: React.ReactNode }) => (
-    <em className="italic text-[#C9A66B]">{children}</em>
+    <em className="italic text-[#e8b872]">{children}</em>
   ),
   code: ({ children }: { children: React.ReactNode }) => (
-    <code className="bg-[#181512] px-1.5 py-0.5 font-mono text-xs text-[#C9A66B]">
+    <code className="bg-[#181512] px-1.5 py-0.5 font-mono text-xs text-[#e8b872]">
       {children}
     </code>
   ),
@@ -86,7 +86,7 @@ export default async function WritingPostPage({
         <header className="border-b border-[#8A8174]/25 pb-10">
           <Link
             href="/writing"
-            className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase transition-colors hover:text-[#E2552D]"
+            className="font-mono text-xs tracking-[0.18em] text-[#8A8174] uppercase transition-colors hover:text-[#ff7a3d]"
           >
             ← Back to Writing
           </Link>
@@ -98,12 +98,12 @@ export default async function WritingPostPage({
             {post.meta.draft && (
               <>
                 <span>·</span>
-                <span className="text-[#E2552D]">PLACEHOLDER DRAFT</span>
+                <span className="text-[#ff7a3d]">PLACEHOLDER DRAFT</span>
               </>
             )}
           </div>
 
-          <h1 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#F2E9DC]">
+          <h1 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-[#f3eadc]">
             {post.meta.title}
           </h1>
 
@@ -111,7 +111,7 @@ export default async function WritingPostPage({
             {post.meta.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[11px] tracking-[0.14em] text-[#C9A66B] uppercase"
+                className="font-mono text-[11px] tracking-[0.14em] text-[#e8b872] uppercase"
               >
                 #{tag}
               </span>

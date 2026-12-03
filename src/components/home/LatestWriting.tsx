@@ -249,10 +249,10 @@ export function LatestWriting({ posts }: { posts: PostMeta[] }) {
         >
           <style>{CSS}</style>
 
-          <div className="flex items-center justify-end border-t border-[#F2E9DC]/15 pt-4 pb-5">
+          <div className="flex items-center justify-end border-t border-[#f3eadc]/15 pt-4 pb-5">
             <Link
               href="/writing"
-              className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase transition-colors hover:text-[#E2552D]"
+              className="font-mono text-xs tracking-[0.18em] text-[#e8b872] uppercase transition-colors hover:text-[#ff7a3d]"
             >
               All Writing ({posts.length}) →
             </Link>

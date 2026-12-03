@@ -66,14 +66,14 @@ export function PreviewFollower({
             <p className="font-mono text-[10px] tracking-[0.2em] text-[#8A8174] uppercase">
               {project.category} · {project.year}
             </p>
-            <p className="mt-2 font-display text-2xl text-[#F2E9DC]">
+            <p className="mt-2 font-display text-2xl text-[#f3eadc]">
               {project.shortTitle}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[#8A8174]">
               {project.outcome}
             </p>
             <div className="mt-4 h-px w-full bg-[#8A8174]/20" />
-            <p className="mt-3 font-mono text-[10px] tracking-[0.14em] text-[#C9A66B] uppercase">
+            <p className="mt-3 font-mono text-[10px] tracking-[0.14em] text-[#e8b872] uppercase">
               {project.stack.slice(0, 4).join(" · ")}
             </p>
           </motion.div>

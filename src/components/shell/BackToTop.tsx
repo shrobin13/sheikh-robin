@@ -16,7 +16,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={handleClick}
-      className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase text-[#A89F92] transition-colors hover:text-[#E2552D] cursor-pointer"
+      className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase text-[#A89F92] transition-colors hover:text-[#ff7a3d] cursor-pointer"
     >
       <span>Back to top</span>
       <span

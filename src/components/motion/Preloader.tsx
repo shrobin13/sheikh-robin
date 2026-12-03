@@ -69,7 +69,7 @@ export function Preloader() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="h-px w-full origin-left bg-gradient-to-r from-transparent via-[#E2552D] to-transparent"
+              className="h-px w-full origin-left bg-gradient-to-r from-transparent via-[#ff7a3d] to-transparent"
             />
             <motion.p
               initial={{ opacity: 0, scale: 1.06 }}
@@ -79,7 +79,7 @@ export function Preloader() {
                 duration: 0.85,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-mono text-sm md:text-base tracking-[0.38em] text-[#F2E9DC] uppercase"
+              className="font-mono text-sm md:text-base tracking-[0.38em] text-[#f3eadc] uppercase"
             >
               SHEIKH ROBIN
             </motion.p>
@@ -94,7 +94,7 @@ export function Preloader() {
           <button
             type="button"
             onClick={dismiss}
-            className="mt-12 font-mono text-xs tracking-[0.2em] text-[#8A8174] uppercase border border-[#8A8174]/30 px-4 py-2 transition-colors hover:border-[#E2552D] hover:text-[#F2E9DC]"
+            className="mt-12 font-mono text-xs tracking-[0.2em] text-[#8A8174] uppercase border border-[#8A8174]/30 px-4 py-2 transition-colors hover:border-[#ff7a3d] hover:text-[#f3eadc]"
           >
             Skip [Enter]
           </button>

@@ -42,7 +42,7 @@ export function SplitLine({ lines, className = "" }: SplitLineProps) {
               {hasHighlight ? (
                 <>
                   {parts[0]}
-                  <span className="relative inline-block italic text-[#F2E9DC]">
+                  <span className="relative inline-block italic text-[#f3eadc]">
                     {line.highlight}
                     <motion.span
                       aria-hidden="true"
@@ -57,7 +57,7 @@ export function SplitLine({ lines, className = "" }: SplitLineProps) {
                               ease: [0.22, 1, 0.36, 1],
                             }
                       }
-                      className="absolute left-0 right-0 -bottom-1 h-[2px] origin-left bg-[#E2552D]"
+                      className="absolute left-0 right-0 -bottom-1 h-[2px] origin-left bg-[#ff7a3d]"
                     />
                   </span>
                   {parts[1]}

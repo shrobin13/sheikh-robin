@@ -19,13 +19,13 @@ export default function WritingPage() {
           <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
             SCENE 03 — DISPATCHES
           </p>
-          <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight text-[#F2E9DC]">
+          <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight text-[#f3eadc]">
             Writing
           </h1>
         </div>
         <Link
           href="/rss.xml"
-          className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase border-b border-[#C9A66B]/40 pb-1 hover:border-[#E2552D] hover:text-[#E2552D]"
+          className="font-mono text-xs tracking-[0.18em] text-[#e8b872] uppercase border-b border-[#e8b872]/40 pb-1 hover:border-[#ff7a3d] hover:text-[#ff7a3d]"
         >
           RSS Feed ↗
         </Link>
@@ -51,7 +51,7 @@ export default function WritingPage() {
                 </div>
 
                 <div className="md:col-span-6">
-                  <h2 className="font-display text-3xl text-[#F2E9DC] transition-colors group-hover:text-[#E2552D]">
+                  <h2 className="font-display text-3xl text-[#f3eadc] transition-colors group-hover:text-[#ff7a3d]">
                     {post.title}
                   </h2>
                   <p className="mt-2 text-sm text-[#8A8174]">{post.summary}</p>
@@ -61,7 +61,7 @@ export default function WritingPage() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-[11px] tracking-[0.14em] text-[#C9A66B] uppercase"
+                      className="font-mono text-[11px] tracking-[0.14em] text-[#e8b872] uppercase"
                     >
                       #{tag}
                     </span>

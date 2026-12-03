@@ -121,7 +121,7 @@ export function Stats() {
 
       <div className="grid grid-cols-2 gap-8 border border-[#3a2c22] bg-[rgba(15,12,10,0.78)] px-6 py-10 backdrop-blur-[8px] md:px-8 lg:grid-cols-4">
         <div>
-          <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
+          <p className="font-display text-5xl md:text-6xl text-[#f3eadc]">
             <CountNumber to={cfSolved} />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
@@ -130,7 +130,7 @@ export function Stats() {
         </div>
 
         <div>
-          <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
+          <p className="font-display text-5xl md:text-6xl text-[#f3eadc]">
             <CountNumber to={40} suffix="+" />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
@@ -139,7 +139,7 @@ export function Stats() {
         </div>
 
         <div>
-          <p className="font-display text-5xl md:text-6xl text-[#E2552D]">
+          <p className="font-display text-5xl md:text-6xl text-[#ff7a3d]">
             <CountNumber to={190} suffix="+" />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
@@ -148,7 +148,7 @@ export function Stats() {
         </div>
 
         <div>
-          <p className="font-display text-5xl md:text-6xl text-[#F2E9DC]">
+          <p className="font-display text-5xl md:text-6xl text-[#f3eadc]">
             <CountNumber to={3.34} decimals={2} />
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.16em] text-[#A89F92] uppercase">
@@ -163,7 +163,7 @@ export function Stats() {
         className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center"
       >
         <div className="space-y-2 md:col-span-5">
-          <p className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
+          <p className="font-mono text-xs tracking-[0.18em] text-[#e8b872] uppercase">
             Codeforces · @{codeforcesData.handle}
           </p>
           <p className="text-sm text-[#A89F92]">
@@ -172,7 +172,7 @@ export function Stats() {
               <span>
                 {" "}
                 · Rating:{" "}
-                <span className="text-[#F2E9DC]">{codeforcesData.rating}</span>
+                <span className="text-[#f3eadc]">{codeforcesData.rating}</span>
               </span>
             )}
           </p>
@@ -181,7 +181,7 @@ export function Stats() {
               href={SITE.codeforces}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F2E9DC] underline decoration-[#A89F92]/50 underline-offset-4 hover:decoration-[#E2552D]"
+              className="text-[#f3eadc] underline decoration-[#A89F92]/50 underline-offset-4 hover:decoration-[#ff7a3d]"
             >
               Codeforces ↗
             </a>
@@ -189,7 +189,7 @@ export function Stats() {
               href={SITE.leetcode}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F2E9DC] underline decoration-[#A89F92]/50 underline-offset-4 hover:decoration-[#E2552D]"
+              className="text-[#f3eadc] underline decoration-[#A89F92]/50 underline-offset-4 hover:decoration-[#ff7a3d]"
             >
               LeetCode ↗
             </a>
@@ -245,7 +245,7 @@ export function Stats() {
                 <motion.path
                   d={pathD}
                   fill="none"
-                  stroke="#E2552D"
+                  stroke="#ff7a3d"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -260,7 +260,7 @@ export function Stats() {
                     cy={pt.y}
                     r="4"
                     fill="#0B0A09"
-                    stroke="#C9A66B"
+                    stroke="#e8b872"
                     strokeWidth="1.5"
                     style={{ transformBox: "fill-box", transformOrigin: "center" }}
                     initial={reducedMotion ? false : { scale: 0, opacity: 0 }}

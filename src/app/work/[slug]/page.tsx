@@ -29,31 +29,31 @@ export async function generateMetadata({
 const mdxComponents = {
   h2: ({ children }: { children: React.ReactNode }) => (
     <Reveal>
-      <h2 className="mt-14 border-t border-[#8A8174]/20 pt-8 font-display text-3xl md:text-4xl tracking-tight text-[#F2E9DC]">
+      <h2 className="mt-14 border-t border-[#8A8174]/20 pt-8 font-display text-3xl md:text-4xl tracking-tight text-[#f3eadc]">
         {children}
       </h2>
     </Reveal>
   ),
   p: ({ children }: { children: React.ReactNode }) => (
     <Reveal>
-      <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#F2E9DC]/85">
+      <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#f3eadc]/85">
         {children}
       </p>
     </Reveal>
   ),
   ul: ({ children }: { children: React.ReactNode }) => (
     <Reveal>
-      <ul className="mt-4 max-w-3xl space-y-3 border-l border-[#E2552D]/50 pl-5 text-base leading-relaxed text-[#F2E9DC]/85">
+      <ul className="mt-4 max-w-3xl space-y-3 border-l border-[#ff7a3d]/50 pl-5 text-base leading-relaxed text-[#f3eadc]/85">
         {children}
       </ul>
     </Reveal>
   ),
   li: ({ children }: { children: React.ReactNode }) => <li>{children}</li>,
   strong: ({ children }: { children: React.ReactNode }) => (
-    <strong className="font-medium text-[#F2E9DC]">{children}</strong>
+    <strong className="font-medium text-[#f3eadc]">{children}</strong>
   ),
   code: ({ children }: { children: React.ReactNode }) => (
-    <code className="bg-[#181512] px-1.5 py-0.5 font-mono text-xs text-[#C9A66B]">
+    <code className="bg-[#181512] px-1.5 py-0.5 font-mono text-xs text-[#e8b872]">
       {children}
     </code>
   ),
@@ -68,13 +68,13 @@ function LinkRow({ label, url }: { label: string; url?: string }) {
         {label}
       </span>
       {isTodo ? (
-        <span className="font-mono text-xs text-[#E2552D]">TODO</span>
+        <span className="font-mono text-xs text-[#ff7a3d]">TODO</span>
       ) : (
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-xs tracking-[0.14em] text-[#F2E9DC] uppercase border-b border-[#E2552D] pb-0.5 hover:text-[#E2552D]"
+          className="font-mono text-xs tracking-[0.14em] text-[#f3eadc] uppercase border-b border-[#ff7a3d] pb-0.5 hover:text-[#ff7a3d]"
         >
           Open Link ↗
         </a>
@@ -131,11 +131,11 @@ export default async function CaseStudyPage({
             <p className="font-mono text-xs tracking-[0.2em] text-[#8A8174] uppercase">
               MEDIA &amp; DEMO
             </p>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#F2E9DC]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#f3eadc]">
               Screenshots &amp; Walkthrough
             </h2>
             <div className="filmy-glass mt-6 border-y border-[#8A8174]/25 px-6 py-12 text-center">
-              <p className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
+              <p className="font-mono text-xs tracking-[0.18em] text-[#e8b872] uppercase">
                 TODO: Add {meta.shortTitle} screenshots or demo video
               </p>
               <p className="mt-2 text-sm text-[#8A8174]">
@@ -152,7 +152,7 @@ export default async function CaseStudyPage({
             <p className="font-mono text-xs tracking-[0.2em] text-[#8A8174] uppercase">
               EXTERNAL REELS
             </p>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#F2E9DC]">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#f3eadc]">
               Project Links
             </h2>
             <div className="mt-6 border-t border-[#8A8174]/20">

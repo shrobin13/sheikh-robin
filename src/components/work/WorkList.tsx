@@ -71,8 +71,8 @@ export function WorkList({ projects }: { projects: ProjectMeta[] }) {
               onClick={() => setCategory(cat)}
               className={`font-mono text-xs tracking-[0.16em] uppercase px-3 py-1.5 transition-colors ${
                 isSelected
-                  ? "bg-[#E2552D] text-[#0B0A09] font-medium"
-                  : "text-[#8A8174] hover:text-[#F2E9DC]"
+                  ? "bg-[#ff7a3d] text-[#0B0A09] font-medium"
+                  : "text-[#8A8174] hover:text-[#f3eadc]"
               }`}
             >
               {cat}
@@ -105,7 +105,7 @@ export function WorkList({ projects }: { projects: ProjectMeta[] }) {
                 className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:items-baseline"
               >
                 <div className="flex items-baseline gap-4 md:col-span-5">
-                  <span className="font-mono text-xs text-[#E2552D]">
+                  <span className="font-mono text-xs text-[#ff7a3d]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <motion.h2
@@ -118,12 +118,12 @@ export function WorkList({ projects }: { projects: ProjectMeta[] }) {
                         : { x: isHovered ? 12 : 0 }
                     }
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-display text-3xl md:text-4xl tracking-tight text-[#F2E9DC] will-change-transform"
+                    className="font-display text-3xl md:text-4xl tracking-tight text-[#f3eadc] will-change-transform"
                   >
                     {project.shortTitle}
                   </motion.h2>
                   {project.lead && (
-                    <span className="font-mono text-[10px] tracking-[0.18em] text-[#C9A66B] uppercase">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-[#e8b872] uppercase">
                       LEAD
                     </span>
                   )}
@@ -131,14 +131,14 @@ export function WorkList({ projects }: { projects: ProjectMeta[] }) {
 
                 <div className="md:col-span-5">
                   <p className="text-sm text-[#8A8174]">{project.outcome}</p>
-                  <p className="mt-2 font-mono text-[11px] tracking-[0.12em] text-[#C9A66B] uppercase">
+                  <p className="mt-2 font-mono text-[11px] tracking-[0.12em] text-[#e8b872] uppercase">
                     {project.stack.join(" · ")}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between md:col-span-2 md:justify-end gap-4 font-mono text-xs text-[#8A8174]">
                   <span>{project.year}</span>
-                  <span className="text-[#F2E9DC] group-hover:text-[#E2552D]">
+                  <span className="text-[#f3eadc] group-hover:text-[#ff7a3d]">
                     →
                   </span>
                 </div>

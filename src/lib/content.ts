@@ -75,7 +75,7 @@ export function getAllProjects(): ProjectMeta[] {
       githubUrl: data.githubUrl ? String(data.githubUrl) : undefined,
       liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
       docsUrl: data.docsUrl ? String(data.docsUrl) : undefined,
-      previewAccent: String(data.previewAccent ?? "#E2552D"),
+      previewAccent: String(data.previewAccent ?? "#ff7a3d"),
     } satisfies ProjectMeta;
   });
 
@@ -103,7 +103,7 @@ export function getProjectBySlug(slug: string): ProjectEntry | null {
       githubUrl: data.githubUrl ? String(data.githubUrl) : undefined,
       liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
       docsUrl: data.docsUrl ? String(data.docsUrl) : undefined,
-      previewAccent: String(data.previewAccent ?? "#E2552D"),
+      previewAccent: String(data.previewAccent ?? "#ff7a3d"),
     },
     content,
   };

@@ -24,7 +24,7 @@ function ScrollSvgDiagram({
   return (
     <div ref={ref} className="border-t border-[#8A8174]/20 pt-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-        <h3 className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase">
+        <h3 className="font-mono text-xs tracking-[0.18em] text-[#e8b872] uppercase">
           {title}
         </h3>
         <span className="font-mono text-[11px] text-[#8A8174]">{subtitle}</span>
@@ -40,7 +40,7 @@ export function Architecture({ slug }: { slug: string }) {
       <section aria-labelledby="arch-heading" className="mt-16 space-y-8">
         <h2
           id="arch-heading"
-          className="font-display text-3xl md:text-4xl text-[#F2E9DC]"
+          className="font-display text-3xl md:text-4xl text-[#f3eadc]"
         >
           Architecture Overview
         </h2>
@@ -56,33 +56,33 @@ export function Architecture({ slug }: { slug: string }) {
               aria-label={`Architecture flow for ${slug}`}
             >
               <rect x="10" y="30" width="140" height="54" fill="#12100E" stroke="#8A8174" strokeOpacity="0.4" />
-              <text x="80" y="61" textAnchor="middle" fill="#F2E9DC" fontSize="11" fontFamily="monospace">
+              <text x="80" y="61" textAnchor="middle" fill="#f3eadc" fontSize="11" fontFamily="monospace">
                 CLIENT / UI
               </text>
 
               <motion.path
                 d="M 150 57 L 250 57"
-                stroke="#E2552D"
+                stroke="#ff7a3d"
                 strokeWidth="1.5"
                 fill="none"
                 style={pathLength ? { pathLength } : undefined}
               />
 
               <rect x="250" y="30" width="160" height="54" fill="#12100E" stroke="#8A8174" strokeOpacity="0.4" />
-              <text x="330" y="61" textAnchor="middle" fill="#F2E9DC" fontSize="11" fontFamily="monospace">
+              <text x="330" y="61" textAnchor="middle" fill="#f3eadc" fontSize="11" fontFamily="monospace">
                 GUARDS / VALIDATION
               </text>
 
               <motion.path
                 d="M 410 57 L 510 57"
-                stroke="#E2552D"
+                stroke="#ff7a3d"
                 strokeWidth="1.5"
                 fill="none"
                 style={pathLength ? { pathLength } : undefined}
               />
 
-              <rect x="510" y="30" width="160" height="54" fill="#12100E" stroke="#C9A66B" strokeOpacity="0.5" />
-              <text x="590" y="61" textAnchor="middle" fill="#C9A66B" fontSize="11" fontFamily="monospace">
+              <rect x="510" y="30" width="160" height="54" fill="#12100E" stroke="#e8b872" strokeOpacity="0.5" />
+              <text x="590" y="61" textAnchor="middle" fill="#e8b872" fontSize="11" fontFamily="monospace">
                 STATE / PERSISTENCE
               </text>
             </svg>
@@ -100,7 +100,7 @@ export function Architecture({ slug }: { slug: string }) {
         </p>
         <h2
           id="arch-heading"
-          className="mt-2 font-display text-3xl md:text-4xl text-[#F2E9DC]"
+          className="mt-2 font-display text-3xl md:text-4xl text-[#f3eadc]"
         >
           Architecture Diagrams
         </h2>
@@ -141,7 +141,7 @@ export function Architecture({ slug }: { slug: string }) {
                     x={node.x + 75}
                     y={node.y + 19}
                     textAnchor="middle"
-                    fill="#F2E9DC"
+                    fill="#f3eadc"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -151,7 +151,7 @@ export function Architecture({ slug }: { slug: string }) {
               ))}
               <motion.path
                 d="M 215 40 L 215 65 M 215 95 L 115 120 M 215 95 L 315 120 M 115 150 L 115 170 M 315 150 L 315 170"
-                stroke="#E2552D"
+                stroke="#ff7a3d"
                 strokeWidth="1.5"
                 fill="none"
                 style={pathLength ? { pathLength } : undefined}
@@ -187,14 +187,14 @@ export function Architecture({ slug }: { slug: string }) {
                     width="110"
                     height="36"
                     fill="#12100E"
-                    stroke="#C9A66B"
+                    stroke="#e8b872"
                     strokeOpacity="0.45"
                   />
                   <text
                     x={node.x + 55}
                     y={node.y + 22}
                     textAnchor="middle"
-                    fill="#F2E9DC"
+                    fill="#f3eadc"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -204,7 +204,7 @@ export function Architecture({ slug }: { slug: string }) {
               ))}
               <motion.path
                 d="M 125 38 L 165 38 M 275 38 L 315 38 M 370 56 L 370 95 L 220 95 L 220 130 M 125 148 L 165 148 M 275 148 L 315 148"
-                stroke="#E2552D"
+                stroke="#ff7a3d"
                 strokeWidth="1.5"
                 fill="none"
                 style={pathLength ? { pathLength } : undefined}
@@ -245,7 +245,7 @@ export function Architecture({ slug }: { slug: string }) {
                     x={node.x + 59}
                     y={node.y + 22}
                     textAnchor="middle"
-                    fill="#F2E9DC"
+                    fill="#f3eadc"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -255,7 +255,7 @@ export function Architecture({ slug }: { slug: string }) {
               ))}
               <motion.path
                 d="M 128 73 L 155 38 M 128 73 L 155 113 M 273 113 L 310 73"
-                stroke="#E2552D"
+                stroke="#ff7a3d"
                 strokeWidth="1.5"
                 fill="none"
                 style={pathLength ? { pathLength } : undefined}
@@ -296,7 +296,7 @@ export function Architecture({ slug }: { slug: string }) {
                     x={node.x + 59}
                     y={node.y + 22}
                     textAnchor="middle"
-                    fill="#F2E9DC"
+                    fill="#f3eadc"
                     fontSize="10"
                     fontFamily="monospace"
                   >
@@ -306,7 +306,7 @@ export function Architecture({ slug }: { slug: string }) {
               ))}
               <motion.path
                 d="M 128 73 L 155 38 M 273 38 L 310 73 M 128 73 L 155 113 M 273 113 L 310 73"
-                stroke="#C9A66B"
+                stroke="#e8b872"
                 strokeWidth="1.5"
                 fill="none"
                 style={pathLength ? { pathLength } : undefined}

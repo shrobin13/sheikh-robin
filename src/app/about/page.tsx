@@ -67,15 +67,15 @@ export default function AboutPage() {
       <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
         SCENE 04 — DOSSIER
       </p>
-      <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight text-[#F2E9DC]">
+      <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight text-[#f3eadc]">
         About Robin
       </h1>
 
       {/* Short story */}
       <div className="mt-10 grid grid-cols-1 gap-10 border-t border-[#8A8174]/25 pt-10 md:grid-cols-12">
-        <div className="space-y-4 text-base leading-relaxed text-[#F2E9DC]/85 md:col-span-7">
+        <div className="space-y-4 text-base leading-relaxed text-[#f3eadc]/85 md:col-span-7">
           <p>
-            I&apos;m <strong className="text-[#F2E9DC]">{SITE.name}</strong>, a
+            I&apos;m <strong className="text-[#f3eadc]">{SITE.name}</strong>, a
             Computer Science &amp; Engineering undergraduate at Faridpur
             Engineering College in Bangladesh. I gravitate toward backend
             architecture—relational schemas, authentication boundaries, and
@@ -93,22 +93,22 @@ export default function AboutPage() {
         {/* Now block */}
         <aside
           aria-labelledby="now-heading"
-          className="filmy-glass border-t border-[#E2552D] p-6 md:col-span-5"
+          className="filmy-glass border-t border-[#ff7a3d] p-6 md:col-span-5"
         >
           <p
             id="now-heading"
-            className="font-mono text-xs tracking-[0.2em] text-[#E2552D] uppercase"
+            className="font-mono text-xs tracking-[0.2em] text-[#ff7a3d] uppercase"
           >
             NOW · UTC+6
           </p>
-          <ul className="mt-4 space-y-3 text-sm text-[#F2E9DC]/85">
+          <ul className="mt-4 space-y-3 text-sm text-[#f3eadc]/85">
             <li>
               Open to remote software engineering internships and junior
               backend / full-stack roles.
             </li>
             <li>
               Working window:{" "}
-              <span className="font-mono text-xs text-[#C9A66B]">
+              <span className="font-mono text-xs text-[#e8b872]">
                 {SITE.window}
               </span>
             </li>
@@ -122,11 +122,11 @@ export default function AboutPage() {
               href={SITE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#E2552D] hover:underline"
+              className="text-[#ff7a3d] hover:underline"
             >
               Resume ↗
             </a>
-            <Link href="/uses" className="text-[#C9A66B] hover:text-[#F2E9DC]">
+            <Link href="/uses" className="text-[#e8b872] hover:text-[#f3eadc]">
               /uses →
             </Link>
           </div>
@@ -138,7 +138,7 @@ export default function AboutPage() {
         <p className="font-mono text-xs tracking-[0.22em] text-[#8A8174] uppercase">
           COMBINED TIMELINE
         </p>
-        <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#F2E9DC]">
+        <h2 className="mt-2 font-display text-3xl md:text-4xl text-[#f3eadc]">
           Education, Projects &amp; Competitive Programming
         </h2>
 
@@ -147,13 +147,13 @@ export default function AboutPage() {
             <Reveal key={item.title} delay={idx * 0.04}>
               <div className="grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:items-baseline">
                 <div className="font-mono text-xs tracking-[0.14em] text-[#8A8174] md:col-span-3">
-                  <span className="block text-[#F2E9DC]">{item.period}</span>
-                  <span className="mt-1 block text-[#C9A66B] uppercase">
+                  <span className="block text-[#f3eadc]">{item.period}</span>
+                  <span className="mt-1 block text-[#e8b872] uppercase">
                     {item.track}
                   </span>
                 </div>
                 <div className="md:col-span-9">
-                  <h3 className="font-display text-2xl text-[#F2E9DC]">
+                  <h3 className="font-display text-2xl text-[#f3eadc]">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#8A8174]">

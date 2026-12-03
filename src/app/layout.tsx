@@ -53,11 +53,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full text-[#F2E9DC] font-sans"
+        className="min-h-full text-[#f3eadc] font-sans"
       >
         <ReducedMotionProvider>
           <LenisProvider>

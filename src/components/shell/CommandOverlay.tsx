@@ -240,7 +240,7 @@ export function CommandOverlay({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b border-[#8A8174]/20 pb-3">
-              <span className="text-xs text-[#E2552D]">&gt;</span>
+              <span className="text-xs text-[#ff7a3d]">&gt;</span>
               <input
                 ref={paletteInputRef}
                 type="text"
@@ -269,12 +269,12 @@ export function CommandOverlay({
                 }}
                 placeholder="Jump to page, project, or post..."
                 aria-label="Search commands"
-                className="w-full bg-transparent text-sm text-[#F2E9DC] placeholder:text-[#8A8174] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#f3eadc] placeholder:text-[#8A8174] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setPaletteOpen(false)}
-                className="text-[11px] text-[#8A8174] hover:text-[#F2E9DC]"
+                className="text-[11px] text-[#8A8174] hover:text-[#f3eadc]"
               >
                 ESC
               </button>
@@ -292,12 +292,12 @@ export function CommandOverlay({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex w-full items-center justify-between px-2 py-2.5 text-left text-xs transition-colors ${
                         idx === selectedIndex
-                          ? "bg-[#E2552D]/15 text-[#F2E9DC]"
-                          : "text-[#8A8174] hover:text-[#F2E9DC]"
+                          ? "bg-[#ff7a3d]/15 text-[#f3eadc]"
+                          : "text-[#8A8174] hover:text-[#f3eadc]"
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="text-[10px] tracking-[0.16em] text-[#C9A66B] uppercase">
+                      <span className="text-[10px] tracking-[0.16em] text-[#e8b872] uppercase">
                         {item.group}
                       </span>
                     </button>
@@ -315,20 +315,20 @@ export function CommandOverlay({
           role="dialog"
           aria-modal="true"
           aria-label="Robin terminal"
-          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-md border-y border-[#E2552D]/60 bg-[#0B0A09]/95 p-4 font-mono text-xs backdrop-blur-md"
+          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-md border-y border-[#ff7a3d]/60 bg-[#0B0A09]/95 p-4 font-mono text-xs backdrop-blur-md"
         >
           <div className="flex items-center justify-between border-b border-[#8A8174]/20 pb-2 text-[11px] text-[#8A8174]">
             <span>robin@faridpur:~$</span>
             <button
               type="button"
               onClick={() => setTerminalOpen(false)}
-              className="hover:text-[#E2552D]"
+              className="hover:text-[#ff7a3d]"
             >
               [close]
             </button>
           </div>
 
-          <div className="mt-3 max-h-48 space-y-1 overflow-y-auto text-[#F2E9DC]/90">
+          <div className="mt-3 max-h-48 space-y-1 overflow-y-auto text-[#f3eadc]/90">
             {termLines.map((line, i) => (
               <p key={i} className="whitespace-pre-wrap break-words">
                 {line}
@@ -344,7 +344,7 @@ export function CommandOverlay({
             }}
             className="mt-3 flex items-center gap-2 border-t border-[#8A8174]/20 pt-2"
           >
-            <span className="text-[#E2552D]">$</span>
+            <span className="text-[#ff7a3d]">$</span>
             <input
               ref={termInputRef}
               type="text"
@@ -352,7 +352,7 @@ export function CommandOverlay({
               onChange={(e) => setTermInput(e.target.value)}
               placeholder="whoami, projects, skills, contact..."
               aria-label="Terminal command input"
-              className="w-full bg-transparent text-xs text-[#F2E9DC] placeholder:text-[#8A8174] focus:outline-none"
+              className="w-full bg-transparent text-xs text-[#f3eadc] placeholder:text-[#8A8174] focus:outline-none"
             />
           </form>
         </div>

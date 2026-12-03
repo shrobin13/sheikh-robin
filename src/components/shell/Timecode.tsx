@@ -80,7 +80,7 @@ export function Timecode() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2 border border-[#c9a66b]/20 bg-[#080706]/80 px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#e8b872] backdrop-blur-md"
+      className="pointer-events-none fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2 border border-[#e8b872]/20 bg-[#080706]/80 px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#e8b872] backdrop-blur-md"
     >
       <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a3d]" />
       <span className="tabular-nums">

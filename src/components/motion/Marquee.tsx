@@ -21,7 +21,7 @@ export function Marquee() {
 
   if (reduce) {
     return (
-      <div className="border-y border-[#c9a66b]/15 bg-[rgba(8,7,6,0.42)] px-6 py-4 backdrop-blur-[6px]">
+      <div className="border-y border-[#e8b872]/15 bg-[rgba(8,7,6,0.42)] px-6 py-4 backdrop-blur-[6px]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[26px] leading-none text-[#f3eadc]">
           {ITEMS.map((item, i) => (
             <span key={item} className="inline-flex items-center">
@@ -46,7 +46,7 @@ export function Marquee() {
       <div
         ref={rootRef}
         aria-label={`Core stack: ${ITEMS.join(", ")}`}
-        className="overflow-hidden border-y border-[#c9a66b]/15 bg-[rgba(8,7,6,0.42)] py-3.5 whitespace-nowrap backdrop-blur-[6px] select-none [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+        className="overflow-hidden border-y border-[#e8b872]/15 bg-[rgba(8,7,6,0.42)] py-3.5 whitespace-nowrap backdrop-blur-[6px] select-none [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
       >
         <m.div
           aria-hidden="true"

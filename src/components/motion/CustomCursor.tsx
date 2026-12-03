@@ -59,9 +59,9 @@ export function CustomCursor({
           opacity: active ? 1 : 0,
         }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E2552D] bg-[#0B0A09]/85 backdrop-blur-sm"
+        className="flex h-16 w-16 items-center justify-center rounded-full border border-[#ff7a3d] bg-[#0B0A09]/85 backdrop-blur-sm"
       >
-        <span className="font-mono text-[10px] tracking-[0.2em] text-[#F2E9DC] uppercase">
+        <span className="font-mono text-[10px] tracking-[0.2em] text-[#f3eadc] uppercase">
           {label}
         </span>
       </motion.div>

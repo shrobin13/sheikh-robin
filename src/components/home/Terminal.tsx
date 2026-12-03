@@ -77,16 +77,16 @@ export function Terminal() {
     <div
       ref={scope}
       aria-label="Developer API response from /api/robin"
-      className="filmy-glass border border-[#F2E9DC]/20 py-4 px-5"
+      className="filmy-glass border border-[#f3eadc]/20 py-4 px-5"
     >
       <div className="mb-3 flex items-center justify-between border-b border-[#8A8174]/20 pb-2.5 font-mono text-xs tracking-[0.14em] text-[#A89F92]">
         <span>
-          <span className="text-[#E2552D]">GET</span> /api/robin
+          <span className="text-[#ff7a3d]">GET</span> /api/robin
         </span>
-        <span className="t-status text-[#C9A66B]">200 OK</span>
+        <span className="t-status text-[#e8b872]">200 OK</span>
       </div>
 
-      <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-[13px] leading-[1.6] text-[#F2E9DC]">
+      <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-[13px] leading-[1.6] text-[#f3eadc]">
         <code>
           {lines.map((line, i) => {
             const keyMatch = line.match(/^(\s*)"([^"]+)":(.*)$/);
@@ -100,9 +100,9 @@ export function Terminal() {
                 {keyMatch ? (
                   <>
                     {keyMatch[1]}
-                    <span className="text-[#C9A66B]">&quot;{keyMatch[2]}&quot;</span>
+                    <span className="text-[#e8b872]">&quot;{keyMatch[2]}&quot;</span>
                     <span className="text-[#A89F92]">:</span>
-                    <span className="text-[#F2E9DC]">{keyMatch[3]}</span>
+                    <span className="text-[#f3eadc]">{keyMatch[3]}</span>
                   </>
                 ) : (
                   <span className="text-[#A89F92]">{line}</span>
@@ -110,7 +110,7 @@ export function Terminal() {
                 {isLast && !reducedMotion && (
                   <motion.span
                     aria-hidden="true"
-                    className="ml-1 inline-block h-3.5 w-2 translate-y-0.5 bg-[#E2552D]"
+                    className="ml-1 inline-block h-3.5 w-2 translate-y-0.5 bg-[#ff7a3d]"
                     animate={{ opacity: [1, 0, 1] }}
                     transition={{
                       repeat: 9,
