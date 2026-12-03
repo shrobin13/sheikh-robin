@@ -22,13 +22,13 @@ export default function HomePage() {
       <FilmStrip projects={projects} />
       {featuredPosts.length > 0 && (
         <>
-          <TitleCard scene="SCENE 03 — WRITING" line="Field notes." />
+          <TitleCard scene="SCENE 03 — WRITING" line="Field notes." sceneId="SCENE 03" />
           <LatestWriting posts={featuredPosts} />
         </>
       )}
-      <TitleCard scene="SCENE 04 — THE CAST" line="Every skill shipped." />
+      <TitleCard scene="SCENE 04 — THE CAST" line="Every skill shipped." sceneId="SCENE 04" />
       <Cast />
-      <TitleCard scene="SCENE 05 — NUMBERS" line="Measured in solves." />
+      <TitleCard scene="SCENE 05 — NUMBERS" line="Measured in solves." sceneId="SCENE 05" />
       <Stats />
       <Marquee />
       <Credits />

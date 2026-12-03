@@ -19,7 +19,7 @@ import type { ProjectMeta } from "@/lib/content";
 import { getLenis } from "@/lib/lenis";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
-const NAV_H = 57;
+const NAV_H = 64;
 const STEPS = [0.2, 0.3, 0.42, 0.52, 0.64, 0.74, 0.86, 1];
 const STEP_IDX = [0, 0, 1, 1, 2, 2, 3, 3];
 const JUMP_STOPS = [0.25, 0.47, 0.69, 0.92];
@@ -487,7 +487,7 @@ export function FilmStrip({ projects }: { projects: ProjectMeta[] }) {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <section className="rl" aria-label="Selected work">
+        <section id="work" className="rl" data-scene="SCENE 02" aria-label="Selected work">
           <style>{CSS}</style>
           {pinned ? (
             <PinnedReels projects={projects} vw={vw} vh={vh} />

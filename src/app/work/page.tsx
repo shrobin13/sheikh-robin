@@ -15,7 +15,7 @@ export default function WorkPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
       <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
-        SCENE 03 — ARCHIVE
+        SCENE 02 — ARCHIVE
       </p>
       <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight text-[#F2E9DC]">
         Selected Work

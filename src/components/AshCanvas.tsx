@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useAppReducedMotion } from "@/lib/reduced-motion";
 
 export default function AshCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const reduce = useAppReducedMotion();
 
   useEffect(() => {
     const c = ref.current;
@@ -11,7 +13,6 @@ export default function AshCanvas() {
     const ctx = c.getContext("2d");
     if (!ctx) return;
 
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const n = innerWidth < 768 ? 40 : 75;
     let w = 0;
@@ -74,7 +75,7 @@ export default function AshCanvas() {
       removeEventListener("resize", size);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, []);
+  }, [reduce]);
 
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" />;
 }

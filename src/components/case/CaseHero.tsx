@@ -18,7 +18,7 @@ export function CaseHero({ project }: { project: ProjectMeta }) {
           ← Back to Work
         </Link>
         <span className="font-mono text-xs tracking-[0.2em] text-[#C9A66B] uppercase">
-          SCENE 04 — CASE STUDY · {project.year}
+          SCENE 02 — CASE STUDY · {project.year}
         </span>
       </div>
 

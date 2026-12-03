@@ -17,7 +17,7 @@ export default function WritingPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
-            SCENE 05 — DISPATCHES
+            SCENE 03 — DISPATCHES
           </p>
           <h1 className="mt-4 font-display text-5xl md:text-7xl tracking-tight text-[#F2E9DC]">
             Writing

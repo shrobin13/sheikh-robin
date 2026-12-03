@@ -36,6 +36,7 @@ export function Credits() {
   if (reducedMotion) {
     return (
       <section
+        data-scene="FINALE"
         aria-labelledby="credits-heading"
         className="mx-auto max-w-6xl px-6 py-20 md:px-10 text-center"
       >
@@ -84,6 +85,7 @@ export function Credits() {
   return (
     <section
       ref={containerRef}
+      data-scene="FINALE"
       aria-labelledby="credits-heading"
       className="relative h-[260svh]"
     >
