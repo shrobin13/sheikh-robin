@@ -1,520 +1,551 @@
 "use client";
 
 import {
-  motion,
-  type MotionValue,
+  LazyMotion,
+  MotionConfig,
+  domAnimation,
+  m,
+  useInView,
   useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
+  type MotionValue,
+  type Variants,
 } from "framer-motion";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProjectMeta } from "@/lib/content";
-import { inView, reveal } from "@/lib/motion";
+import { getLenis } from "@/lib/lenis";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
-function FrameArtwork({
-  slug,
-  draw,
+const NAV_H = 57;
+const STEPS = [0.2, 0.3, 0.42, 0.52, 0.64, 0.74, 0.86, 1];
+const STEP_IDX = [0, 0, 1, 1, 2, 2, 3, 3];
+const JUMP_STOPS = [0.25, 0.47, 0.69, 0.92];
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+const REEL_META: Record<
+  string,
+  { count: number; layers: [string, string[]][] }
+> = {
+  notekoi: {
+    count: 14,
+    layers: [
+      ["INTERFACE", ["Next.js", "React"]],
+      ["SERVICE", ["Express", "JWT & RBAC"]],
+      ["DATA", ["PostgreSQL", "Redis"]],
+    ],
+  },
+  gearup: {
+    count: 10,
+    layers: [
+      ["INTERFACE", ["Next.js", "React"]],
+      ["STATE & AUTH", ["TanStack", "JWT & RBAC"]],
+      ["PLATFORM", ["Stripe", "Vercel"]],
+    ],
+  },
+  fecpc: {
+    count: 10,
+    layers: [
+      ["INTERFACE", ["Next.js", "Tailwind"]],
+      ["SERVICE", ["NestJS", "REST APIs"]],
+      ["DATA", ["PostgreSQL"]],
+    ],
+  },
+  ledgerlens: {
+    count: 2,
+    layers: [["LANGUAGES", ["Kotlin", "Java"]]],
+  },
+};
+
+const cardListVariants: Variants = {
+  off: {},
+  on: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+
+const fadeRiseVariants: Variants = {
+  off: { opacity: 0.2, y: 24 },
+  on: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+};
+
+const maskVariants: Variants = {
+  off: { y: "105%" },
+  on: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+};
+
+function ReelArtwork({
+  layers,
+  live,
 }: {
-  slug: string;
-  draw?: MotionValue<number>;
+  layers: [string, string[]][];
+  live: boolean;
 }) {
-  const pathStyle = draw ? { pathLength: draw } : undefined;
-
-  if (slug === "notekoi") {
-    return (
-      <svg viewBox="0 0 360 110" className="h-24 w-full" aria-hidden="true">
-        {[
-          { x: 115, y: 8, label: "PLATFORM" },
-          { x: 25, y: 44, label: "SUB ADMIN" },
-          { x: 115, y: 44, label: "TEACHER" },
-          { x: 205, y: 44, label: "CR / CO-CR" },
-          { x: 70, y: 80, label: "STUDENT" },
-          { x: 165, y: 80, label: "GUEST" },
-        ].map((n) => (
-          <g key={n.label}>
-            <rect
-              x={n.x}
-              y={n.y}
-              width="76"
-              height="22"
-              fill="#0B0A09"
-              stroke="#A89F92"
-              strokeOpacity="0.45"
-            />
-            <text
-              x={n.x + 38}
-              y={n.y + 14}
-              textAnchor="middle"
-              fill="#F2E9DC"
-              fontSize="8.5"
-              fontFamily="monospace"
-            >
-              {n.label}
-            </text>
-          </g>
-        ))}
-        <motion.path
-          d="M153 30 V37 M63 37 H243 M63 37 V44 M153 37 V44 M243 37 V44 M108 66 V80 M203 66 V80"
-          stroke="#E2552D"
-          strokeWidth="1.4"
-          fill="none"
-          style={pathStyle}
-        />
-      </svg>
-    );
-  }
-
-  if (slug === "gearup") {
-    return (
-      <svg viewBox="0 0 360 110" className="h-24 w-full" aria-hidden="true">
-        <rect
-          x="135"
-          y="8"
-          width="90"
-          height="22"
-          fill="#0B0A09"
-          stroke="#C9A66B"
-          strokeOpacity="0.55"
-        />
-        <text
-          x="180"
-          y="22"
-          textAnchor="middle"
-          fill="#C9A66B"
-          fontSize="8.5"
-          fontFamily="monospace"
-        >
-          AUTH GUARD
-        </text>
-        {[
-          { x: 20, label: "CUSTOMER" },
-          { x: 135, label: "PROVIDER" },
-          { x: 250, label: "ADMIN" },
-        ].map((r) => (
-          <g key={r.label}>
-            <rect
-              x={r.x}
-              y="56"
-              width="90"
-              height="22"
-              fill="#0B0A09"
-              stroke="#A89F92"
-              strokeOpacity="0.45"
-            />
-            <text
-              x={r.x + 45}
-              y="70"
-              textAnchor="middle"
-              fill="#F2E9DC"
-              fontSize="8.5"
-              fontFamily="monospace"
-            >
-              {r.label}
-            </text>
-          </g>
-        ))}
-        <rect
-          x="135"
-          y="86"
-          width="90"
-          height="18"
-          fill="#0B0A09"
-          stroke="#E2552D"
-          strokeOpacity="0.6"
-        />
-        <text
-          x="180"
-          y="98"
-          textAnchor="middle"
-          fill="#E2552D"
-          fontSize="8"
-          fontFamily="monospace"
-        >
-          STRIPE CHECKOUT
-        </text>
-        <motion.path
-          d="M180 30 V43 M65 43 H295 M65 43 V56 M180 43 V56 M295 43 V56 M65 78 V95 H135"
-          stroke="#C9A66B"
-          strokeWidth="1.4"
-          fill="none"
-          style={pathStyle}
-        />
-      </svg>
-    );
-  }
-
-  if (slug === "fecpc") {
-    return (
-      <svg viewBox="0 0 360 110" className="h-24 w-full" aria-hidden="true">
-        <motion.path
-          d="M28 55 L332 55"
-          stroke="#E2552D"
-          strokeWidth="1.4"
-          fill="none"
-          style={pathStyle}
-        />
-        {[
-          { x: 48, label: "EVENTS", y: 22 },
-          { x: 134, label: "POLLS", y: 78 },
-          { x: 220, label: "ALUMNI", y: 22 },
-          { x: 306, label: "FINANCE", y: 78 },
-        ].map((node) => (
-          <g key={node.label}>
-            <circle
-              cx={node.x}
-              cy="55"
-              r="4"
-              fill="#0B0A09"
-              stroke="#C9A66B"
-              strokeWidth="1.4"
-            />
-            <line
-              x1={node.x}
-              y1="55"
-              x2={node.x}
-              y2={node.y < 55 ? 36 : 72}
-              stroke="#A89F92"
-              strokeOpacity="0.5"
-            />
-            <text
-              x={node.x}
-              y={node.y}
-              textAnchor="middle"
-              fill="#F2E9DC"
-              fontSize="8.5"
-              fontFamily="monospace"
-            >
-              {node.label}
-            </text>
-          </g>
-        ))}
-      </svg>
-    );
-  }
+  const colW = 360 / Math.max(layers.length, 1);
 
   return (
-    <svg viewBox="0 0 360 110" className="h-24 w-full" aria-hidden="true">
-      {[
-        { x: 16, label: "RECEIPT" },
-        { x: 135, label: "LEDGER" },
-        { x: 254, label: "LOCAL DB" },
-      ].map((step) => (
-        <g key={step.label}>
-          <rect
-            x={step.x}
-            y="38"
-            width="88"
-            height="32"
-            fill="#0B0A09"
-            stroke="#A89F92"
-            strokeOpacity="0.45"
-          />
-          <text
-            x={step.x + 44}
-            y="57"
-            textAnchor="middle"
-            fill="#F2E9DC"
-            fontSize="8.5"
-            fontFamily="monospace"
+    <svg viewBox="0 0 360 220" aria-hidden="true">
+      {layers.slice(1).map((_, idx) => {
+        const x1 = colW * idx + colW / 2 + 49;
+        const x2 = colW * (idx + 1) + colW / 2 - 49;
+        return (
+          <g key={idx}>
+            <m.path
+              d={`M${x1} 110H${x2}`}
+              stroke="#ff7a3d"
+              variants={{
+                off: { opacity: 0 },
+                on: {
+                  opacity: 0.8,
+                  transition: { delay: 0.5 + idx * 0.2 },
+                },
+              }}
+            />
+            {live && (
+              <m.circle
+                cx={x1}
+                cy="110"
+                r="3.5"
+                fill="#ffd2a6"
+                animate={{ x: [0, x2 - x1], opacity: [0, 1, 0] }}
+                transition={{
+                  duration: 1.1,
+                  delay: idx * 0.55,
+                  repeat: Infinity,
+                  repeatDelay: 0.5,
+                }}
+              />
+            )}
+          </g>
+        );
+      })}
+
+      {layers.map(([layerName, items], colIdx) => {
+        const cx = colW * colIdx + colW / 2;
+        return (
+          <m.g
+            key={layerName}
+            variants={{
+              off: { opacity: 0.2, y: 30 },
+              on: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  duration: 0.8,
+                  delay: 0.2 + colIdx * 0.18,
+                  ease: EASE,
+                },
+              },
+            }}
           >
-            {step.label}
-          </text>
-        </g>
-      ))}
-      <motion.path
-        d="M104 54 H135 M223 54 H254"
-        stroke="#C9A66B"
-        strokeWidth="1.4"
-        fill="none"
-        style={pathStyle}
-      />
-      <text
-        x="180"
-        y="92"
-        textAnchor="middle"
-        fill="#A89F92"
-        fontSize="8"
-        fontFamily="monospace"
-      >
-        OFFLINE-FIRST · ZERO NETWORK DEPENDENCY
-      </text>
+            <text
+              x={cx}
+              y="22"
+              textAnchor="middle"
+              fill="#e8b872"
+              fontSize="9"
+              letterSpacing="1.6"
+            >
+              {layerName}
+            </text>
+            {items.map((item, rowIdx) => {
+              const y = 110 + (rowIdx - (items.length - 1) / 2) * 62 - 22;
+              return (
+                <g key={item}>
+                  <rect
+                    x={cx - 49}
+                    y={y}
+                    width="98"
+                    height="44"
+                    fill="#170d08"
+                    stroke="#8a4524"
+                  />
+                  <text
+                    x={cx}
+                    y={y + 26}
+                    textAnchor="middle"
+                    fill="#f3eadc"
+                    fontSize="11"
+                  >
+                    {item}
+                  </text>
+                </g>
+              );
+            })}
+          </m.g>
+        );
+      })}
     </svg>
   );
 }
 
-const SPROCKET_STYLE = {
-  backgroundImage:
-    "repeating-linear-gradient(to bottom, transparent 0px, transparent 10px, rgba(138, 129, 116, 0.28) 10px, rgba(138, 129, 116, 0.28) 18px, transparent 18px, transparent 28px)",
-};
-
-function PinnedFilmFrame({
+function ReelCard({
   project,
   index,
   total,
-  p,
+  live,
+  shown,
 }: {
   project: ProjectMeta;
   index: number;
   total: number;
-  p: MotionValue<number>;
+  live: boolean;
+  shown: boolean;
 }) {
-  const denom = Math.max(total - 1, 1);
-  const d = useTransform(p, (v) => Math.abs(v - index / denom));
-  const scale = useTransform(d, [0, 0.5], [1, 0.9]);
-  const opacity = useTransform(d, [0, 0.4], [1, 0.35]);
-  const draw = useTransform(d, [0.3, 0], [0, 1]);
-  const push = useTransform(d, [0, 0.5], [1.06, 1]);
-
-  const frameNumber = String(index + 1).padStart(2, "0");
+  const meta = REEL_META[project.slug] ?? {
+    count: project.stack.length,
+    layers: [["STACK", project.stack.slice(0, 3)]],
+  };
 
   return (
-    <motion.article
-      style={{ scale, opacity }}
-      className={`filmy-glass relative flex-none border-y border-[#F2E9DC]/20 px-10 py-7 md:px-12 md:py-9 will-change-transform ${
-        project.lead ? "w-[min(72vw,880px)]" : "w-[min(56vw,640px)]"
-      }`}
+    <m.article
+      className="rl-card"
+      variants={cardListVariants}
+      initial="off"
+      animate={shown ? "on" : "off"}
     >
-      <div
-        aria-hidden="true"
-        style={SPROCKET_STYLE}
-        className="pointer-events-none absolute top-3 bottom-3 left-2.5 w-1.5"
-      />
-      <div
-        aria-hidden="true"
-        style={SPROCKET_STYLE}
-        className="pointer-events-none absolute top-3 bottom-3 right-2.5 w-1.5"
-      />
+      <div className="rl-info">
+        <m.p variants={fadeRiseVariants} className="rl-num">
+          REEL {String(index + 1).padStart(2, "0")} /{" "}
+          {String(total).padStart(2, "0")}
+        </m.p>
 
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-mono text-2xl font-light tracking-tight text-[#E2552D]">
-          {frameNumber}
-        </span>
-        <span className="font-mono text-xs tracking-[0.18em] text-[#A89F92] uppercase">
-          {project.lead ? "LEAD · " : ""}
-          {project.year}
-        </span>
-      </div>
+        <h3>
+          <span>
+            <m.span variants={maskVariants}>{project.shortTitle}</m.span>
+          </span>
+        </h3>
 
-      {/* SVG artwork panel with push-in */}
-      <div className="my-5 overflow-hidden border-y border-[#A89F92]/15 bg-transparent px-3 py-3">
-        <motion.div style={{ scale: push }} className="will-change-transform">
-          <FrameArtwork slug={project.slug} draw={draw} />
-        </motion.div>
-      </div>
-
-      <h3 className="font-display text-[40px] lg:text-[56px] leading-[1.02] tracking-tight text-[#F2E9DC]">
-        <Link
-          href={`/work/${project.slug}`}
-          className="transition-colors hover:text-[#E2552D]"
+        <m.p
+          variants={fadeRiseVariants}
+          className={project.outcome ? "rl-outcome" : "rl-outcome rl-pending"}
         >
-          {project.shortTitle}
-        </Link>
-      </h3>
+          {project.outcome || "Outcome line pending"}
+        </m.p>
 
-      <p className="mt-2.5 line-clamp-2 text-sm text-[#A89F92]">
-        {project.outcome}
-      </p>
+        <m.p variants={fadeRiseVariants} className="rl-meta">
+          {meta.count} SKILLS ON SCREEN
+        </m.p>
 
-      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[#A89F92]/15 pt-4 font-mono text-xs tracking-[0.08em] text-[#A89F92] uppercase">
-        {project.stack.map((tech) => (
-          <span key={tech}>{tech}</span>
-        ))}
+        <m.div variants={fadeRiseVariants}>
+          <Link href={`/work/${project.slug}`} className="rl-open">
+            OPEN CASE STUDY →
+          </Link>
+        </m.div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between">
-        <Link
-          href={`/work/${project.slug}`}
-          className="font-mono text-xs tracking-[0.18em] text-[#F2E9DC] uppercase border-b border-[#E2552D] pb-1 transition-colors hover:text-[#E2552D]"
-        >
-          Case Study →
-        </Link>
-        {project.githubUrl && project.githubUrl !== "TODO" && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs tracking-[0.14em] text-[#A89F92] uppercase hover:text-[#F2E9DC]"
-          >
-            GitHub ↗
-          </a>
-        )}
+      <div className="rl-art">
+        <ReelArtwork layers={meta.layers} live={live} />
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
-function StaticFilmFrame({
+function ReelHeading() {
+  return (
+    <m.div
+      className="rl-heading"
+      variants={cardListVariants}
+      initial="off"
+      whileInView="on"
+      viewport={{ once: true }}
+    >
+      <m.p variants={fadeRiseVariants}>SCENE 02 · WORK</m.p>
+      <h2 aria-label="Selected reels.">
+        {["Selected", "reels."].map((word) => (
+          <span key={word} aria-hidden="true">
+            <m.span variants={maskVariants}>{word}</m.span>
+          </span>
+        ))}
+      </h2>
+      <m.i
+        variants={{
+          off: { scaleX: 0 },
+          on: {
+            scaleX: 1,
+            transition: { duration: 1.2, delay: 0.5, ease: EASE },
+          },
+        }}
+        aria-hidden="true"
+      />
+      <m.small variants={fadeRiseVariants}>SCROLL TO ROLL THE FILM</m.small>
+    </m.div>
+  );
+}
+
+function ReelSlot({
+  index,
+  activeIndex,
+  width,
+  children,
+}: {
+  index: number;
+  activeIndex: MotionValue<number>;
+  width: number;
+  children: React.ReactNode;
+}) {
+  const dist = useTransform(activeIndex, (v) => Math.min(Math.abs(v - index), 1));
+  const scale = useTransform(dist, [0, 1], [1, 0.82]);
+  const opacity = useTransform(dist, [0, 1], [1, 0.3]);
+
+  return (
+    <m.div className="rl-slot" style={{ width, scale, opacity }}>
+      {children}
+    </m.div>
+  );
+}
+
+function PinnedReels({
+  projects,
+  vw,
+  vh,
+}: {
+  projects: ProjectMeta[];
+  vw: number;
+  vh: number;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(trackRef);
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: [`start ${NAV_H}px`, "end end"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    restDelta: 0.0005,
+  });
+
+  const [current, setCurrent] = useState(-1);
+  const activeIndex = useTransform(smooth, STEPS, STEP_IDX);
+
+  useMotionValueEvent(smooth, "change", (latest) => {
+    setCurrent(latest < 0.16 ? -1 : Math.round(activeIndex.get()));
+  });
+
+  const stageH = vh - NAV_H;
+  const cardW = Math.min(vw * 0.74, (stageH - 220) * 2.2, 1040);
+  const stride = cardW + 48;
+
+  const rowX = useTransform(activeIndex, (v) => (vw - cardW) / 2 - v * stride);
+  const stripX = useTransform(smooth, [0.08, 0.2], [vw, 0]);
+  const titleScale = useTransform(smooth, [0, 0.17], [1, 2.6]);
+  const titleOpacity = useTransform(smooth, [0.04, 0.15], [1, 0]);
+  const topBarY = useTransform(smooth, [0, 0.14], ["-100%", "0%"]);
+  const bottomBarY = useTransform(smooth, [0, 0.14], ["100%", "0%"]);
+  const hudOpacity = useTransform(smooth, [0.14, 0.2], [0, 1]);
+  const beamX = useTransform(smooth, [0, 1], [-vw * 0.25, vw * 0.25]);
+
+  const jumpTo = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const startTop = el.getBoundingClientRect().top + window.scrollY - NAV_H;
+    const stop = JUMP_STOPS[idx] ?? 0.25;
+    const targetY = startTop + stop * (el.offsetHeight - stageH);
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(targetY);
+      return;
+    }
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  return (
+    <div ref={trackRef} style={{ height: stageH * 6, position: "relative" }}>
+      <div className="rl-stage" style={{ top: NAV_H, height: stageH }}>
+        <m.div
+          className="rl-beam"
+          style={{ x: beamX }}
+          aria-hidden="true"
+        />
+
+        <m.div
+          className="rl-title"
+          style={{ scale: titleScale, opacity: titleOpacity }}
+        >
+          <ReelHeading />
+        </m.div>
+
+        <m.div className="rl-strip" style={{ x: stripX }}>
+          <m.div className="rl-row" style={{ x: rowX }}>
+            {projects.map((project, idx) => (
+              <ReelSlot
+                key={project.slug}
+                index={idx}
+                activeIndex={activeIndex}
+                width={cardW}
+              >
+                <div
+                  style={{ height: "100%" }}
+                  onFocus={() => {
+                    if (current !== idx) jumpTo(idx);
+                  }}
+                >
+                  <ReelCard
+                    project={project}
+                    index={idx}
+                    total={projects.length}
+                    shown={current === idx}
+                    live={current === idx && inView}
+                  />
+                </div>
+              </ReelSlot>
+            ))}
+          </m.div>
+        </m.div>
+
+        {current >= 0 && (
+          <m.div
+            key={current}
+            className="rl-flash"
+            aria-hidden="true"
+            initial={{ opacity: 0.16 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+          />
+        )}
+
+        <m.div className="rl-bar rl-bartop" style={{ y: topBarY }}>
+          <span>SCENE 02 · WORK</span>
+          <Link href="/work">ALL PROJECTS ({projects.length}) →</Link>
+        </m.div>
+
+        <m.div className="rl-bar rl-barbottom" style={{ y: bottomBarY }}>
+          <m.div className="rl-hud" style={{ opacity: hudOpacity }}>
+            {projects.map((project, idx) => (
+              <button
+                key={project.slug}
+                type="button"
+                aria-current={current === idx}
+                onClick={() => jumpTo(idx)}
+              >
+                {project.shortTitle}
+              </button>
+            ))}
+          </m.div>
+          <m.i
+            className="rl-progress"
+            style={{ scaleX: smooth }}
+            aria-hidden="true"
+          />
+        </m.div>
+      </div>
+    </div>
+  );
+}
+
+function StackedReel({
   project,
   index,
+  total,
 }: {
   project: ProjectMeta;
   index: number;
+  total: number;
 }) {
-  const frameNumber = String(index + 1).padStart(2, "0");
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useInView(ref, { amount: 0.3, once: true });
+  const live = useInView(ref, { amount: 0.5 });
+  const reduce = useAppReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
 
   return (
-    <article className="filmy-glass relative border-y border-[#F2E9DC]/20 px-7 py-6">
-      <div
-        aria-hidden="true"
-        style={SPROCKET_STYLE}
-        className="pointer-events-none absolute top-3 bottom-3 left-2 w-1.5"
+    <m.div ref={ref} style={{ scale: reduce ? 1 : scale }}>
+      <ReelCard
+        project={project}
+        index={index}
+        total={total}
+        shown={shown}
+        live={live && !reduce}
       />
-      <div
-        aria-hidden="true"
-        style={SPROCKET_STYLE}
-        className="pointer-events-none absolute top-3 bottom-3 right-2 w-1.5"
-      />
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-mono text-2xl font-light text-[#E2552D]">
-          {frameNumber}
-        </span>
-        <span className="font-mono text-xs tracking-[0.18em] text-[#A89F92] uppercase">
-          {project.year}
-        </span>
-      </div>
-      <div className="my-4 border-y border-[#A89F92]/15 bg-transparent px-3 py-3">
-        <FrameArtwork slug={project.slug} />
-      </div>
-      <h3 className="font-display text-4xl leading-[1.04] tracking-tight text-[#F2E9DC]">
-        <Link href={`/work/${project.slug}`} className="hover:text-[#E2552D]">
-          {project.shortTitle}
-        </Link>
-      </h3>
-      <p className="mt-2 line-clamp-2 text-sm text-[#A89F92]">
-        {project.outcome}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#A89F92]/15 pt-3 font-mono text-xs text-[#A89F92] uppercase">
-        {project.stack.map((tech) => (
-          <span key={tech}>{tech}</span>
-        ))}
-      </div>
-      <div className="mt-4">
-        <Link
-          href={`/work/${project.slug}`}
-          className="font-mono text-xs tracking-[0.16em] text-[#F2E9DC] uppercase border-b border-[#E2552D] pb-1"
-        >
-          Case Study →
-        </Link>
-      </div>
-    </article>
+    </m.div>
   );
 }
 
 export function FilmStrip({ projects }: { projects: ProjectMeta[] }) {
-  const reducedMotion = useAppReducedMotion();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [dist, setDist] = useState(1400);
-  const [vh, setVh] = useState(900);
-  const [activeFrame, setActiveFrame] = useState(1);
+  const [size, setSize] = useState<[number, number]>([0, 0]);
+  const reduce = useAppReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
-  const x = useTransform(p, [0, 1], [0, -dist]);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      if (trackRef.current) {
-        setDist(Math.max(trackRef.current.scrollWidth - window.innerWidth, 0));
-      }
-      setVh(window.innerHeight);
+  useEffect(() => {
+    const update = () =>
+      setSize([document.documentElement.clientWidth, window.innerHeight]);
+    const raf = requestAnimationFrame(update);
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", update);
     };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [projects.length]);
+  }, []);
 
-  useMotionValueEvent(p, "change", (latest) => {
-    const idx = Math.min(
-      projects.length,
-      Math.max(1, Math.round(latest * (projects.length - 1)) + 1)
-    );
-    setActiveFrame(idx);
-  });
+  const [vw, vh] = size;
+  const pinned = vw >= 900 && vh >= 600 && !reduce;
 
   return (
-    <section aria-label="Selected projects reel" className="relative">
-      <div className="mx-auto max-w-6xl px-6 pb-4 md:px-10">
-        <div className="flex items-center justify-end border-t border-[#F2E9DC]/15 pt-4">
-          <Link
-            href="/work"
-            className="font-mono text-xs tracking-[0.18em] text-[#C9A66B] uppercase hover:text-[#E2552D]"
-          >
-            All Projects ({projects.length}) →
-          </Link>
-        </div>
-      </div>
-
-      {/* Desktop pinned horizontal strip */}
-      {!reducedMotion && (
-        <div
-          ref={sectionRef}
-          style={{ height: dist + vh }}
-          className="hidden md:block relative"
-        >
-          <div className="sticky top-0 flex h-svh flex-col justify-end pb-10 md:pb-14 overflow-hidden">
-            <motion.div
-              ref={trackRef}
-              style={{ x }}
-              className="flex flex-nowrap items-center gap-8 pl-[max(5vw,calc((100vw-1120px)/2))] pr-[24vw] will-change-transform"
-            >
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <section className="rl" aria-label="Selected work">
+          <style>{CSS}</style>
+          {pinned ? (
+            <PinnedReels projects={projects} vw={vw} vh={vh} />
+          ) : (
+            <div className="rl-stack">
+              <ReelHeading />
               {projects.map((project, idx) => (
-                <PinnedFilmFrame
+                <StackedReel
                   key={project.slug}
                   project={project}
                   index={idx}
                   total={projects.length}
-                  p={p}
                 />
               ))}
-            </motion.div>
-
-            {/* 01 / 04 counter + progress bar */}
-            <div className="mx-auto mt-8 flex w-full max-w-6xl items-center gap-4 px-10">
-              <span className="font-mono text-xs tracking-[0.2em] text-[#C9A66B] tabular-nums">
-                {String(activeFrame).padStart(2, "0")} /{" "}
-                {String(projects.length).padStart(2, "0")}
-              </span>
-              <div className="h-px flex-1 bg-[#A89F92]/25">
-                <motion.div
-                  style={{ scaleX: p }}
-                  className="h-full origin-left bg-[#E2552D] will-change-transform"
-                />
-              </div>
+              <Link href="/work" className="rl-open">
+                ALL PROJECTS ({projects.length}) →
+              </Link>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Mobile vertical stack + reduced-motion fallback */}
-      <div
-        className={`mx-auto max-w-6xl space-y-6 px-6 pb-16 ${
-          reducedMotion ? "block" : "md:hidden"
-        }`}
-      >
-        {projects.map((project, idx) =>
-          reducedMotion ? (
-            <StaticFilmFrame key={project.slug} project={project} index={idx} />
-          ) : (
-            <motion.div
-              key={project.slug}
-              variants={reveal}
-              custom={idx}
-              initial="hidden"
-              whileInView="show"
-              viewport={inView}
-            >
-              <StaticFilmFrame project={project} index={idx} />
-            </motion.div>
-          )
-        )}
-      </div>
-    </section>
+          )}
+        </section>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
+
+const CSS = `
+.rl{position:relative;background:transparent;color:#f3eadc;font-family:var(--font-jetbrains-mono),'JetBrains Mono',ui-monospace,monospace;--serif:var(--font-instrument-serif),'Instrument Serif',Georgia,serif}
+.rl *{box-sizing:border-box;margin:0;padding:0}
+.rl-stage{position:sticky;overflow:hidden;background:transparent}
+.rl-beam{position:absolute;inset:-10% 10%;background:radial-gradient(ellipse at 50% 100%,rgba(232,98,44,.28),transparent 62%);pointer-events:none}
+html[data-mono='true'] .rl-beam{filter:grayscale(1)}
+.rl-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rl-heading{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.rl-heading p,.rl-heading small{font-size:12px;letter-spacing:.32em;color:#e8b872}
+.rl h2{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.22em;font:400 clamp(52px,8vw,120px)/1 var(--serif)}
+.rl h2>span,.rl h3>span{display:inline-block;overflow:hidden;padding-bottom:.12em!important}.rl h2>span>span,.rl h3>span>span{display:inline-block}
+.rl-heading i{display:block;width:180px;height:1px;background:#ff7a3d}
+.rl-strip{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none}
+.rl-row{display:flex;gap:48px;pointer-events:auto}
+.rl-slot{flex:none;aspect-ratio:2.2/1;min-height:360px}
+.rl-card{height:100%;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:30px clamp(20px,3vw,40px)!important;background:rgba(12,8,6,0.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:12px dotted #4a3a2e;outline:1px solid #3a2c22;overflow:hidden}
+.rl-info{flex:1 1 250px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.rl-art{flex:1.3 1 260px;min-width:0}.rl-art svg{display:block;width:100%;height:auto;font-family:inherit}
+.rl-num,.rl-meta{font-size:11px;letter-spacing:.24em;color:#e8b872}
+.rl h3{font:400 clamp(44px,5vw,76px)/1 var(--serif)}
+.rl-outcome{font:italic 22px/1.35 var(--serif);color:#e6d9c6}
+.rl-open{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.18em;color:#ffb46b;text-decoration:none}
+.rl .rl-pending{color:#a89e90}
+.rl-flash{position:absolute;inset:0;background:#ffb46b;pointer-events:none;mix-blend-mode:soft-light}
+.rl-bar{position:absolute;left:0;right:0;height:64px;background:rgba(8,7,6,0.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:0 clamp(20px,6vw,96px)!important;font-size:11px;letter-spacing:.24em;color:#e8b872}
+.rl-bartop{top:0;border-bottom:1px solid rgba(201,166,107,0.14)}
+.rl-barbottom{bottom:0;justify-content:center;border-top:1px solid rgba(201,166,107,0.14)}
+.rl-bar a{display:inline-flex;align-items:center;min-height:44px;color:#e8b872;text-decoration:none}
+.rl-hud{display:flex;gap:8px}
+.rl-hud button{min-height:44px;padding:0 16px!important;font:inherit;text-transform:uppercase;color:#a89e90;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer}
+.rl-hud button[aria-current=true]{color:#f3eadc;border-color:#ff7a3d}
+.rl-progress{position:absolute;left:0;right:0;top:0;height:2px;background:#ff7a3d;transform-origin:left}
+.rl-stack{max-width:860px;margin:0 auto!important;padding:80px 16px!important;display:flex;flex-direction:column;gap:32px}
+.rl-stack .rl-heading{margin-bottom:24px!important}.rl-stack>a{align-self:center}
+.rl a:focus-visible,.rl button:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}
+`;

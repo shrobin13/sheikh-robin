@@ -19,7 +19,6 @@ export default function HomePage() {
     <>
       <Preloader />
       <Hero />
-      <TitleCard scene="SCENE 02 — WORK" line="Selected reels." />
       <FilmStrip projects={projects} />
       {featuredPosts.length > 0 && (
         <>

@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "framer-motion";
+import { LazyMotion, domAnimation, m, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
@@ -22,48 +14,25 @@ const ITEMS = [
 ];
 
 export function Marquee() {
-  const reducedMotion = useAppReducedMotion();
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    damping: 50,
-    stiffness: 300,
-  });
-  const speedMultiplier = useTransform(
-    smoothVelocity,
-    [-2000, 0, 2000],
-    [-2.5, 1, 2.5]
-  );
-  const directionFactor = useRef(1);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const visible = useInView(rootRef);
+  const reduce = useAppReducedMotion();
+  const strip = [...ITEMS, ...ITEMS];
 
-  useAnimationFrame((_, delta) => {
-    if (reducedMotion) return;
-    const mult = speedMultiplier.get();
-    if (mult < 0) directionFactor.current = -1;
-    else if (mult > 0) directionFactor.current = 1;
-
-    const moveBy =
-      directionFactor.current * -1 * 6 * Math.abs(mult) * (delta / 1000);
-    let next = baseX.get() + moveBy;
-    if (next <= -50) next += 50;
-    if (next > 0) next -= 50;
-    baseX.set(next);
-  });
-
-  const x = useTransform(baseX, (v) => `${v}%`);
-
-  if (reducedMotion) {
+  if (reduce) {
     return (
-      <div className="border-y border-[#8A8174]/20 py-6 px-6 overflow-x-auto">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-6 font-mono text-xs tracking-[0.22em] text-[#8A8174] uppercase">
+      <div className="border-y border-[#c9a66b]/15 bg-[rgba(8,7,6,0.42)] px-6 py-4 backdrop-blur-[6px]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[26px] leading-none text-[#f3eadc]">
           {ITEMS.map((item, i) => (
-            <span key={item} className="flex items-center gap-6">
+            <span key={item} className="inline-flex items-center">
               <span>{item}</span>
               {i < ITEMS.length - 1 && (
-                <span className="text-[#E2552D]" aria-hidden="true">
-                  ·
-                </span>
+                <i
+                  aria-hidden="true"
+                  className="ml-7 not-italic text-[14px] text-[#e8622c]"
+                >
+                  ✦
+                </i>
               )}
             </span>
           ))}
@@ -73,28 +42,39 @@ export function Marquee() {
   }
 
   return (
-    <div
-      aria-hidden="true"
-      className="relative overflow-hidden border-y border-[#8A8174]/20 py-6 select-none"
-    >
-      <motion.div
-        style={{ x }}
-        className="flex w-max whitespace-nowrap will-change-transform"
+    <LazyMotion features={domAnimation} strict>
+      <div
+        ref={rootRef}
+        aria-label={`Core stack: ${ITEMS.join(", ")}`}
+        className="overflow-hidden border-y border-[#c9a66b]/15 bg-[rgba(8,7,6,0.42)] py-3.5 whitespace-nowrap backdrop-blur-[6px] select-none [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
       >
-        {[0, 1].map((copy) => (
-          <div
-            key={copy}
-            className="flex items-center gap-8 pr-8 font-mono text-xs md:text-sm tracking-[0.24em] text-[#8A8174] uppercase"
-          >
-            {ITEMS.map((item) => (
-              <span key={`${copy}-${item}`} className="flex items-center gap-8">
-                <span className="text-[#F2E9DC]/85">{item}</span>
-                <span className="text-[#E2552D]">·</span>
-              </span>
-            ))}
-          </div>
-        ))}
-      </motion.div>
-    </div>
+        <m.div
+          aria-hidden="true"
+          className="flex w-max will-change-transform"
+          animate={visible ? { x: ["0%", "-50%"] } : { x: "0%" }}
+          transition={{
+            duration: 24,
+            ease: "linear",
+            repeat: visible ? Infinity : 0,
+          }}
+        >
+          {[0, 1].map((half) => (
+            <span key={half} className="inline-flex items-center">
+              {strip.map((item, i) => (
+                <b
+                  key={`${half}-${i}`}
+                  className="inline-block min-w-[max(260px,13vw)] font-display text-[30px] leading-none font-normal text-[#f3eadc]"
+                >
+                  {item}
+                  <i className="ml-7 align-middle not-italic text-[14px] text-[#e8622c]">
+                    ✦
+                  </i>
+                </b>
+              ))}
+            </span>
+          ))}
+        </m.div>
+      </div>
+    </LazyMotion>
   );
 }
