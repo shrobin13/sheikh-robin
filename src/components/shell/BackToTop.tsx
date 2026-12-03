@@ -1,11 +1,17 @@
 "use client";
 
+import { getLenis } from "@/lib/lenis";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
 export function BackToTop() {
   const reducedMotion = useAppReducedMotion();
 
   const handleClick = () => {
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: reducedMotion });
+      return;
+    }
     window.scrollTo({
       top: 0,
       behavior: reducedMotion ? "auto" : "smooth",

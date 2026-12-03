@@ -13,7 +13,7 @@ export default function WritingPage() {
   const posts = getAllPosts();
 
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16 md:px-10 md:py-24">
+    <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">

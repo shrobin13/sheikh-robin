@@ -32,7 +32,7 @@ export function TitleCard({ scene, line, sceneId }: TitleCardProps) {
       <div
         data-scene={sceneId}
         aria-label={`${scene}: ${line}`}
-        className="flex items-center justify-center px-6 pt-16 pb-8 text-center"
+        className="flex items-center justify-center px-6 pt-24 pb-10 text-center"
       >
         <div className="w-full max-w-2xl space-y-3">
           <p className="font-mono text-xs tracking-[0.28em] text-[#e8b872] uppercase">
@@ -52,7 +52,7 @@ export function TitleCard({ scene, line, sceneId }: TitleCardProps) {
       ref={ref}
       data-scene={sceneId}
       aria-label={`${scene}: ${line}`}
-      className="flex items-center justify-center px-6 py-10 md:py-12 text-center"
+      className="flex items-center justify-center px-6 pt-24 pb-12 md:pt-32 md:pb-16 text-center"
     >
       <motion.div
         style={{ opacity, y, scale }}

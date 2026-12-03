@@ -108,13 +108,11 @@ export default function Background() {
       />
 
       {/* Animated film grain */}
-      <motion.div
-        className="absolute -inset-[10%] opacity-[0.08] will-change-transform"
+      <div
+        className={`absolute -inset-[10%] opacity-[0.08] will-change-transform ${
+          reduce ? "" : "animate-grain-drift"
+        }`}
         style={{ backgroundImage: GRAIN }}
-        animate={
-          reduce ? undefined : { x: [0, -4, 3, -2, 0], y: [0, 3, -4, 2, 0] }
-        }
-        transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
       />
     </div>
   );

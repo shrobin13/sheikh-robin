@@ -14,16 +14,45 @@ import {
   type Variants,
 } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ProjectMeta } from "@/lib/content";
 import { getLenis } from "@/lib/lenis";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
 const NAV_H = 64;
-const STEPS = [0.2, 0.3, 0.42, 0.52, 0.64, 0.74, 0.86, 1];
-const STEP_IDX = [0, 0, 1, 1, 2, 2, 3, 3];
-const JUMP_STOPS = [0.25, 0.47, 0.69, 0.92];
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+function buildScrollStops(count: number) {
+  const n = Math.max(count, 1);
+  if (n === 1) {
+    return {
+      steps: [0.2, 1],
+      stepIdx: [0, 0],
+      jumpStops: [0.5],
+    };
+  }
+  const steps: number[] = [];
+  const stepIdx: number[] = [];
+  const jumpStops: number[] = [];
+  const span = 0.8 / n;
+  for (let i = 0; i < n; i++) {
+    const start = 0.2 + i * span;
+    const hold = i === n - 1 ? 1 : start + span * 0.55;
+    steps.push(Number(start.toFixed(4)), Number(hold.toFixed(4)));
+    stepIdx.push(i, i);
+    jumpStops.push(Number(((start + hold) / 2).toFixed(4)));
+  }
+  return { steps, stepIdx, jumpStops };
+}
+
+function subscribeResize(cb: () => void) {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+}
+
+function getViewportSnapshot(): string {
+  return `${document.documentElement.clientWidth}x${window.innerHeight}`;
+}
 
 const REEL_META: Record<
   string,
@@ -317,10 +346,24 @@ function PinnedReels({
   });
 
   const [current, setCurrent] = useState(-1);
-  const activeIndex = useTransform(smooth, STEPS, STEP_IDX);
+  const [flashKey, setFlashKey] = useState(0);
+  const currentRef = useRef(-1);
+  const jumpingRef = useRef(false);
+  const { steps, stepIdx, jumpStops } = useMemo(
+    () => buildScrollStops(projects.length),
+    [projects.length]
+  );
+  const activeIndex = useTransform(smooth, steps, stepIdx);
 
   useMotionValueEvent(smooth, "change", (latest) => {
-    setCurrent(latest < 0.16 ? -1 : Math.round(activeIndex.get()));
+    const next = latest < 0.16 ? -1 : Math.round(activeIndex.get());
+    if (next !== currentRef.current) {
+      currentRef.current = next;
+      setCurrent(next);
+      if (next >= 0 && !jumpingRef.current) {
+        setFlashKey((k) => k + 1);
+      }
+    }
   });
 
   const stageH = vh - NAV_H;
@@ -336,22 +379,32 @@ function PinnedReels({
   const hudOpacity = useTransform(smooth, [0.14, 0.2], [0, 1]);
   const beamX = useTransform(smooth, [0, 1], [-vw * 0.25, vw * 0.25]);
 
-  const jumpTo = (idx: number) => {
+  const jumpTo = (idx: number, immediate = false) => {
     const el = trackRef.current;
     if (!el) return;
     const startTop = el.getBoundingClientRect().top + window.scrollY - NAV_H;
-    const stop = JUMP_STOPS[idx] ?? 0.25;
+    const stop = jumpStops[idx] ?? jumpStops[0] ?? 0.25;
     const targetY = startTop + stop * (el.offsetHeight - stageH);
+    jumpingRef.current = true;
+    window.setTimeout(() => {
+      jumpingRef.current = false;
+    }, immediate ? 100 : 1200);
     const lenis = getLenis();
     if (lenis) {
-      lenis.scrollTo(targetY);
+      lenis.scrollTo(targetY, { immediate });
       return;
     }
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    window.scrollTo({ top: targetY, behavior: immediate ? "auto" : "smooth" });
   };
 
   return (
-    <div ref={trackRef} style={{ height: stageH * 6, position: "relative" }}>
+    <div
+      ref={trackRef}
+      style={{
+        height: stageH * Math.max(projects.length + 2, 3),
+        position: "relative",
+      }}
+    >
       <div className="rl-stage" style={{ top: NAV_H, height: stageH }}>
         <m.div
           className="rl-beam"
@@ -377,15 +430,21 @@ function PinnedReels({
               >
                 <div
                   style={{ height: "100%" }}
-                  onFocus={() => {
-                    if (current !== idx) jumpTo(idx);
+                  onFocus={(e) => {
+                    if (
+                      current !== idx &&
+                      e.target instanceof HTMLElement &&
+                      e.target.matches(":focus-visible")
+                    ) {
+                      jumpTo(idx, true);
+                    }
                   }}
                 >
                   <ReelCard
                     project={project}
                     index={idx}
                     total={projects.length}
-                    shown={current === idx}
+                    shown={current >= 0}
                     live={current === idx && inView}
                   />
                 </div>
@@ -394,9 +453,9 @@ function PinnedReels({
           </m.div>
         </m.div>
 
-        {current >= 0 && (
+        {flashKey > 0 && current >= 0 && (
           <m.div
-            key={current}
+            key={flashKey}
             className="rl-flash"
             aria-hidden="true"
             initial={{ opacity: 0.16 }}
@@ -467,21 +526,13 @@ function StackedReel({
 }
 
 export function FilmStrip({ projects }: { projects: ProjectMeta[] }) {
-  const [size, setSize] = useState<[number, number]>([0, 0]);
+  const viewport = useSyncExternalStore(
+    subscribeResize,
+    getViewportSnapshot,
+    () => "0x0"
+  );
   const reduce = useAppReducedMotion();
-
-  useEffect(() => {
-    const update = () =>
-      setSize([document.documentElement.clientWidth, window.innerHeight]);
-    const raf = requestAnimationFrame(update);
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  const [vw, vh] = size;
+  const [vw, vh] = viewport.split("x").map(Number);
   const pinned = vw >= 900 && vh >= 600 && !reduce;
 
   return (

@@ -245,7 +245,7 @@ export function LatestWriting({ posts }: { posts: PostMeta[] }) {
       <MotionConfig reducedMotion="user">
         <section
           aria-label="Field notes"
-          className="fn-section mx-auto max-w-6xl px-6 pb-12 md:px-10"
+          className="fn-section mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-32"
         >
           <style>{CSS}</style>
 

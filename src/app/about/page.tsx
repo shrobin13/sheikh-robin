@@ -63,7 +63,7 @@ const TIMELINE: TimelineEntry[] = [
 
 export default function AboutPage() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16 md:px-10 md:py-24">
+    <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
       <p className="font-mono text-xs tracking-[0.24em] text-[#8A8174] uppercase">
         SCENE 04 — DOSSIER
       </p>

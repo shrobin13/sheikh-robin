@@ -98,7 +98,7 @@ export function Stats() {
     <section
       data-scene="SCENE 05"
       aria-label="Problem solving and academic numbers"
-      className="mx-auto max-w-6xl px-6 pb-16 md:px-10"
+      className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-32"
     >
       <div className="flex items-center justify-end gap-5 border-t border-[#3a2c22] pt-4 pb-5 font-mono text-xs tracking-[0.18em] uppercase">
         <a

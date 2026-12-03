@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getLenis } from "@/lib/lenis";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 
 interface ChapterInfo {
@@ -38,17 +39,22 @@ function getChapterForPath(href: string): ChapterInfo {
 function tween(
   duration: number,
   easeFn: (p: number) => number,
-  onStep: (t: number) => void
-): Promise<void> {
+  onStep: (t: number) => void,
+  isCancelled: () => boolean
+): Promise<boolean> {
   return new Promise((resolve) => {
     const start = performance.now();
     const frame = (now: number) => {
+      if (isCancelled()) {
+        resolve(false);
+        return;
+      }
       const p = Math.min(Math.max((now - start) / duration, 0), 1);
       onStep(easeFn(p));
       if (p < 1) {
         requestAnimationFrame(frame);
       } else {
-        resolve();
+        resolve(true);
       }
     };
     requestAnimationFrame(frame);
@@ -57,6 +63,14 @@ function tween(
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function resetScroll() {
+  const lenis = getLenis();
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true });
+  }
+  window.scrollTo(0, 0);
 }
 
 const easeInCubic = (p: number) => p * p * p;
@@ -73,6 +87,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   const flashRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const busyRef = useRef(false);
+  const navIdRef = useRef(0);
+  const pendingScrollResetRef = useRef(false);
 
   const [hudVisible, setHudVisible] = useState(false);
   const [chapVisible, setChapVisible] = useState(false);
@@ -130,11 +146,31 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     drawAperture(1);
   }, [drawAperture]);
 
+  useEffect(() => {
+    if (pendingScrollResetRef.current) {
+      pendingScrollResetRef.current = false;
+      resetScroll();
+    }
+  }, [pathname]);
+
+  const resetOverlay = useCallback(() => {
+    drawAperture(1);
+    setChapVisible(false);
+    setHudVisible(false);
+    setReducedOpacity(0);
+    if (overlayRef.current) {
+      overlayRef.current.style.pointerEvents = "none";
+    }
+    busyRef.current = false;
+  }, [drawAperture]);
+
   const triggerNavigation = useCallback(
     async (href: string) => {
-      const cleanTarget = href.split("#")[0] || "/";
-      if (busyRef.current || cleanTarget === pathname) return;
+      const cleanPath = href.split("?")[0].split("#")[0] || "/";
+      if (busyRef.current || cleanPath === pathname) return;
       busyRef.current = true;
+      const navId = ++navIdRef.current;
+      const isCancelled = () => navIdRef.current !== navId;
 
       const info = getChapterForPath(href);
       setChapter(info);
@@ -143,54 +179,61 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         overlayRef.current.style.pointerEvents = "auto";
       }
 
-      if (reducedMotion) {
-        if (maskRef.current) maskRef.current.setAttribute("d", "");
-        setReducedOpacity(1);
-        await sleep(250);
-        router.push(href);
-        window.scrollTo(0, 0);
-        await sleep(80);
-        setReducedOpacity(0);
-        await sleep(250);
-        setHudVisible(false);
-        if (overlayRef.current) {
-          overlayRef.current.style.pointerEvents = "none";
+      try {
+        if (reducedMotion) {
+          if (maskRef.current) maskRef.current.setAttribute("d", "");
+          setReducedOpacity(1);
+          await sleep(160);
+          if (isCancelled()) return;
+          pendingScrollResetRef.current = true;
+          router.push(href);
+          resetScroll();
+          await sleep(80);
+          if (isCancelled()) return;
+          setReducedOpacity(0);
+          await sleep(160);
+          return;
         }
-        busyRef.current = false;
-        return;
+
+        // 1. Blades close
+        const closed = await tween(
+          520,
+          easeInCubic,
+          (t) => drawAperture(1 - t),
+          isCancelled
+        );
+        if (!closed || isCancelled()) return;
+
+        // 2. Subtle shutter click flash
+        const fl = flashRef.current;
+        if (fl) {
+          fl.style.transition = "none";
+          fl.style.opacity = "0.22";
+          void fl.offsetWidth;
+          fl.style.transition = "opacity 0.35s";
+          fl.style.opacity = "0";
+        }
+
+        // 3. Navigate behind closed shutter & hold chapter title
+        pendingScrollResetRef.current = true;
+        router.push(href);
+        resetScroll();
+        setChapVisible(true);
+        await sleep(520);
+        if (isCancelled()) return;
+        setChapVisible(false);
+        await sleep(120);
+        if (isCancelled()) return;
+
+        // 4. Blades open
+        await tween(900, easeOutExpo, (t) => drawAperture(t), isCancelled);
+      } finally {
+        if (!isCancelled()) {
+          resetOverlay();
+        }
       }
-
-      // 1. Blades close
-      await tween(520, easeInCubic, (t) => drawAperture(1 - t));
-
-      // 2. Subtle shutter click flash
-      const fl = flashRef.current;
-      if (fl) {
-        fl.style.transition = "none";
-        fl.style.opacity = "0.22";
-        void fl.offsetWidth;
-        fl.style.transition = "opacity 0.35s";
-        fl.style.opacity = "0";
-      }
-
-      // 3. Navigate behind closed shutter & hold chapter title
-      router.push(href);
-      window.scrollTo(0, 0);
-      setChapVisible(true);
-      await sleep(520);
-      setChapVisible(false);
-      await sleep(120);
-
-      // 4. Blades open
-      await tween(900, easeOutExpo, (t) => drawAperture(t));
-
-      setHudVisible(false);
-      if (overlayRef.current) {
-        overlayRef.current.style.pointerEvents = "none";
-      }
-      busyRef.current = false;
     },
-    [drawAperture, pathname, reducedMotion, router]
+    [drawAperture, pathname, reducedMotion, resetOverlay, router]
   );
 
   useEffect(() => {
@@ -226,7 +269,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       if (url.origin !== window.location.origin) return;
 
       const targetPath = url.pathname + url.search;
-      if (url.pathname === pathname && !url.search) return;
+      if (url.pathname === pathname) return;
 
       e.preventDefault();
       void triggerNavigation(targetPath);
@@ -239,13 +282,22 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       }
     };
 
+    const onPopState = () => {
+      if (busyRef.current) {
+        navIdRef.current += 1;
+        resetOverlay();
+      }
+    };
+
     document.addEventListener("click", onDocumentClick, true);
     window.addEventListener("noir:navigate", onCustomNavigate);
+    window.addEventListener("popstate", onPopState);
     return () => {
       document.removeEventListener("click", onDocumentClick, true);
       window.removeEventListener("noir:navigate", onCustomNavigate);
+      window.removeEventListener("popstate", onPopState);
     };
-  }, [pathname, triggerNavigation]);
+  }, [pathname, resetOverlay, triggerNavigation]);
 
   return (
     <>

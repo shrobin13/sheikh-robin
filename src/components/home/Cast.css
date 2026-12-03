@@ -1,7 +1,7 @@
 .cg {
-  max-width: 72rem;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 0 1.5rem 4.5rem;
+  padding: 0 1.5rem 7rem;
   color: #f3eadc;
   font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
   --serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
@@ -10,6 +10,7 @@
 @media (min-width: 768px) {
   .cg {
     padding-inline: 2.5rem;
+    padding-bottom: 9rem;
   }
 }
 

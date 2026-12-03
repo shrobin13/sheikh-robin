@@ -6,6 +6,10 @@ import { useAppReducedMotion } from "@/lib/reduced-motion";
 
 const STORAGE_KEY = "noir_preloader_seen";
 
+function notifyPreloaderDone() {
+  window.dispatchEvent(new CustomEvent("noir:preloader-done"));
+}
+
 export function Preloader() {
   const reducedMotion = useAppReducedMotion();
   const [visible, setVisible] = useState(false);
@@ -17,13 +21,21 @@ export function Preloader() {
       // ignore storage errors
     }
     setVisible(false);
+    notifyPreloaderDone();
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      notifyPreloaderDone();
+      return;
+    }
     try {
-      if (sessionStorage.getItem(STORAGE_KEY) === "1") return;
+      if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+        notifyPreloaderDone();
+        return;
+      }
     } catch {
+      notifyPreloaderDone();
       return;
     }
 

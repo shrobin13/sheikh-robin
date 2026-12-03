@@ -38,7 +38,7 @@ export function Credits() {
       <section
         data-scene="FINALE"
         aria-labelledby="credits-heading"
-        className="mx-auto max-w-6xl px-6 py-20 md:px-10 text-center"
+        className="mx-auto max-w-7xl px-6 py-20 md:px-10 text-center"
       >
         <div className="space-y-4 border-t border-[#A89F92]/25 pt-14">
           <p className="font-mono text-xs tracking-[0.22em] text-[#A89F92] uppercase">

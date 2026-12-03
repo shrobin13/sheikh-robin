@@ -1,13 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import type { ProjectMeta } from "@/lib/content";
-import { useAppReducedMotion } from "@/lib/reduced-motion";
 
 export function CaseHero({ project }: { project: ProjectMeta }) {
-  const reducedMotion = useAppReducedMotion();
-
   return (
     <header className="border-b border-[#8A8174]/25 pb-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -22,12 +18,9 @@ export function CaseHero({ project }: { project: ProjectMeta }) {
         </span>
       </div>
 
-      <motion.h1
-        layoutId={reducedMotion ? undefined : `project-title-${project.slug}`}
-        className="mt-8 font-display text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#f3eadc]"
-      >
+      <h1 className="mt-8 font-display text-5xl sm:text-6xl md:text-7xl tracking-tight text-[#f3eadc]">
         {project.title}
-      </motion.h1>
+      </h1>
 
       <p className="mt-5 max-w-3xl text-lg md:text-xl leading-relaxed text-[#f3eadc]/85">
         {project.outcome}

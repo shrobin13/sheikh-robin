@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { getLenis } from "@/lib/lenis";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 import { NAV_ITEMS, SITE } from "@/lib/site-data";
 
@@ -71,13 +72,23 @@ export function Nav() {
   });
 
   useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      setHidden(false);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
+    const lenis = getLenis();
+    lenis?.stop();
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      lenis?.start();
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -258,7 +269,7 @@ export function Nav() {
 }
 
 const CSS = `
-.hx-nav{position:sticky;top:0;left:0;right:0;z-index:60;height:64px;color:#f3eadc;font-family:var(--font-jetbrains-mono),'JetBrains Mono',ui-monospace,monospace;--serif:var(--font-instrument-serif),'Instrument Serif',Georgia,serif;--wide:72rem}
+.hx-nav{position:sticky;top:0;left:0;right:0;z-index:60;height:64px;color:#f3eadc;font-family:var(--font-jetbrains-mono),'JetBrains Mono',ui-monospace,monospace;--serif:var(--font-instrument-serif),'Instrument Serif',Georgia,serif;--wide:80rem}
 .hx-nav *{box-sizing:border-box}
 .hx-nav a{color:inherit;text-decoration:none}
 .hx-nav button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}

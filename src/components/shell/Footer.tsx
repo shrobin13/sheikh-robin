@@ -252,7 +252,7 @@ const CSS = `
 .end-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .end-aura{position:absolute;right:4%;bottom:-220px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,107,0.2) 0%,rgba(232,98,44,0.12) 34%,rgba(168,58,20,0.05) 58%,transparent 72%);filter:blur(8px)}
 html[data-mono='true'] .end-aura{filter:grayscale(1) blur(8px)}
-.end-wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto!important;padding:56px var(--pad) 32px!important;display:flex;flex-direction:column;gap:48px}
+.end-wrap{position:relative;z-index:1;max-width:80rem;margin:0 auto!important;padding:56px var(--pad) 32px!important;display:flex;flex-direction:column;gap:48px}
 .end-kicker{font-size:12px;letter-spacing:.32em;color:#e8b872}
 .end li>span.end-pending{color:#a89e90;flex-wrap:wrap;column-gap:4px}.end-pending small{font-size:10px;letter-spacing:.08em;text-transform:none;margin-left:8px!important;opacity:.85}
 .end-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:rgba(58,44,34,0.7);border:1px solid rgba(58,44,34,0.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}

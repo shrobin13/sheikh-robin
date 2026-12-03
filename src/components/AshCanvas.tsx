@@ -18,6 +18,7 @@ export default function AshCanvas() {
     let w = 0;
     let h = 0;
     let raf = 0;
+    let lastTime = 0;
 
     const ps = Array.from({ length: n }, () => ({
       x: Math.random(),
@@ -38,11 +39,13 @@ export default function AshCanvas() {
     };
 
     const draw = (t: number) => {
+      const dt = lastTime ? Math.min(t - lastTime, 50) : 16;
+      lastTime = t;
       ctx.clearRect(0, 0, w, h);
       for (const p of ps) {
         if (!reduce) {
-          p.y -= p.vy * 16;
-          p.x += p.vx * 16 + Math.sin(t / 2000 + p.ph) * 0.00005;
+          p.y -= p.vy * dt;
+          p.x += p.vx * dt + Math.sin(t / 2000 + p.ph) * 0.00005;
           if (p.y < -0.02) {
             p.y = 1.02;
             p.x = Math.random();
@@ -59,20 +62,26 @@ export default function AshCanvas() {
       if (!reduce && !document.hidden) raf = requestAnimationFrame(draw);
     };
 
+    const onResize = () => {
+      size();
+      if (reduce) draw(performance.now());
+    };
+
     const onVis = () => {
       if (!document.hidden && !reduce) {
+        lastTime = 0;
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(draw);
       }
     };
 
     size();
-    addEventListener("resize", size);
+    addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVis);
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
-      removeEventListener("resize", size);
+      removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [reduce]);

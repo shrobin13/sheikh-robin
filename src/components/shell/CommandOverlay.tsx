@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PostMeta, ProjectMeta } from "@/lib/content";
+import { getLenis } from "@/lib/lenis";
 import { SITE, SKILL_CAST } from "@/lib/site-data";
 
 interface PaletteItem {
@@ -99,6 +100,15 @@ export function CommandOverlay({
     setTermInput("");
     setTerminalOpen(true);
   }, []);
+
+  useEffect(() => {
+    if (!paletteOpen && !terminalOpen) return;
+    const lenis = getLenis();
+    lenis?.stop();
+    return () => {
+      lenis?.start();
+    };
+  }, [paletteOpen, terminalOpen]);
 
   useEffect(() => {
     if (paletteOpen) {

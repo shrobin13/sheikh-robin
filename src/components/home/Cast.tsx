@@ -8,7 +8,7 @@ import {
   m,
   useInView,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAppReducedMotion } from "@/lib/reduced-motion";
 import "./Cast.css";
 
@@ -67,6 +67,16 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const countFor = (id: HubId) =>
   SKILLS.filter(([, hubs]) => hubs.includes(id)).length;
 
+function subscribeCompactViewport(cb: () => void) {
+  const mql = window.matchMedia("(max-width: 767px)");
+  mql.addEventListener("change", cb);
+  return () => mql.removeEventListener("change", cb);
+}
+
+function getCompactViewportSnapshot() {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+
 type Selection = { type: "hub"; id: HubId } | { type: "skill"; id: string };
 
 export function Cast() {
@@ -75,7 +85,13 @@ export function Cast() {
   const entered = useInView(fieldRef, { amount: 0.15, once: true });
   const reduce = useAppReducedMotion();
 
-  const [compact, setCompact] = useState(false);
+  const initialCompact = useSyncExternalStore(
+    subscribeCompactViewport,
+    getCompactViewportSnapshot,
+    () => false
+  );
+  const [observedCompact, setObservedCompact] = useState<boolean | null>(null);
+  const compact = observedCompact ?? initialCompact;
   const [listView, setListView] = useState(false);
   const [pinned, setPinned] = useState<Selection | null>(null);
   const [hovered, setHovered] = useState<Selection | null>(null);
@@ -85,7 +101,7 @@ export function Cast() {
     const parent = fieldRef.current?.parentElement;
     if (!parent) return;
     const observer = new ResizeObserver(([entry]) => {
-      setCompact(entry.contentRect.width < 740);
+      setObservedCompact(entry.contentRect.width < 740);
     });
     observer.observe(parent);
     return () => observer.disconnect();
@@ -162,10 +178,9 @@ export function Cast() {
     },
     onBlur: () => setHovered(null),
     onClick: () => {
-      setHovered(null);
-      setPinned(
-        pinned?.type === item.type && pinned.id === item.id ? null : item
-      );
+      const isAlreadyPinned =
+        pinned?.type === item.type && pinned.id === item.id;
+      setPinned(isAlreadyPinned ? null : item);
     },
     "aria-pressed": pinned?.type === item.type && pinned.id === item.id,
   });
@@ -197,7 +212,7 @@ export function Cast() {
         >
           <div className="cg-top">
             <div aria-live="polite" className="cg-call">
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence mode="popLayout" initial={false}>
                 <m.div
                   key={calloutTitle}
                   initial={{ opacity: 0, y: 8 }}
@@ -334,7 +349,7 @@ export function Cast() {
 
             {nodes.map(([name, nodeHubs, pos], idx) => (
               <div
-                key={`${compact ? "m" : "d"}-${mobileHub}-${name}`}
+                key={`${compact ? "m" : "d"}-${name}`}
                 className="cg-at"
                 style={posStyle(pos)}
               >

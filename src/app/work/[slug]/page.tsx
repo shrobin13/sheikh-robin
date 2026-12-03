@@ -104,7 +104,7 @@ export default async function CaseStudyPage({
   return (
     <>
       <ProgressBar />
-      <article className="mx-auto max-w-5xl px-6 py-16 md:px-10 md:py-24">
+      <article className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
         {/* 1. Hero */}
         <CaseHero project={meta} />
 

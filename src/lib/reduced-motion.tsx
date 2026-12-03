@@ -1,27 +1,27 @@
 "use client";
 
-import {
-  MotionConfig,
-  useReducedMotion as useFramerReducedMotion,
-} from "framer-motion";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { MotionConfig } from "framer-motion";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import { ease } from "@/lib/motion";
 
 const ReducedMotionContext = createContext<boolean>(false);
 
-function subscribeNothing() {
-  return () => {};
+function subscribeReducedMotion(cb: () => void) {
+  const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mql.addEventListener("change", cb);
+  window.addEventListener("popstate", cb);
+  return () => {
+    mql.removeEventListener("change", cb);
+    window.removeEventListener("popstate", cb);
+  };
 }
 
-function getStaticParamSnapshot(): boolean {
+function getReducedMotionSnapshot(): boolean {
   if (typeof window === "undefined") return false;
-  return new URLSearchParams(window.location.search).has("static");
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    new URLSearchParams(window.location.search).has("static")
+  );
 }
 
 export function ReducedMotionProvider({
@@ -29,20 +29,11 @@ export function ReducedMotionProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const prefersReduced = Boolean(useFramerReducedMotion());
-  const isStaticParam = useSyncExternalStore(
-    subscribeNothing,
-    getStaticParamSnapshot,
+  const activeReduced = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
     () => false
   );
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setHydrated(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const activeReduced = hydrated ? prefersReduced || isStaticParam : false;
 
   return (
     <MotionConfig

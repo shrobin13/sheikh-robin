@@ -109,9 +109,6 @@ export function WorkList({ projects }: { projects: ProjectMeta[] }) {
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <motion.h2
-                    layoutId={
-                      reducedMotion ? undefined : `project-title-${project.slug}`
-                    }
                     animate={
                       reducedMotion
                         ? undefined

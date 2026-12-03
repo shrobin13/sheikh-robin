@@ -84,12 +84,12 @@ const FALLBACK_ROBIN: RobinPayload = {
 
 type EndpointKey = "robin" | "stack" | "availability";
 
-function HeroTerminal({ live }: { live: boolean }) {
+function HeroTerminal({ live, ready }: { live: boolean; ready: boolean }) {
   const dhaka = useDhaka();
   const reduce = useAppReducedMotion();
   const [tab, setTab] = useState<EndpointKey>("robin");
   const [seq, setSeq] = useState(0);
-  const [shownLines, setShownLines] = useState(99);
+  const [shownLines, setShownLines] = useState(0);
   const [robinData, setRobinData] = useState<RobinPayload>(FALLBACK_ROBIN);
 
   useEffect(() => {
@@ -133,13 +133,10 @@ function HeroTerminal({ live }: { live: boolean }) {
     };
 
   const rows = endpoints[tab];
+  const effectiveShown = reduce ? 99 : shownLines;
 
   useEffect(() => {
-    if (reduce) {
-      const raf = requestAnimationFrame(() => setShownLines(99));
-      return () => cancelAnimationFrame(raf);
-    }
-    const raf = requestAnimationFrame(() => setShownLines(0));
+    if (reduce || !ready) return;
     const timer = setInterval(() => {
       setShownLines((n) => {
         if (n >= rows.length) {
@@ -150,10 +147,9 @@ function HeroTerminal({ live }: { live: boolean }) {
       });
     }, 170);
     return () => {
-      cancelAnimationFrame(raf);
       clearInterval(timer);
     };
-  }, [tab, seq, reduce, rows.length]);
+  }, [tab, seq, reduce, ready, rows.length]);
 
   return (
     <div
@@ -169,6 +165,7 @@ function HeroTerminal({ live }: { live: boolean }) {
             onClick={() => {
               setTab(key);
               setSeq((s) => s + 1);
+              setShownLines(0);
             }}
           >
             {tab === key && (
@@ -184,7 +181,7 @@ function HeroTerminal({ live }: { live: boolean }) {
           <b>GET</b> /api/{tab}
         </span>
         <span className="hx-status">
-          {shownLines >= 99 ? "200 OK" : "SENDING"}
+          {effectiveShown >= 99 ? "200 OK" : "SENDING"}
         </span>
       </div>
 
@@ -193,10 +190,10 @@ function HeroTerminal({ live }: { live: boolean }) {
         {rows.map(([k, v], idx) => (
           <m.span
             key={`${tab}-${seq}-${k}`}
-            initial={false}
+            initial={reduce ? false : { opacity: 0, x: -8 }}
             animate={{
-              opacity: idx < shownLines ? 1 : 0,
-              x: idx < shownLines ? 0 : -8,
+              opacity: idx < effectiveShown ? 1 : 0,
+              x: idx < effectiveShown ? 0 : -8,
             }}
           >
             {"  "}
@@ -221,7 +218,10 @@ function HeroTerminal({ live }: { live: boolean }) {
       <button
         type="button"
         className="hx-send"
-        onClick={() => setSeq((s) => s + 1)}
+        onClick={() => {
+          setSeq((s) => s + 1);
+          setShownLines(0);
+        }}
       >
         SEND AGAIN ↻
       </button>
@@ -274,6 +274,29 @@ export function Hero() {
   const inView = useInView(heroRef);
   const reduce = useAppReducedMotion();
   const dhaka = useDhaka();
+  const [preloaderDone, setPreloaderDone] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("noir_preloader_seen") === "1") {
+        const raf = requestAnimationFrame(() => setPreloaderDone(true));
+        return () => cancelAnimationFrame(raf);
+      }
+    } catch {
+      const raf = requestAnimationFrame(() => setPreloaderDone(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const onDone = () => setPreloaderDone(true);
+    window.addEventListener("noir:preloader-done", onDone, { once: true });
+    const fallback = window.setTimeout(onDone, 2500);
+    return () => {
+      window.removeEventListener("noir:preloader-done", onDone);
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
+  const ready = reduce || preloaderDone;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -313,14 +336,14 @@ export function Hero() {
                   className="hx-shutter hx-shuttertop"
                   aria-hidden="true"
                   initial={{ y: "0%" }}
-                  animate={{ y: "-101%" }}
+                  animate={ready ? { y: "-101%" } : { y: "0%" }}
                   transition={{ duration: 1.05, ease: EASE, delay: 0.08 }}
                 />
                 <m.div
                   className="hx-shutter hx-shutterbot"
                   aria-hidden="true"
                   initial={{ y: "0%" }}
-                  animate={{ y: "101%" }}
+                  animate={ready ? { y: "101%" } : { y: "0%" }}
                   transition={{ duration: 1.05, ease: EASE, delay: 0.08 }}
                 />
               </>
@@ -332,7 +355,7 @@ export function Hero() {
                 reduce ? undefined : { scale: bodyScale, opacity: bodyOpacity }
               }
               initial={reduce ? false : "off"}
-              animate="on"
+              animate={ready ? "on" : "off"}
               variants={bodyVariants}
             >
               <m.p variants={riseVariants} className="hx-kicker">
@@ -342,23 +365,23 @@ export function Hero() {
               <h1 id="hx-title" aria-label={SITE.headline}>
                 {HEADLINE_LINES.map((words, lineIdx) => (
                   <span key={lineIdx} className="hx-line" aria-hidden="true">
-                    {words.map((word) => (
-                      <span key={word} className="hx-mask">
+                    {words.map((word, wordIdx) => (
+                      <span key={`${lineIdx}-${wordIdx}`} className="hx-mask">
                         <m.span variants={wordVariants}>
                           {word === "hold up," ? (
                             <>
-                              <em>
-                                hold up
-                                <m.i
-                                  initial={reduce ? false : { scaleX: 0 }}
-                                  animate={{ scaleX: 1 }}
-                                  transition={{
-                                    delay: 1.4,
-                                    duration: 0.9,
-                                    ease: EASE,
-                                  }}
-                                />
-                              </em>
+                                <em>
+                                  hold up
+                                  <m.i
+                                    initial={reduce ? false : { scaleX: 0 }}
+                                    animate={ready ? { scaleX: 1 } : { scaleX: 0 }}
+                                    transition={{
+                                      delay: 1.4,
+                                      duration: 0.9,
+                                      ease: EASE,
+                                    }}
+                                  />
+                                </em>
                               ,
                             </>
                           ) : (
@@ -410,7 +433,7 @@ export function Hero() {
                 </m.div>
 
                 <m.div variants={riseVariants} className="hx-termwrap">
-                  <HeroTerminal live={inView} />
+                  <HeroTerminal live={inView} ready={ready} />
                 </m.div>
               </div>
             </m.div>
@@ -463,7 +486,7 @@ export function Hero() {
 }
 
 const CSS = `
-.hx{color:#f3eadc;font-family:var(--font-jetbrains-mono),'JetBrains Mono',ui-monospace,monospace;--serif:var(--font-instrument-serif),'Instrument Serif',Georgia,serif;--wide:72rem}
+.hx{color:#f3eadc;font-family:var(--font-jetbrains-mono),'JetBrains Mono',ui-monospace,monospace;--serif:var(--font-instrument-serif),'Instrument Serif',Georgia,serif;--wide:80rem}
 .hx *{box-sizing:border-box;margin:0;padding:0}
 .hx a{color:inherit;text-decoration:none}.hx button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hx a:focus-visible,.hx button:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}

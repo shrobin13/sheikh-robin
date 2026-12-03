@@ -65,10 +65,13 @@ export function Timecode() {
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
-      syncScene(scrollYProgress.get());
+      setScene(getActiveDomScene(pathname));
+      if (!reducedMotion) {
+        setTimecode(formatTimecode(scrollYProgress.get()));
+      }
     });
     return () => cancelAnimationFrame(raf);
-  }, [pathname, scrollYProgress, syncScene]);
+  }, [pathname, reducedMotion, scrollYProgress]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     syncScene(latest);

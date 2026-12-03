@@ -22,7 +22,7 @@ export function Marquee() {
   if (reduce) {
     return (
       <div className="border-y border-[#e8b872]/15 bg-[rgba(8,7,6,0.42)] px-6 py-4 backdrop-blur-[6px]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[26px] leading-none text-[#f3eadc]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2 font-display text-[26px] leading-none text-[#f3eadc]">
           {ITEMS.map((item, i) => (
             <span key={item} className="inline-flex items-center">
               <span>{item}</span>

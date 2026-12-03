@@ -82,7 +82,7 @@ export default async function WritingPostPage({
   return (
     <>
       <ProgressBar />
-      <article className="mx-auto max-w-3xl px-6 py-16 md:px-10 md:py-24">
+      <article className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
         <header className="border-b border-[#8A8174]/25 pb-10">
           <Link
             href="/writing"
