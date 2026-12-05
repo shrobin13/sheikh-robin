@@ -29,7 +29,7 @@ const TIMELINE: TimelineEntry[] = [
     track: "Project",
     title: "NoteKoi — Academic Resource-Sharing Platform",
     detail:
-      "Lead engineer. Built an Express + TypeScript REST API with 6-role RBAC, JWT access/refresh rotation, email OTP verification, review queues, PostgreSQL, Prisma, Redis, and Next.js.",
+      "Authored the Prisma 7 schema, migrations, and Google Drive wiring for the Express + PostgreSQL + Redis backend, and built the 8-phase Kotlin + Jetpack Compose Android client.",
   },
   {
     period: "2026",
@@ -43,7 +43,7 @@ const TIMELINE: TimelineEntry[] = [
     track: "Project",
     title: "FECPC — Programming Club Platform",
     detail:
-      "Second-largest contributor in a 3-person team. Built Next.js + TypeScript modules for events, alumni, announcements, and polls backed by NestJS and PostgreSQL.",
+      "Second-largest contributor (28 commits) in a 3-person team. Built Next.js + TypeScript modules for events, alumni cards, finance, announcements, ideas, and polls backed by NestJS and PostgreSQL.",
   },
   {
     period: "2026",
@@ -51,6 +51,13 @@ const TIMELINE: TimelineEntry[] = [
     title: "LedgerLens — Offline-First Android Tracker",
     detail:
       "Built a local-first personal finance and receipt tracker in Kotlin and Java on the Android SDK.",
+  },
+  {
+    period: "2025",
+    track: "Project",
+    title: "ProEdge — E-Commerce Storefront & Platform",
+    detail:
+      "Contributed 104 commits across the React 19 + Vite + TanStack Query + Stripe storefront, plus the Next.js 15 + Spring Boot platform migration.",
   },
   {
     period: "Ongoing",

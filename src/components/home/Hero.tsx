@@ -76,7 +76,7 @@ interface RobinPayload {
 }
 
 const FALLBACK_ROBIN: RobinPayload = {
-  projects: 4,
+  projects: 5,
   problemsSolved: 190,
   timezone: "UTC+6",
   status: "open to remote internships",

@@ -1,0 +1,44 @@
+---
+order: 4
+title: "ProEdge: E-Commerce Storefront & Platform"
+shortTitle: "ProEdge"
+lead: false
+year: "2025"
+role: "Frontend & Full-Stack Contributor (104 commits)"
+category: "Frontend"
+outcome: "Production e-commerce storefront in React 19, Vite, Tailwind, TanStack Query, Directus, and Stripe—with an ongoing Next.js 15 + Spring Boot platform migration."
+stack:
+  - "React"
+  - "Tailwind"
+  - "TanStack Query"
+  - "Stripe"
+  - "Express"
+  - "Directus"
+  - "Next.js"
+  - "Java"
+githubUrl: "https://github.com/BytesBinary/ProEdge"
+liveUrl: "TODO"
+docsUrl: "TODO"
+previewAccent: "#E2552D"
+---
+
+## Problem & Audience
+
+ProEdge needed a fast, mobile-friendly e-commerce storefront supporting product browsing, order tracking, wishlists, contact workflows, and Stripe checkout—followed by a structured migration off Directus + SQLite to a strongly typed Spring Boot + Next.js architecture.
+
+## What I Personally Built
+
+- Contributed 104 commits across the React 19 + Vite storefront (`src/components`, `src/pages`, `src/layouts`, `src/context`, `src/App.jsx`) over five months of active iteration.
+- Built and refined product browsing, product details, wishlist & mobile navigation panels, order tracking by email + order ID, checkout flows, and dynamic contact/tech-help pages.
+- Integrated TanStack Query for client caching, Directus SDK + GraphQL queries, and Stripe Elements checkout backed by an Express 5 payment extension (`proedge-api`).
+- Co-designed the `proedge-platform` migration spec and workspace pairing a Next.js 15.5 App Router storefront (`HttpOnly` BFF auth, Zustand, TanStack Query) with a Spring Boot 4.2.0 (Java 25) + PostgreSQL 17 + Flyway backend.
+
+## Key Decisions & Trade-offs
+
+- **React 19 + Directus SDK for rapid shipping, then Spring Boot + PostgreSQL for scale**: Shipping on Directus + SQLite got the storefront live quickly, while the `proedge-platform` migration introduces Flyway migrations, OpenAPI docs, and strict transactional order state.
+- **Mobile-first layout fixes & responsive panels**: Iterative mobile UI passes resolved viewport overflow, clickable drawer state, and wishlist access on small screens.
+
+## Challenges & What I'd Improve
+
+- **Legacy state & checkout coupling**: Untangling client-side order context and Directus extension webhooks motivated moving auth and Stripe webhook verification behind a dedicated BFF + Spring Boot API.
+- **Next improvements**: Complete the `proedge-platform` cutover and publish the production storefront URL (`liveUrl: TODO`).

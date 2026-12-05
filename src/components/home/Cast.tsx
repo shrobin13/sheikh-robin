@@ -16,6 +16,7 @@ const PRODUCTIONS = {
   nk: "NoteKoi",
   gu: "GearUp",
   fe: "FECPC",
+  pe: "ProEdge",
   ll: "LedgerLens",
   cp: "CP",
 } as const;
@@ -30,11 +31,12 @@ const HUB_POS: Record<HubId, Coord> = {
   nk: [270, 260],
   gu: [830, 260],
   fe: [550, 610],
-  ll: [955, 560],
+  pe: [830, 460],
+  ll: [955, 620],
   cp: [120, 610],
 };
 
-const CORE: HubId[] = ["nk", "gu", "fe"];
+const CORE: HubId[] = ["nk", "gu", "fe", "pe"];
 
 const SKILLS: [string, HubId[], Coord][] = [
   ["TypeScript", CORE, [550, 270]],
@@ -46,18 +48,18 @@ const SKILLS: [string, HubId[], Coord][] = [
   ["REST APIs", ["nk", "fe"], [300, 495]],
   ["Postman", ["nk", "fe"], [380, 575]],
   ["JWT & RBAC", ["nk", "gu"], [550, 145]],
-  ["Tailwind", ["gu", "fe"], [765, 455]],
+  ["Tailwind", ["gu", "fe", "pe"], [765, 455]],
   ["Node.js", ["nk"], [270, 75]],
-  ["Express", ["nk"], [120, 120]],
+  ["Express", ["nk", "pe"], [120, 120]],
   ["Prisma", ["nk"], [75, 235]],
   ["Redis", ["nk"], [90, 355]],
-  ["Docker Compose", ["nk"], [170, 455]],
-  ["TanStack Query", ["gu"], [830, 75]],
-  ["Stripe", ["gu"], [990, 140]],
+  ["Docker Compose", ["nk", "fe"], [170, 455]],
+  ["TanStack Query", ["gu", "pe"], [830, 75]],
+  ["Stripe", ["gu", "pe"], [990, 140]],
   ["Vercel", ["gu"], [1010, 300]],
   ["NestJS", ["fe"], [550, 720]],
-  ["Kotlin", ["ll"], [890, 690]],
-  ["Java", ["ll"], [1030, 690]],
+  ["Kotlin", ["nk", "ll"], [890, 690]],
+  ["Java", ["ll", "pe"], [1030, 690]],
   ["C++", ["cp"], [120, 720]],
   ["Python", [], [720, 700]],
   ["MongoDB", [], [380, 700]],

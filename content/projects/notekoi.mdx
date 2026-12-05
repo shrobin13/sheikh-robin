@@ -15,6 +15,8 @@ stack:
   - "Prisma"
   - "Redis"
   - "Next.js"
+  - "Kotlin"
+  - "Jetpack Compose"
 githubUrl: "https://github.com/shrobin13/NoteKoi---A-Centralized-Resource-Sharing-Platform"
 liveUrl: "TODO"
 docsUrl: "https://github.com/shrobin13/NoteKoi---A-Centralized-Resource-Sharing-Platform/blob/main/docs/api-contract.md"
@@ -27,10 +29,10 @@ Academic materials across collegesâ€”lecture notes, past papers, and lab sheetsâ
 
 ## What I Personally Built
 
-- Architected the Express 5 + TypeScript REST API (`/api/v1`) with Zod validation, centralized error envelopes, and controller/service/route/validation modules.
-- Implemented scoped six-role RBAC (`Guest`, `Student`, `CR / Co-CR`, `Teacher`, `Sub Admin`, `Platform Admin`) plus separate email verification and profile approval gates (`PENDING_VERIFICATION`, `ACTIVE`, `REJECTED`, `SUSPENDED`).
-- Built the `PRIVATE`, `COLLEGE`, `PERMITTED`, and `PLATFORM` audience visibility matrix (`visibility.ts`), immutable content-hashed resource versions (`PENDING -> IN_REVIEW -> APPROVED / REJECTED -> SUPERSEDED`), and 50 MB streamed downloads (Google Drive in production, local disk in dev).
-- Wired Redis fixed-window rate limiting (fail-closed) alongside JWT access tokens and 300-second scoped upload tokens, paired with a Next.js same-origin `/api` httpOnly cookie proxy and a modular Kotlin/Jetpack Compose Android client.
+- Contributed 51 commits across backend infrastructure and the native Android client in a two-person team.
+- Authored the Prisma 7 schema (`enums`, `a_structure`, `i_roles`, `mod_d_governance`, `notification_aud`, `resources_files`), initial database migrations, and Google Drive storage wiring for the Express 5 + TypeScript REST API (`/api/v1`).
+- Built the modular Kotlin + Jetpack Compose Android client (`:app`, `:core`, `:feature`) across 8 development passes: authority sidebar shell, dedicated CR / Sub-Admin / Platform Admin screens, scalable pickers, CR-to-teacher promotion, folder governance, college isolation, and a streaming file viewer.
+- Integrated scoped six-role RBAC (`Guest`, `Student`, `CR / Co-CR`, `Teacher`, `Sub Admin`, `Platform Admin`), `PRIVATE` / `COLLEGE` / `PERMITTED` / `PLATFORM` visibility rules, fail-closed Redis rate limiting, and a Next.js same-origin `/api` `httpOnly` cookie proxy.
 
 ## Key Decisions & Trade-offs
 

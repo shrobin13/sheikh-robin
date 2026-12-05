@@ -59,9 +59,9 @@ const REEL_META: Record<
   { count: number; layers: [string, string[]][] }
 > = {
   notekoi: {
-    count: 14,
+    count: 15,
     layers: [
-      ["INTERFACE", ["Next.js", "React"]],
+      ["CLIENT", ["Next.js", "Kotlin"]],
       ["SERVICE", ["Express", "JWT & RBAC"]],
       ["DATA", ["PostgreSQL", "Redis"]],
     ],
@@ -80,6 +80,14 @@ const REEL_META: Record<
       ["INTERFACE", ["Next.js", "Tailwind"]],
       ["SERVICE", ["NestJS", "REST APIs"]],
       ["DATA", ["PostgreSQL"]],
+    ],
+  },
+  proedge: {
+    count: 10,
+    layers: [
+      ["STOREFRONT", ["React", "Next.js"]],
+      ["STATE & PAY", ["TanStack", "Stripe"]],
+      ["PLATFORM", ["Express", "Directus"]],
     ],
   },
   ledgerlens: {

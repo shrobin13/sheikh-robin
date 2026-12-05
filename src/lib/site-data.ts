@@ -31,19 +31,19 @@ export const SKILL_CAST: SkillCastGroup[] = [
   {
     category: "Languages",
     items: [
-      { name: "TypeScript", projects: ["NoteKoi", "GearUp", "FECPC"] },
-      { name: "JavaScript", projects: ["NoteKoi", "GearUp", "FECPC"] },
+      { name: "TypeScript", projects: ["NoteKoi", "GearUp", "FECPC", "ProEdge"] },
+      { name: "JavaScript", projects: ["NoteKoi", "GearUp", "FECPC", "ProEdge", "Global Window Tree"] },
       { name: "C++", projects: ["190+ CP Solutions"] },
-      { name: "Java", projects: ["LedgerLens"] },
+      { name: "Java", projects: ["LedgerLens", "ProEdge Platform"] },
       { name: "Python", projects: ["TODO: add project"], isTodo: true },
-      { name: "Kotlin", projects: ["LedgerLens"] },
+      { name: "Kotlin", projects: ["NoteKoi", "LedgerLens"] },
     ],
   },
   {
     category: "Backend",
     items: [
       { name: "Node", projects: ["NoteKoi"] },
-      { name: "Express", projects: ["NoteKoi"] },
+      { name: "Express", projects: ["NoteKoi", "ProEdge"] },
       { name: "NestJS", projects: ["FECPC"] },
       { name: "REST", projects: ["NoteKoi", "FECPC"] },
       { name: "JWT and RBAC", projects: ["NoteKoi", "GearUp"] },
@@ -56,21 +56,21 @@ export const SKILL_CAST: SkillCastGroup[] = [
   {
     category: "Frontend",
     items: [
-      { name: "Next.js", projects: ["NoteKoi", "GearUp", "FECPC"] },
-      { name: "React", projects: ["NoteKoi", "GearUp", "FECPC"] },
-      { name: "Tailwind", projects: ["GearUp", "FECPC"] },
-      { name: "TanStack Query", projects: ["GearUp"] },
+      { name: "Next.js", projects: ["NoteKoi", "GearUp", "FECPC", "ProEdge Platform"] },
+      { name: "React", projects: ["NoteKoi", "GearUp", "FECPC", "ProEdge"] },
+      { name: "Tailwind", projects: ["GearUp", "FECPC", "ProEdge"] },
+      { name: "TanStack Query", projects: ["GearUp", "ProEdge"] },
     ],
   },
   {
     category: "Tooling",
     items: [
-      { name: "Git", projects: ["NoteKoi", "GearUp", "FECPC"] },
-      { name: "Docker Compose", projects: ["NoteKoi"] },
-      { name: "Stripe", projects: ["GearUp"] },
+      { name: "Git", projects: ["NoteKoi", "GearUp", "FECPC", "ProEdge"] },
+      { name: "Docker Compose", projects: ["NoteKoi", "FECPC"] },
+      { name: "Stripe", projects: ["GearUp", "ProEdge"] },
       { name: "Vercel", projects: ["GearUp"] },
       { name: "Postman", projects: ["NoteKoi", "FECPC"] },
-      { name: "Linux", projects: ["Hyprland / Daily Driver"] },
+      { name: "Linux", projects: ["Hyprland / Global Window Tree"] },
     ],
   },
 ];

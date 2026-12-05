@@ -20,6 +20,7 @@ function getChapterForPath(href: string): ChapterInfo {
       notekoi: "NoteKoi",
       gearup: "GearUp",
       fecpc: "FECPC",
+      proedge: "ProEdge",
       ledgerlens: "LedgerLens",
     };
     return {

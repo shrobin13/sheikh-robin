@@ -15,7 +15,7 @@ stack:
   - "Git"
 githubUrl: "https://github.com/Rafi-Sama/FECPC"
 liveUrl: "TODO"
-docsUrl: "TODO"
+docsUrl: "https://github.com/Rafi-Sama/FECPC/blob/main/docs/api-reference.md"
 previewAccent: "#E2552D"
 ---
 
@@ -25,9 +25,10 @@ Faridpur Engineering College Programming Club needed a single platform for event
 
 ## What I Personally Built
 
-- Second-largest contributor on a 3-person engineering team collaborating via feature branches and GitHub pull requests.
-- Built Next.js App Router modules backed by a single-payload member state (`GET /v1/me/state`) and transactional action dispatcher (`POST /v1/me/actions`), plus paged queries for community, members, and alumni.
-- Worked across the `Browser -> Next.js proxy -> NestJS API -> PostgreSQL` boundary, preserving `Origin`/`Referer`/`Sec-Fetch-Site` headers for `CsrfGuard`, SHA-256-hashed opaque httpOnly session cookies (`AuthGuard`), and shared `@fecpc/contracts` capability checks.
+- Second-largest contributor (28 commits) on a 3-person engineering team collaborating via feature branches and GitHub pull requests.
+- Authored the initial club platform audit (`docs/audit.md`) and built Next.js App Router modules for Events (`Event management V2`), Alumni Cards & Finance, Announcements, Ideas, Members, Recruit & Request flows, and Poll controls.
+- Contributed to server state, database schema, seed data, transactional action dispatchers, and capability checks (`server/state.ts`, `server/schema.sql`, `server/actions.ts`, `lib/permissions.ts`) backed by `GET /v1/me/state` and `POST /v1/me/actions`.
+- Worked across the `Browser -> Next.js proxy -> NestJS API -> PostgreSQL` boundary, preserving `Origin`/`Referer`/`Sec-Fetch-Site` headers for `CsrfGuard` and SHA-256-hashed opaque httpOnly session cookies (`AuthGuard`).
 
 ## Key Decisions & Trade-offs
 
@@ -37,4 +38,4 @@ Faridpur Engineering College Programming Club needed a single platform for event
 ## Challenges & What I'd Improve
 
 - **CSRF & proxy header integrity**: Parsing request bodies inside Next.js API routes broke upstream `CsrfGuard` validation; switching to a raw-body `proxy(req, path)` helper resolved it cleanly.
-- **Next improvements**: Publish a public staging deployment (`liveUrl: TODO`) and link the `docs/api-reference.md` contract.
+- **Next improvements**: Publish a public staging deployment (`liveUrl: TODO`).

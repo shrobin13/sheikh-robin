@@ -8,11 +8,12 @@ import {
 } from "./content.ts";
 
 describe("content loader", () => {
-  it("loads all 4 projects ordered with NoteKoi first as lead", () => {
+  it("loads all 5 projects ordered with NoteKoi first as lead", () => {
     const projects = getAllProjects();
-    assert.equal(projects.length, 4);
+    assert.equal(projects.length, 5);
     assert.equal(projects[0]?.slug, "notekoi");
     assert.equal(projects[0]?.lead, true);
+    assert.ok(projects.some((p) => p.slug === "proedge"));
   });
 
   it("loads a valid project by slug and returns null for missing slug", () => {
